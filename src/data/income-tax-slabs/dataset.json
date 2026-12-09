@@ -1,0 +1,93 @@
+{
+  "slug": "income-tax-slabs",
+  "title": "Income tax slabs for individuals",
+  "description": "Income tax slab rates for individuals in India under the new tax regime (section 115BAC) and the old tax regime, by age group, for assessment year 2026-27.",
+  "category": "India",
+  "period": "AY 2026-27 (income earned in FY 2025-26)",
+  "source": {
+    "name": "Income Tax Department, Salaried Individuals for AY 2026-27",
+    "url": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
+    "licence": null,
+    "licenceUrl": null
+  },
+  "extraSources": [],
+  "method": "manual",
+  "checked": "2026-12-09",
+  "notes": [
+    "Rates apply to individuals, resident or non-resident. The new regime slabs are the same for every age group.",
+    "The rate applies only to the part of income inside each slab. For example, under the new regime the tax on income above ₹4,00,000 up to ₹8,00,000 is 5% of the amount above ₹4,00,000.",
+    "Rebate under section 87A for resident individuals: up to ₹60,000 under the new regime when taxable income does not exceed ₹12,00,000, and up to ₹12,500 under the old regime when taxable income does not exceed ₹5,00,000.",
+    "Health and Education cess of 4% is added on income tax plus surcharge in both regimes.",
+    "Surcharge on income tax: nil up to ₹50 lakh; 10% above ₹50 lakh up to ₹1 crore; 15% above ₹1 crore up to ₹2 crore; 25% above ₹2 crore. Above ₹5 crore the old regime rate is 37% and the new regime rate stays 25%. Marginal relief applies.",
+    "Income under sections 111A, 112, 112A and dividend income is not charged the enhanced 25% or 37% surcharge; the maximum surcharge on it is 15%."
+  ],
+  "columns": [
+    { "key": "regime", "label": "Regime", "type": "string" },
+    { "key": "age_group", "label": "Age group", "type": "string" },
+    { "key": "income_from", "label": "Income from", "type": "number", "format": "inr" },
+    { "key": "income_to", "label": "Income up to", "type": "number", "format": "inr", "nullLabel": "No upper limit" },
+    { "key": "rate_percent", "label": "Tax rate", "type": "number", "format": "percent" }
+  ],
+  "rows": [
+    {
+      "regime": "New (section 115BAC)",
+      "age_group": "Any age",
+      "income_from": 0,
+      "income_to": 400000,
+      "rate_percent": 0
+    },
+    {
+      "regime": "New (section 115BAC)",
+      "age_group": "Any age",
+      "income_from": 400001,
+      "income_to": 800000,
+      "rate_percent": 5
+    },
+    {
+      "regime": "New (section 115BAC)",
+      "age_group": "Any age",
+      "income_from": 800001,
+      "income_to": 1200000,
+      "rate_percent": 10
+    },
+    {
+      "regime": "New (section 115BAC)",
+      "age_group": "Any age",
+      "income_from": 1200001,
+      "income_to": 1600000,
+      "rate_percent": 15
+    },
+    {
+      "regime": "New (section 115BAC)",
+      "age_group": "Any age",
+      "income_from": 1600001,
+      "income_to": 2000000,
+      "rate_percent": 20
+    },
+    {
+      "regime": "New (section 115BAC)",
+      "age_group": "Any age",
+      "income_from": 2000001,
+      "income_to": 2400000,
+      "rate_percent": 25
+    },
+    {
+      "regime": "New (section 115BAC)",
+      "age_group": "Any age",
+      "income_from": 2400001,
+      "income_to": null,
+      "rate_percent": 30
+    },
+    { "regime": "Old", "age_group": "Below 60", "income_from": 0, "income_to": 250000, "rate_percent": 0 },
+    { "regime": "Old", "age_group": "Below 60", "income_from": 250001, "income_to": 500000, "rate_percent": 5 },
+    { "regime": "Old", "age_group": "Below 60", "income_from": 500001, "income_to": 1000000, "rate_percent": 20 },
+    { "regime": "Old", "age_group": "Below 60", "income_from": 1000001, "income_to": null, "rate_percent": 30 },
+    { "regime": "Old", "age_group": "60 to 79", "income_from": 0, "income_to": 300000, "rate_percent": 0 },
+    { "regime": "Old", "age_group": "60 to 79", "income_from": 300001, "income_to": 500000, "rate_percent": 5 },
+    { "regime": "Old", "age_group": "60 to 79", "income_from": 500001, "income_to": 1000000, "rate_percent": 20 },
+    { "regime": "Old", "age_group": "60 to 79", "income_from": 1000001, "income_to": null, "rate_percent": 30 },
+    { "regime": "Old", "age_group": "80 and above", "income_from": 0, "income_to": 500000, "rate_percent": 0 },
+    { "regime": "Old", "age_group": "80 and above", "income_from": 500001, "income_to": 1000000, "rate_percent": 20 },
+    { "regime": "Old", "age_group": "80 and above", "income_from": 1000001, "income_to": null, "rate_percent": 30 }
+  ]
+}

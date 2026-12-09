@@ -1,0 +1,46 @@
+{
+  "slug": "rbi-policy-rates",
+  "title": "RBI policy rates and reserve ratios",
+  "description": "Current Reserve Bank of India policy repo rate, standing deposit facility, marginal standing facility, bank rate, fixed reverse repo rate, CRR and SLR, as shown on the RBI website.",
+  "category": "India",
+  "period": "As shown on rbi.org.in on 2026-12-09",
+  "source": {
+    "name": "Reserve Bank of India home page (Current Rates)",
+    "url": "https://www.rbi.org.in/",
+    "licence": null,
+    "licenceUrl": null
+  },
+  "extraSources": [],
+  "method": "script",
+  "checked": "2026-12-09",
+  "notes": [
+    "RBI changes these rates in its monetary policy statements. Run the fetch script after each policy announcement."
+  ],
+  "columns": [
+    {
+      "key": "rate",
+      "label": "Rate",
+      "type": "string"
+    },
+    {
+      "key": "kind",
+      "label": "Kind",
+      "type": "string"
+    },
+    {
+      "key": "value_percent",
+      "label": "Value",
+      "type": "number",
+      "format": "percent"
+    }
+  ],
+  "rows": [
+    {"rate":"Policy Repo Rate","kind":"Policy rate","value_percent":6},
+    {"rate":"Standing Deposit Facility Rate","kind":"Policy rate","value_percent":5.75},
+    {"rate":"Marginal Standing Facility Rate","kind":"Policy rate","value_percent":6.25},
+    {"rate":"Bank Rate","kind":"Policy rate","value_percent":6.25},
+    {"rate":"Fixed Reverse Repo Rate","kind":"Policy rate","value_percent":3.35},
+    {"rate":"Cash Reserve Ratio (CRR)","kind":"Reserve ratio","value_percent":3},
+    {"rate":"Statutory Liquidity Ratio (SLR)","kind":"Reserve ratio","value_percent":18}
+  ]
+}
