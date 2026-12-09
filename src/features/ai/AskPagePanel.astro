@@ -1,0 +1,24 @@
+---
+// "Ask about this page" panel. Any page can include it:
+//   import AskPagePanel from '../../features/ai/AskPagePanel.astro';
+//   <AskPagePanel />
+// It is a closed <details> (no modal). The chat island loads only when the visitor opens it
+// (client:visible), and it reads this page's main content as context.
+import AiChat from './AiChat';
+import './ai.css';
+
+export interface Props {
+  summary?: string;
+}
+
+const { summary = 'Ask AI about this page' } = Astro.props;
+---
+
+<details class="ask-page" data-pagefind-ignore data-ai-ignore>
+  <summary>{summary}</summary>
+  <p class="hint">
+    A free AI reads the text of this page and answers. It can be wrong, so check facts on the official source.
+    <a href="/ai/">About the AI chat and privacy</a>.
+  </p>
+  <AiChat client:visible mode="page" />
+</details>
