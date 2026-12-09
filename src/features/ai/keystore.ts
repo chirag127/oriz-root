@@ -4,9 +4,9 @@
 // browser storage or a backup. It does not protect against someone using the same browser profile.
 // Keys are never sent to oriz.in; only the provider host receives them.
 
-export type ByokId = 'openrouter' | 'gemini' | 'groq';
+export type ByokId = 'g4f' | 'openrouter' | 'gemini' | 'groq';
 
-export const BYOK_IDS: readonly ByokId[] = ['openrouter', 'gemini', 'groq'];
+export const BYOK_IDS: readonly ByokId[] = ['g4f', 'openrouter', 'gemini', 'groq'];
 
 export function isByokId(value: unknown): value is ByokId {
   return typeof value === 'string' && (BYOK_IDS as readonly string[]).includes(value);

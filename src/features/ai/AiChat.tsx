@@ -70,10 +70,11 @@ export default function AiChat({ mode = 'full' }: AiChatProps) {
   const [needs, setNeeds] = useState<readonly NeedsAction[]>([]);
   const [notice, setNotice] = useState('');
   const [settingsOpen, setSettingsOpen] = useState(false);
-  const [keyProvider, setKeyProvider] = useState<ByokId>('openrouter');
+  const [keyProvider, setKeyProvider] = useState<ByokId>('g4f');
   const [keyInput, setKeyInput] = useState('');
   const [remember, setRemember] = useState(false);
   const [models, setModels] = useState<Record<ByokId, string>>({
+    g4f: BYOK_PROVIDERS.g4f.defaultModel,
     openrouter: BYOK_PROVIDERS.openrouter.defaultModel,
     gemini: BYOK_PROVIDERS.gemini.defaultModel,
     groq: BYOK_PROVIDERS.groq.defaultModel,
@@ -399,7 +400,7 @@ export default function AiChat({ mode = 'full' }: AiChatProps) {
         open={settingsOpen}
         onToggle={event => setSettingsOpen(event.currentTarget.open)}
       >
-        <summary>Use your own key (OpenRouter, Gemini or Groq)</summary>
+        <summary>Use your own key (gpt4free, OpenRouter, Gemini or Groq)</summary>
         <p>
           Your key stays in this tab's memory and goes only to the provider you pick, never to Oriz. It is tried after
           the free options.

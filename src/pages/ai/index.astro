@@ -1,6 +1,6 @@
 ---
-// AI chat. Island and logic live in src/features/ai/. Provider chain: gpt4free, then Puter.js,
-// then the visitor's own key (OpenRouter, Gemini, Groq) kept in memory. No site-owned AI key.
+// AI chat. Island and logic live in src/features/ai/. Provider chain: gpt4free (Pollinations), then
+// Puter.js, then the visitor's own key (gpt4free, OpenRouter, Gemini, Groq) kept in memory. No site-owned AI key.
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageIntro from '../../components/PageIntro.astro';
 import AiChat from '../../features/ai/AiChat';
@@ -38,9 +38,12 @@ const crumbs = [
           href="https://github.com/pollinations/pollinations/blob/master/APIDOCS.md">Pollinations limits</a
         >).
       </li>
-      <li>gpt4free through g4f.space, when it has free capacity.</li>
       <li>Puter. Free monthly allowance, but you sign in with your own Puter account.</li>
-      <li>Your own key for OpenRouter, Google Gemini or Groq.</li>
+      <li>
+        Your own key. A free <a href="https://g4f.dev/members.html">g4f.dev account</a> gives a gpt4free key that
+        uses the "auto" model, which picks a public AI server for you. You can also use a key for OpenRouter, Google
+        Gemini or Groq.
+      </li>
     </ol>
     <p>
       To ask about one page, open it and use the "Ask AI about this page" panel, or type its address in the field

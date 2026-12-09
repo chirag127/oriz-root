@@ -1,15 +1,18 @@
 // Provider list for the Oriz AI chat. No site-owned key, no proxy, no OpenAI-direct option.
 //
-// gpt4free (tier 1): the g4f.dev JS client is not bundled. npm @gpt4free/g4f.dev 1.1.2 defaults to
-// https://g4f.dev/ai/ (HTTP 405 on 2026-12-09) and its 429 wait ignores abort; the CDN build is
-// unversioned. Both gpt4free upstream targets are OpenAI-compatible with CORS *, so we call them
-// with plain fetch (research note ai-chat.md, sections 2 and 7.2, verified 2026-12-09):
-//   - Pollinations, the upstream behind gpt4free's Pollinations provider. Free requests are anonymous
-//     and limited per IP: one text reply at a time, at least 45 s apart, at most 100 a day; then 402
+// gpt4free: the g4f.dev JS client (https://g4f.dev/dist/js/client.js) is not bundled. It is
+// unversioned and its 429 wait ignores abort. Both gpt4free targets are OpenAI-compatible with
+// CORS *, so we call them with plain fetch. Live checks on 2026-12-09 from an https://oriz.in origin,
+// including the official client.js running in Chromium:
+//   - Pollinations (tier 1), the upstream behind gpt4free's Pollinations provider, answers
+//     anonymously with model "openai" ("auto" is not on its Classic API: HTTP 404). Free requests
+//     are limited per IP: one text reply at a time, at least 45 s apart, at most 100 a day; then 402
 //     with Retry-After. Source: https://raw.githubusercontent.com/pollinations/pollinations/master/APIDOCS.md
-//   - g4f.space, gpt4free's hosted API with model "auto". Anonymous calls returned 402 "No cake
-//     credits" on 2026-12-09, so the chain moves on quickly.
-// BYOK (tier 3): CORS preflights from https://oriz.in passed for all three on 2026-12-09.
+//   - g4f.space with model "auto" (a random public server) answers HTTP 402 "No cake credits" to
+//     every anonymous call, on /v1 and on every /api/<provider> route. So it is a visitor-key
+//     option: a free g4f.dev account (https://g4f.dev/members.html) gives a key for g4f.space/v1.
+// Puter (tier 2) needs the visitor's own Puter account. Visitor keys (tier 3) come last.
+// CORS preflights from https://oriz.in passed for all four key providers on 2026-12-09.
 
 import type { Provider } from './chain';
 import type { ByokId } from './keystore';
@@ -33,12 +36,23 @@ export interface ByokMeta {
 }
 
 export const BYOK_PROVIDERS: Readonly<Record<ByokId, ByokMeta>> = {
+  g4f: {
+    id: 'g4f',
+    label: 'gpt4free (g4f.dev)',
+    url: G4F_SPACE_URL,
+    // "auto" picks a random public server (https://g4f.space/v1/models, 2026-12-09).
+    defaultModel: 'auto',
+    keyUrl: 'https://g4f.dev/members.html',
+    privacyNote:
+      'gpt4free sends your question to a public AI server it picks. g4f.dev may keep usage logs and parts of prompts for up to 14 days.',
+  },
   openrouter: {
     id: 'openrouter',
     label: 'OpenRouter',
     url: 'https://openrouter.ai/api/v1/chat/completions',
-    // Free model ids on OpenRouter change often; the visitor can edit this field.
-    defaultModel: 'meta-llama/llama-3.3-70b-instruct:free',
+    // The Free Models Router, listed at price 0 (https://openrouter.ai/api/v1/models, 2026-12-09).
+    // Free model ids change often; the visitor can edit this field.
+    defaultModel: 'openrouter/free',
     keyUrl: 'https://openrouter.ai/keys',
     privacyNote: 'OpenRouter passes your question to the model host you pick. Some free models log prompts.',
   },
@@ -55,15 +69,16 @@ export const BYOK_PROVIDERS: Readonly<Record<ByokId, ByokMeta>> = {
   groq: {
     id: 'groq',
     label: 'Groq',
-    // https://console.groq.com/docs/openai ; production models: https://console.groq.com/docs/models
+    // https://console.groq.com/docs/openai ; llama-3.3-70b-versatile was shut down on 2026-08-16 and
+    // openai/gpt-oss-120b is Groq's listed replacement (https://console.groq.com/docs/deprecations).
     url: 'https://api.groq.com/openai/v1/chat/completions',
-    defaultModel: 'llama-3.3-70b-versatile',
+    defaultModel: 'openai/gpt-oss-120b',
     keyUrl: 'https://console.groq.com/keys',
     privacyNote: 'Groq receives your question and the page text you send with it.',
   },
 };
 
-export const BYOK_ORDER: readonly ByokId[] = ['openrouter', 'gemini', 'groq'];
+export const BYOK_ORDER: readonly ByokId[] = ['g4f', 'openrouter', 'gemini', 'groq'];
 
 export interface OpenAiCompatibleConfig {
   readonly id: string;
@@ -126,7 +141,7 @@ export function byokProvider(
   });
 }
 
-/** The full chain in order: gpt4free targets, Puter.js, then the visitor's own keys. */
+/** The full chain in order: anonymous gpt4free (Pollinations), Puter.js, then the visitor's own keys. */
 export function createDefaultProviders(options: DefaultProviderOptions): Provider[] {
   const fetchOption = options.fetchImpl ? { fetchImpl: options.fetchImpl } : {};
   return [
@@ -139,15 +154,6 @@ export function createDefaultProviders(options: DefaultProviderOptions): Provide
       // A stream that arrives early waits for the next free slot, so allow up to 50 s.
       firstTokenMs: 50_000,
       minIntervalMs: POLLINATIONS_MIN_INTERVAL_MS,
-      ...fetchOption,
-    }),
-    openAiCompatibleProvider({
-      id: 'g4f-space',
-      label: 'gpt4free (g4f.space)',
-      group: 'gpt4free',
-      url: G4F_SPACE_URL,
-      model: 'auto',
-      firstTokenMs: 12_000,
       ...fetchOption,
     }),
     puterProvider(options.getPuter ?? getPuter),

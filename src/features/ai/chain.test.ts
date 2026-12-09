@@ -10,7 +10,7 @@ import {
   type Provider,
   type StreamEvent,
 } from './chain';
-import { createDefaultProviders } from './providers';
+import { BYOK_PROVIDERS, createDefaultProviders } from './providers';
 import { puterProvider, type PuterLike } from './puter';
 
 class MemoryStore implements BreakerStore {
@@ -292,7 +292,6 @@ describe('default provider chain with mocked network', () => {
       const headers = (init.headers ?? {}) as Record<string, string>;
       calls.push({ url, auth: headers.Authorization });
       if (url.includes('pollinations')) return new Response('busy', { status: 402, headers: { 'retry-after': '40' } });
-      if (url.includes('g4f.space')) return new Response('{"error":{"message":"No cake credits"}}', { status: 402 });
       if (url.includes('openrouter')) return new Response('bad key', { status: 401 });
       return sseResponse([
         'data: {"choices":[{"delta":{"reasoning":"thinking"}}]}\n\n',
@@ -310,7 +309,8 @@ describe('default provider chain with mocked network', () => {
       getPuter: () => puter,
       fetchImpl,
     });
-    expect(providers.map(p => p.id)).toEqual(['pollinations', 'g4f-space', 'puter', 'openrouter', 'gemini', 'groq']);
+    // Anonymous g4f.space always answers 402 "No cake credits" (checked 2026-12-09), so it is only a BYOK option.
+    expect(providers.map(p => p.id)).toEqual(['pollinations', 'puter', 'g4f', 'openrouter', 'gemini', 'groq']);
     expect(providers.some(p => /openai\.com/.test(String((p as { url?: string }).url)))).toBe(false);
 
     const store = new MemoryStore();
@@ -320,20 +320,56 @@ describe('default provider chain with mocked network', () => {
     expect(out.text).toBe('Namaste');
     expect(calls.map(c => new URL(c.url).host)).toEqual([
       'text.pollinations.ai',
-      'g4f.space',
       'openrouter.ai',
       'generativelanguage.googleapis.com',
     ]);
     expect(calls[0]?.auth).toBeUndefined();
-    expect(calls[1]?.auth).toBeUndefined();
-    expect(calls[2]?.auth).toBe('Bearer or-key');
-    expect(calls[3]?.auth).toBe('Bearer gm-key');
+    expect(calls[1]?.auth).toBe('Bearer or-key');
+    expect(calls[2]?.auth).toBe('Bearer gm-key');
     expect(out.states.find(s => s.kind === 'needs-action')).toMatchObject({ provider: 'puter', action: 'signin' });
-    // Pollinations 402 + Retry-After is a cool-down, g4f.space 402 is off for the visit, a bad key is off for the visit.
+    expect(out.states.find(s => s.kind === 'needs-action' && s.provider === 'g4f')).toMatchObject({ action: 'key' });
+    // Pollinations 402 + Retry-After is a cool-down, a bad key is off for the visit, a missing key sets no breaker.
     expect(activeBreaker(store, 'pollinations', Date.now())?.until).not.toBe('session');
-    expect(activeBreaker(store, 'g4f-space', Date.now())?.until).toBe('session');
     expect(activeBreaker(store, 'openrouter', Date.now())?.until).toBe('session');
+    expect(store.getItem('oriz-ai-cb:g4f')).toBeNull();
     expect(store.getItem('oriz-ai-cb:groq')).toBeNull();
+  });
+
+  it('sends a visitor gpt4free key to g4f.space with the auto model', async () => {
+    const calls: { url: string; auth: string | undefined; body: Record<string, unknown> }[] = [];
+    const fetchImpl = vi.fn(async (url: string, init: RequestInit) => {
+      const headers = (init.headers ?? {}) as Record<string, string>;
+      calls.push({ url, auth: headers.Authorization, body: JSON.parse(String(init.body)) as Record<string, unknown> });
+      if (url.includes('pollinations')) return new Response('busy', { status: 402, headers: { 'retry-after': '40' } });
+      return sseResponse(['data: {"choices":[{"delta":{"content":"auto ok"}}]}\n\n', 'data: [DONE]\n\n']);
+    });
+    const puter: PuterLike = {
+      auth: { isSignedIn: () => false, signIn: async () => undefined },
+      ai: { chat: async () => (async function* () {})() },
+    };
+    const providers = createDefaultProviders({
+      getKey: id => (id === 'g4f' ? 'g4f-key' : undefined),
+      getPuter: () => puter,
+      fetchImpl,
+    });
+    const out = collect();
+    const result = await runChain({ providers, messages: MESSAGES, storage: new MemoryStore(), ...out });
+    expect(result).toEqual({ ok: true, provider: 'g4f' });
+    expect(out.text).toBe('auto ok');
+    expect(calls).toHaveLength(2);
+    expect(calls[1]).toMatchObject({
+      url: 'https://g4f.space/v1/chat/completions',
+      auth: 'Bearer g4f-key',
+      body: { model: 'auto', stream: true },
+    });
+  });
+
+  it('uses current free default models for the BYOK providers', () => {
+    // OpenRouter: the free models router is listed at price 0 (api/v1/models, 2026-12-09).
+    expect(BYOK_PROVIDERS.openrouter.defaultModel).toBe('openrouter/free');
+    // Groq shut down llama-3.3-70b-versatile on 2026-08-16; its listed replacement is openai/gpt-oss-120b.
+    expect(BYOK_PROVIDERS.groq.defaultModel).toBe('openai/gpt-oss-120b');
+    expect(BYOK_PROVIDERS.g4f.defaultModel).toBe('auto');
   });
 
   it('uses Puter when the visitor is signed in', async () => {

@@ -207,7 +207,7 @@ export function classifyFailure(error: unknown, abortReason: unknown, now: numbe
   }
   if (status === 402) {
     // Pollinations sends 402 with Retry-After when its free per-IP limit is used up (a cool-down).
-    // g4f.space sends 402 "No cake credits" without it, which lasts for the visit.
+    // g4f.space sends 402 "No cake credits" without it (no credits on that key), which lasts for the visit.
     const reason = 'HTTP 402';
     if (retryAfter !== undefined && retryAfter > 0) {
       return {
