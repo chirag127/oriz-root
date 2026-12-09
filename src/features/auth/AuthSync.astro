@@ -1,0 +1,21 @@
+---
+// Included once by BaseLayout. Renders nothing. When Firebase is configured and this browser
+// signed in before, it loads Firebase and keeps saved items in sync. Signed-out visitors and
+// sites without PUBLIC_FIREBASE_* download no Firebase code.
+---
+
+<script>
+  import { firebaseConfigFromEnv } from './config';
+  import { isAuthActive } from './session-flags';
+
+  const config = firebaseConfigFromEnv(import.meta.env);
+  if (config) {
+    const active = isAuthActive();
+    for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-auth-link]')) {
+      link.textContent = active ? 'Account' : 'Sign in';
+    }
+    if (active && !window.location.pathname.startsWith('/account/')) {
+      void import('./background-sync').then(module => module.startBackgroundSync(config));
+    }
+  }
+</script>

@@ -12,6 +12,7 @@ import ConsentBanner from '../components/ConsentBanner.astro';
 import AnalyticsHead from '../components/AnalyticsHead.astro';
 import AdsLoader from '../components/AdsLoader.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
+import AuthSync from '../features/auth/AuthSync.astro';
 import { SITE, type NavItem } from '../lib/site';
 
 export interface Props {
@@ -82,6 +83,7 @@ const breadcrumbLd =
     </main>
     <SiteFooter />
     <AdsLoader />
+    <AuthSync />
     <script>
       import { registerSW } from 'virtual:pwa-register';
       import { initSentryLazy } from '../lib/sentry';
