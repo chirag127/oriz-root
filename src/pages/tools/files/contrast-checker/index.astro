@@ -1,0 +1,29 @@
+---
+import FileToolLayout from '../../../../tools/files/FileToolLayout.astro';
+import { getFileTool } from '../../../../tools/files/tools';
+
+const tool = getFileTool('contrast-checker');
+---
+
+<FileToolLayout tool={tool}>
+  <h2>Check your colours</h2>
+  <p>
+    Use the Oriz colour converter. It checks text and background colours against WCAG 2.2 contrast rules, and it runs
+    in your browser.
+  </p>
+  <p><a class="btn" href="/tools/dev/colour-converter/">Open the colour contrast checker</a></p>
+  <h2>What the numbers mean</h2>
+  <ul>
+    <li>Normal text needs 4.5:1 for level AA and 7:1 for level AAA (WCAG 2.2, SC 1.4.3 and 1.4.6).</li>
+    <li>Large text needs 3:1 for AA and 4.5:1 for AAA.</li>
+    <li>Oriz itself uses 7:1 or better for all text.</li>
+  </ul>
+  <p>
+    Source: <a href="https://www.w3.org/TR/WCAG22/#contrast-enhanced">W3C, WCAG 2.2, Contrast (Enhanced)</a> and
+    <a href="https://www.w3.org/TR/WCAG22/#contrast-minimum">Contrast (Minimum)</a>.
+  </p>
+  <h2>Other checkers</h2>
+  <ul>
+    <li><a href="https://webaim.org/resources/contrastchecker/">WebAIM contrast checker</a> (external site)</li>
+  </ul>
+</FileToolLayout>

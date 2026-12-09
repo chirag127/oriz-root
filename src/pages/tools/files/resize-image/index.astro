@@ -1,0 +1,11 @@
+---
+import FileToolLayout from '../../../../tools/files/FileToolLayout.astro';
+import ResizeImageTool from '../../../../tools/files/ResizeImageTool';
+import { getFileTool } from '../../../../tools/files/tools';
+
+const tool = getFileTool('resize-image');
+---
+
+<FileToolLayout tool={tool}>
+  <ResizeImageTool client:load />
+</FileToolLayout>

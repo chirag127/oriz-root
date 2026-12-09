@@ -1,0 +1,24 @@
+---
+import type { FilePrivacy } from './tools';
+
+export interface Props {
+  privacy: FilePrivacy;
+}
+
+const { privacy } = Astro.props;
+
+const message =
+  privacy === 'files'
+    ? 'Runs on your device. Your files are processed inside this browser tab and are never uploaded to Oriz or any server.'
+    : privacy === 'text'
+      ? 'Runs on your device. Text you paste here stays inside this browser tab and is never sent to any server.'
+      : 'No upload. Oriz does not receive or store the colours or files you check on linked contrast tools.';
+---
+
+<div class="alert alert--info" role="note">
+  <span class="alert__icon" aria-hidden="true">i</span>
+  <div class="alert__body">
+    <span class="alert__label">Private, no upload. </span>
+    {message}
+  </div>
+</div>

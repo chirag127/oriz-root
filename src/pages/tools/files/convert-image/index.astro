@@ -1,0 +1,11 @@
+---
+import FileToolLayout from '../../../../tools/files/FileToolLayout.astro';
+import ConvertImageTool from '../../../../tools/files/ConvertImageTool';
+import { getFileTool } from '../../../../tools/files/tools';
+
+const tool = getFileTool('convert-image');
+---
+
+<FileToolLayout tool={tool}>
+  <ConvertImageTool client:load />
+</FileToolLayout>

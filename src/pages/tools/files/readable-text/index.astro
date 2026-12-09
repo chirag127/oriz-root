@@ -1,0 +1,11 @@
+---
+import FileToolLayout from '../../../../tools/files/FileToolLayout.astro';
+import ReadableTextTool from '../../../../tools/files/ReadableTextTool';
+import { getFileTool } from '../../../../tools/files/tools';
+
+const tool = getFileTool('readable-text');
+---
+
+<FileToolLayout tool={tool}>
+  <ReadableTextTool client:load />
+</FileToolLayout>

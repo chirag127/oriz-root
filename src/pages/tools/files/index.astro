@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageIntro from '../../../components/PageIntro.astro';
+import FilePrivacyNote from '../../../tools/files/FilePrivacyNote.astro';
+import { FILE_TOOLS } from '../../../tools/files/tools';
+import '../../../tools/files/files.css';
+
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Tools', href: '/tools/' },
+  { label: 'Files & Reading', href: '/tools/files/' },
+];
+---
+
+<BaseLayout
+  title="File and reading tools"
+  description="Merge, split and compress PDFs, convert images and clean up text. Everything runs in your browser."
+  path="/tools/files/"
+  breadcrumbs={crumbs}
+>
+  <div class="stack">
+    <PageIntro
+      title="File and reading tools"
+      lead="Merge, split and compress PDFs, convert images and clean up text. Everything runs in your browser."
+    />
+    <FilePrivacyNote privacy="files" />
+    <div class="card-grid">
+      {
+        FILE_TOOLS.map(tool => (
+          <article class="card">
+            <h2>
+              <a href={tool.href}>{tool.title}</a>
+            </h2>
+            <p>{tool.description}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</BaseLayout>

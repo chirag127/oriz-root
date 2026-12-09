@@ -1,0 +1,11 @@
+---
+import FileToolLayout from '../../../../tools/files/FileToolLayout.astro';
+import CompressPdfTool from '../../../../tools/files/CompressPdfTool';
+import { getFileTool } from '../../../../tools/files/tools';
+
+const tool = getFileTool('compress-pdf');
+---
+
+<FileToolLayout tool={tool}>
+  <CompressPdfTool client:load />
+</FileToolLayout>

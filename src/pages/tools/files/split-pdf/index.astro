@@ -1,0 +1,11 @@
+---
+import FileToolLayout from '../../../../tools/files/FileToolLayout.astro';
+import SplitPdfTool from '../../../../tools/files/SplitPdfTool';
+import { getFileTool } from '../../../../tools/files/tools';
+
+const tool = getFileTool('split-pdf');
+---
+
+<FileToolLayout tool={tool}>
+  <SplitPdfTool client:load />
+</FileToolLayout>
