@@ -1,0 +1,30 @@
+---
+import type { NavItem } from '../lib/site';
+
+export interface Props {
+  items: readonly NavItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<nav class="breadcrumb-nav" aria-label="Breadcrumb">
+  <ol>
+    {
+      items.map((item, index) => (
+        <li>
+          {index === items.length - 1 ? (
+            <a href={item.href} aria-current="page">
+              {item.label}
+            </a>
+          ) : (
+            <>
+              <a href={item.href}>{item.label}</a>
+              <span aria-hidden="true">/</span>
+            </>
+          )}
+        </li>
+      ))
+    }
+  </ol>
+</nav>

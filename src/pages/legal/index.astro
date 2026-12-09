@@ -1,0 +1,11 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { LEGAL_NAV } from '../../lib/site';
+---
+
+<BaseLayout title="Legal" description="Privacy, terms, disclosures and data rights for Oriz." path="/legal/">
+  <h1>Legal</h1>
+  <ul>
+    {LEGAL_NAV.filter((item) => item.href.startsWith('/legal/')).map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+  </ul>
+</BaseLayout>

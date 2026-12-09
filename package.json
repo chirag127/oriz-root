@@ -1,0 +1,62 @@
+{
+  "name": "oriz-in",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Oriz: free tools, guides, data and card comparisons for India.",
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "npm@12.2.3",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && pagefind --site dist && node scripts/check-dist.ts",
+    "preview": "astro preview",
+    "preview:worker": "wrangler dev",
+    "typecheck": "astro check",
+    "lint": "stylelint \"src/**/*.css\"",
+    "test": "vitest run",
+    "test:a11y": "playwright test",
+    "check": "npm run typecheck && npm run lint && npm test",
+    "check:dist": "node scripts/check-dist.ts",
+    "sync:clear-paper": "node scripts/sync-clear-paper.ts",
+    "icons": "node scripts/make-icons.ts",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "@astrojs/react": "7.1.9",
+    "@astrojs/sitemap": "3.7.7",
+    "@fontsource/atkinson-hyperlegible": "5.3.1",
+    "@fontsource/atkinson-hyperlegible-mono": "5.3.1",
+    "@sentry/browser": "11.24.0",
+    "@vite-pwa/astro": "2.0.5",
+    "astro": "7.4.14",
+    "decimal.js": "10.6.0",
+    "firebase": "13.4.0",
+    "posthog-js": "1.458.0",
+    "qrcode": "1.5.4",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.65.2",
+    "@sentry/vite-plugin": "11.24.0",
+    "@types/node": "26.6.11",
+    "@types/qrcode": "1.5.6",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "pagefind": "1.6.0",
+    "sharp": "0.35.6",
+    "stylelint": "18.2.0",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2",
+    "wrangler": "4.172.1"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "workerd@1.20261207.1": true
+  }
+}

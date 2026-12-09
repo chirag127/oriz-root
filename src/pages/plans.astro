@@ -1,0 +1,62 @@
+---
+// Donation options. Each one stays hidden until its PUBLIC_* env value is set.
+import QRCode from 'qrcode';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import { buildDonationOptions, buildUpiUri } from '../lib/donations';
+
+const env = import.meta.env;
+const options = buildDonationOptions({
+  githubSponsorsOrg: env.PUBLIC_GITHUB_SPONSORS_ORG,
+  githubSponsorsPersonal: env.PUBLIC_GITHUB_SPONSORS_PERSONAL,
+  buyMeACoffeeUrl: env.PUBLIC_BUYMEACOFFEE_URL,
+  kofiUrl: env.PUBLIC_KOFI_URL,
+  razorpayLink: env.PUBLIC_RAZORPAY_LINK,
+});
+const upiUri = env.PUBLIC_UPI_ID ? buildUpiUri(env.PUBLIC_UPI_ID, env.PUBLIC_UPI_NAME ?? 'Oriz') : undefined;
+const upiSvg = upiUri ? await QRCode.toString(upiUri, { type: 'svg', margin: 2, color: { dark: '#1A1713', light: '#FFFFFF' } }) : undefined;
+---
+
+<BaseLayout title="Plans" description="Support Oriz with a donation and get recognition perks." path="/plans/">
+  <PageIntro title="Plans and support" lead="Oriz is free. Donations pay for data checks and new tools." />
+  <h2>Recognition perks</h2>
+  <ul>
+    <li>Any amount: your name on the supporters list, if you want it.</li>
+    <li>Monthly supporters: early access to new tools and a say in what we build next.</li>
+  </ul>
+  <h2>Ways to give</h2>
+  {
+    options.length === 0 && !upiSvg ? (
+      <p>Donation options will appear here soon.</p>
+    ) : (
+      <ul class="card-grid" role="list">
+        {options.map((option) => (
+          <li class="card">
+            <h3>{option.label}</h3>
+            <p>{option.note}</p>
+            <p>
+              <a class="btn" href={option.href} rel="noopener">
+                Give with {option.label}
+              </a>
+            </p>
+          </li>
+        ))}
+        {upiSvg && (
+          <li class="card">
+            <h3>UPI (India)</h3>
+            <p>Scan with any UPI app, or open the link on your phone.</p>
+            <figure>
+              <Fragment set:html={upiSvg} />
+              <figcaption>UPI QR code for Oriz</figcaption>
+            </figure>
+            <p>
+              <a class="btn" href={upiUri}>
+                Pay with a UPI app
+              </a>
+            </p>
+          </li>
+        )}
+      </ul>
+    )
+  }
+</BaseLayout>

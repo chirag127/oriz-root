@@ -1,0 +1,3 @@
+{
+  "extends": ["./vendor/clear-paper/stylelint.json"]
+}

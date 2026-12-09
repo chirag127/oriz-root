@@ -1,0 +1,27 @@
+---
+import { PRIMARY_NAV, SITE, isNavItemActive } from '../lib/site';
+
+const pathname = Astro.url.pathname;
+---
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="site-brand" href="/">{SITE.domain}</a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        {
+          PRIMARY_NAV.map((item) => (
+            <li>
+              <a href={item.href} aria-current={isNavItemActive(pathname, item.href) ? 'page' : undefined}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+        <li>
+          <a href="/search/" aria-current={isNavItemActive(pathname, '/search/') ? 'page' : undefined}>Search</a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>

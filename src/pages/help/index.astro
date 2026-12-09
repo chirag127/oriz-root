@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageIntro from '../../components/PageIntro.astro';
+
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Help', href: '/help/' },
+];
+---
+
+<BaseLayout title="Help" description="Help with Oriz tools, accounts and privacy." path="/help/" breadcrumbs={crumbs}>
+  <PageIntro title="Help" lead="Help with Oriz tools, accounts and privacy." />
+  <p>Help articles are being added. Until then, see the <a href="/contact/">contact page</a>.</p>
+</BaseLayout>

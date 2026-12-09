@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import MailLink from '../components/MailLink.astro';
+import { CONTACT_ADDRESSES } from '../lib/site';
+---
+
+<BaseLayout title="Contact" description="Email addresses for Oriz support, privacy, security and more." path="/contact/">
+  <PageIntro title="Contact" lead="Email is the only way to reach us. Pick the address that fits your message." />
+  <dl>
+    {
+      CONTACT_ADDRESSES.map((c) => (
+        <>
+          <dt>{c.role}</dt>
+          <dd>
+            <MailLink user={c.user} domain={c.domain} />. {c.note}
+          </dd>
+        </>
+      ))
+    }
+  </dl>
+</BaseLayout>

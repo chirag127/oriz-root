@@ -1,0 +1,15 @@
+---
+// Folder contract: guides arrive later as a content collection; this is the empty shell.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageIntro from '../../components/PageIntro.astro';
+
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Guides', href: '/blog/' },
+];
+---
+
+<BaseLayout title="Guides" description="Plain-language guides on money, tax and paperwork in India." path="/blog/" breadcrumbs={crumbs}>
+  <PageIntro title="Guides" lead="Plain-language guides on money, tax and paperwork in India." />
+  <p>The first guides are being written.</p>
+</BaseLayout>

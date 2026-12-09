@@ -1,0 +1,93 @@
+---
+import '@fontsource/atkinson-hyperlegible/400.css';
+import '@fontsource/atkinson-hyperlegible/700.css';
+import '@fontsource/atkinson-hyperlegible-mono/400.css';
+import '../../vendor/clear-paper/clear-paper.css';
+import '../styles/site.css';
+import { pwaInfo } from 'virtual:pwa-info';
+import Seo from '../components/Seo.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import ConsentBanner from '../components/ConsentBanner.astro';
+import AnalyticsHead from '../components/AnalyticsHead.astro';
+import AdsLoader from '../components/AdsLoader.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { SITE, type NavItem } from '../lib/site';
+
+export interface Props {
+  title: string;
+  description: string;
+  path?: string;
+  image?: string;
+  type?: 'website' | 'article';
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown>[];
+  breadcrumbs?: readonly NavItem[];
+}
+
+const { title, description, path, image, type, noindex, jsonLd = [], breadcrumbs } = Astro.props;
+const hasSidebar = Astro.slots.has('sidebar');
+const site = Astro.site ?? new URL(SITE.url);
+const breadcrumbLd =
+  breadcrumbs && breadcrumbs.length > 0
+    ? [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: breadcrumbs.map((item, index) => ({
+            '@type': 'ListItem',
+            position: index + 1,
+            name: item.label,
+            item: new URL(item.href, site).href,
+          })),
+        },
+      ]
+    : [];
+---
+
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#FAF7F0" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/pwa-192.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <Seo
+      title={title}
+      description={description}
+      path={path}
+      image={image}
+      type={type}
+      noindex={noindex}
+      jsonLd={[...breadcrumbLd, ...jsonLd]}
+    />
+    {pwaInfo && <Fragment set:html={pwaInfo.webManifest.linkTag} />}
+    <AnalyticsHead />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <SiteHeader />
+    <main id="main" tabindex="-1" class="container">
+      <ConsentBanner />
+      {breadcrumbs && breadcrumbs.length > 0 && <Breadcrumbs items={breadcrumbs} />}
+      <div class:list={['content-shell', { 'content-shell--with-sidebar': hasSidebar }]}>
+        <div class="content-main" data-pagefind-body>
+          <slot />
+        </div>
+        {hasSidebar && <slot name="sidebar" />}
+      </div>
+    </main>
+    <SiteFooter />
+    <AdsLoader />
+    <script>
+      import { registerSW } from 'virtual:pwa-register';
+      import { initSentryLazy } from '../lib/sentry';
+
+      registerSW({ immediate: true });
+      initSentryLazy(import.meta.env.PUBLIC_SENTRY_DSN);
+    </script>
+  </body>
+</html>

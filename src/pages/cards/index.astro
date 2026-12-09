@@ -1,0 +1,15 @@
+---
+// Folder contract: card JSON (card.schema.json) lives in src/cards/<bank>/, pages in src/pages/cards/.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageIntro from '../../components/PageIntro.astro';
+
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Cards', href: '/cards/' },
+];
+---
+
+<BaseLayout title="Cards" description="Compare Indian credit cards with dated fee and reward history." path="/cards/" breadcrumbs={crumbs}>
+  <PageIntro title="Cards" lead="Compare Indian credit cards with dated fee and reward history." />
+  <p>Card comparisons are being added.</p>
+</BaseLayout>

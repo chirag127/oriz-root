@@ -1,0 +1,16 @@
+---
+// Folder contract: dataset files live in src/data/<dataset>/, pages in src/pages/data/<dataset>/.
+// Every dataset cites its official source; unknown values are null, never guessed.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageIntro from '../../components/PageIntro.astro';
+
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Data', href: '/data/' },
+];
+---
+
+<BaseLayout title="Data" description="Open datasets for India with sources and downloads." path="/data/" breadcrumbs={crumbs}>
+  <PageIntro title="Data" lead="Open datasets for India with sources and downloads." />
+  <p>Datasets are being added. Each one will name its official source and the date it was checked.</p>
+</BaseLayout>

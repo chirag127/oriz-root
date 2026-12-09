@@ -1,0 +1,7 @@
+site: dist
+force_language: en
+max_fragments: 2000
+exclude_selectors:
+  - "nav"
+  - "footer"
+  - "[data-no-search]"

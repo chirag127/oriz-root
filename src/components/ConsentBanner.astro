@@ -1,0 +1,123 @@
+---
+// Small own consent banner: normal flow at the top of <main>, never fixed, never a modal.
+// Shown only when at least one consent-gated service (GA4, Clarity, PostHog, AdSense) is configured.
+---
+
+<section id="consent-banner" class="consent-banner" aria-labelledby="consent-title" hidden>
+  <h2 class="consent-banner__title" id="consent-title">Your privacy choices</h2>
+  <p>
+    Cloudflare Web Analytics counts visits without cookies, and error reports are sent without personal data. With your
+    permission we also use Google Analytics, Microsoft Clarity and PostHog surveys to learn which pages help. Read the
+    <a href="/legal/privacy/">privacy notice</a>.
+  </p>
+  <div class="cluster consent-banner__actions">
+    <button type="button" class="btn" data-consent-accept>Accept analytics</button>
+    <button type="button" class="btn" data-consent-reject>Reject</button>
+  </div>
+  <details class="consent-banner__details">
+    <summary>Choose what to allow</summary>
+    <fieldset class="field">
+      <legend>Optional services</legend>
+      <div class="choice">
+        <input type="checkbox" id="consent-analytics" name="analytics" />
+        <label for="consent-analytics">Analytics (Google Analytics 4)</label>
+      </div>
+      <div class="choice">
+        <input type="checkbox" id="consent-behaviour" name="behaviour" />
+        <label for="consent-behaviour">Behaviour (Microsoft Clarity)</label>
+      </div>
+      <div class="choice">
+        <input type="checkbox" id="consent-surveys" name="surveys" />
+        <label for="consent-surveys">Surveys and product analytics (PostHog)</label>
+      </div>
+      <div class="choice">
+        <input type="checkbox" id="consent-ads-optout" name="adsOptOut" />
+        <label for="consent-ads-optout">Do not show me ads</label>
+      </div>
+    </fieldset>
+    <button type="button" class="btn btn--secondary" data-consent-save>Save choices</button>
+  </details>
+  <p class="visually-hidden" role="status" id="consent-status"></p>
+</section>
+
+<script>
+  import {
+    applyConsentToAnalytics,
+    createConsentChoice,
+    hasGlobalPrivacyControl,
+    readConsent,
+    writeConsent,
+    type ConsentChoice,
+  } from '../lib/consent';
+  import { isAdsEnabled } from '../lib/site';
+
+  const config = {
+    gaId: import.meta.env.PUBLIC_GA_ID,
+    clarityId: import.meta.env.PUBLIC_CLARITY_ID,
+    posthogKey: import.meta.env.PUBLIC_POSTHOG_KEY,
+    posthogHost: import.meta.env.PUBLIC_POSTHOG_HOST,
+  };
+  const adsOn = isAdsEnabled(import.meta.env.PUBLIC_ADS_ENABLED) && Boolean(import.meta.env.PUBLIC_ADSENSE_CLIENT);
+  const needsBanner = Boolean(config.gaId || config.clarityId || config.posthogKey || adsOn);
+
+  const banner = document.getElementById('consent-banner');
+  const status = document.getElementById('consent-status');
+  const box = (id: string): HTMLInputElement | null => document.getElementById(id) as HTMLInputElement | null;
+
+  function fill(choice: ConsentChoice | null): void {
+    const set = (id: string, value: boolean): void => {
+      const el = box(id);
+      if (el) el.checked = value;
+    };
+    set('consent-analytics', choice?.analytics ?? false);
+    set('consent-behaviour', choice?.behaviour ?? false);
+    set('consent-surveys', choice?.surveys ?? false);
+    set('consent-ads-optout', choice?.adsOptOut ?? false);
+  }
+
+  function save(choice: ConsentChoice): void {
+    writeConsent(choice);
+    applyConsentToAnalytics(choice, config);
+    document.dispatchEvent(new CustomEvent('oriz:consent', { detail: choice }));
+    if (status) status.textContent = 'Your privacy choices are saved.';
+    if (banner) banner.hidden = true;
+  }
+
+  let current = readConsent();
+  if (!current && hasGlobalPrivacyControl()) {
+    current = createConsentChoice({ adsOptOut: true });
+    writeConsent(current);
+  }
+
+  if (current) {
+    applyConsentToAnalytics(current, config);
+  } else if (needsBanner && banner) {
+    banner.hidden = false;
+  }
+
+  document.querySelector('[data-consent-accept]')?.addEventListener('click', () => {
+    save(createConsentChoice({ analytics: true, behaviour: true, surveys: true, adsOptOut: false }));
+  });
+  document.querySelector('[data-consent-reject]')?.addEventListener('click', () => {
+    save(createConsentChoice({ adsOptOut: true }));
+  });
+  document.querySelector('[data-consent-save]')?.addEventListener('click', () => {
+    save(
+      createConsentChoice({
+        analytics: box('consent-analytics')?.checked,
+        behaviour: box('consent-behaviour')?.checked,
+        surveys: box('consent-surveys')?.checked,
+        adsOptOut: box('consent-ads-optout')?.checked,
+      }),
+    );
+  });
+  for (const opener of document.querySelectorAll('[data-consent-open]')) {
+    opener.addEventListener('click', () => {
+      if (!banner) return;
+      fill(readConsent());
+      banner.hidden = false;
+      banner.querySelector<HTMLElement>('h2')?.setAttribute('tabindex', '-1');
+      banner.querySelector<HTMLElement>('h2')?.focus();
+    });
+  }
+</script>

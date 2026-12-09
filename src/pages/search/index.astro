@@ -1,0 +1,16 @@
+---
+// Pagefind Component UI, inline (no modal). Built by `pagefind --site dist` after astro build.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Search" description="Search Oriz tools, guides and data." path="/search/">
+  <h1>Search</h1>
+  <p id="search-help">Type a word to search tools, guides and data. Results appear below.</p>
+  <div data-no-search>
+    <pagefind-input placeholder="For example: GST" aria-label="Search Oriz" aria-describedby="search-help"></pagefind-input>
+    <pagefind-results></pagefind-results>
+  </div>
+  <noscript><p>Search needs JavaScript. Use the main menu to browse instead.</p></noscript>
+  <link rel="stylesheet" href="/pagefind/pagefind-component-ui.css" />
+  <script is:inline type="module" src="/pagefind/pagefind-component-ui.js"></script>
+</BaseLayout>

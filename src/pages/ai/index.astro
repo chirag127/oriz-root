@@ -1,0 +1,16 @@
+---
+// Folder contract: the chat island goes in src/features/ai/. Provider chain: gpt4free, then Puter.js,
+// then the visitor's own key (OpenRouter, Gemini, Groq) kept in memory. No site-owned AI key.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageIntro from '../../components/PageIntro.astro';
+
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'AI', href: '/ai/' },
+];
+---
+
+<BaseLayout title="AI chat" description="Ask questions about Oriz pages with a free AI chat." path="/ai/" breadcrumbs={crumbs}>
+  <PageIntro title="AI chat" lead="Ask questions about Oriz pages with a free AI chat." />
+  <p>The chat is being built. It will not need an account, and Oriz will not store your messages.</p>
+</BaseLayout>

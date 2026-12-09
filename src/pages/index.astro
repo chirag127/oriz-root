@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { PRIMARY_NAV, SITE } from '../lib/site';
+
+const sections: Record<string, string> = {
+  Tools: 'Calculators, converters and checkers that run in your browser.',
+  Guides: 'Plain-language guides on money, tax and daily paperwork.',
+  Data: 'Open datasets with sources and download links.',
+  Cards: 'Credit card comparisons with dated devaluation history.',
+  AI: 'Ask questions about any page with a free AI chat.',
+  Plans: 'Support Oriz and see what we plan next.',
+};
+---
+
+<BaseLayout title={SITE.name} description={SITE.tagline} path="/">
+  <h1>Free tools, guides and data for India</h1>
+  <p>{SITE.tagline} Everything is free, fast and readable, and most tools work without sending your data anywhere.</p>
+  <ul class="card-grid" role="list">
+    {
+      PRIMARY_NAV.map((item) => (
+        <li class="card">
+          <h2>
+            <a href={item.href}>{item.label}</a>
+          </h2>
+          <p>{sections[item.label]}</p>
+        </li>
+      ))
+    }
+  </ul>
+</BaseLayout>

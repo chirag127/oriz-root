@@ -1,0 +1,26 @@
+---
+// Kit (ConvertKit) form. Hidden until PUBLIC_KIT_FORM_ID is set.
+// Endpoint shape https://app.kit.com/forms/<id>/subscriptions with field email_address [LIKELY: Kit embed markup];
+// confirm against the form's own embed code before launch.
+const formId = import.meta.env.PUBLIC_KIT_FORM_ID;
+---
+
+{
+  formId && (
+    <section class="newsletter-box" aria-labelledby="newsletter-title">
+      <h2 class="newsletter-box__title" id="newsletter-title">
+        Get new guides by email
+      </h2>
+      <p>One short email when new guides or tools go live. Unsubscribe at any time.</p>
+      <form action={`https://app.kit.com/forms/${encodeURIComponent(formId)}/subscriptions`} method="post">
+        <div class="field">
+          <label for="newsletter-email">Email address</label>
+          <input class="input" id="newsletter-email" name="email_address" type="email" autocomplete="email" required />
+        </div>
+        <button class="btn" type="submit">
+          Subscribe
+        </button>
+      </form>
+    </section>
+  )
+}

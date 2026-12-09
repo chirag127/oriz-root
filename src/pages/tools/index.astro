@@ -1,0 +1,16 @@
+---
+// Folder contract: each tool group lives in src/tools/<group>/ (React islands and pure logic),
+// and its pages live in src/pages/tools/<group>/<tool>/index.astro.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageIntro from '../../components/PageIntro.astro';
+
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Tools', href: '/tools/' },
+];
+---
+
+<BaseLayout title="Tools" description="Free calculators, converters and checkers for India." path="/tools/" breadcrumbs={crumbs}>
+  <PageIntro title="Tools" lead="Free calculators, converters and checkers for India." />
+  <p>Tools are being added. Check back soon.</p>
+</BaseLayout>
