@@ -2,3 +2,4 @@
 // exported array at build time (title, href, description, group).
 export { FILE_TOOLS } from './files/tools';
 export { FINANCE_REGISTRY } from './finance/tools';
+export { DEV_TOOLS } from './dev/tools';

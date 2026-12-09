@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageIntro from '../../../components/PageIntro.astro';
+import { DEV_TOOLS } from '../../../tools/dev/tools';
+
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Tools', href: '/tools/' },
+  { label: 'Developer tools', href: '/tools/dev/' },
+];
+---
+
+<BaseLayout
+  title="Developer tools"
+  description="Free developer tools that run in your browser: JSON, YAML, regex, diff, hashes, JWT, UUID, QR codes and more."
+  path="/tools/dev/"
+  breadcrumbs={crumbs}
+>
+  <PageIntro
+    title="Developer tools"
+    lead="Format, convert, decode and check data. Every tool runs in your browser, so nothing you paste is uploaded."
+  />
+  <ul class="card-grid" role="list">
+    {
+      DEV_TOOLS.map(tool => (
+        <li class="card">
+          <h2>
+            <a href={tool.href}>{tool.title}</a>
+          </h2>
+          <p>{tool.description}</p>
+        </li>
+      ))
+    }
+  </ul>
+</BaseLayout>

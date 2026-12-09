@@ -1,0 +1,91 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import PageIntro from '../../../../components/PageIntro.astro';
+import Sidebar from '../../../../components/Sidebar.astro';
+import { SITE } from '../../../../lib/site';
+import { DEV_TOOLS, type DevToolInfo } from '../../../../tools/dev/tools';
+import JsonFormatter from '../../../../tools/dev/components/JsonFormatter';
+import JsonConverter from '../../../../tools/dev/components/JsonConverter';
+import YamlValidator from '../../../../tools/dev/components/YamlValidator';
+import RegexTester from '../../../../tools/dev/components/RegexTester';
+import TextDiff from '../../../../tools/dev/components/TextDiff';
+import HashGenerator from '../../../../tools/dev/components/HashGenerator';
+import EncoderDecoder from '../../../../tools/dev/components/EncoderDecoder';
+import JwtDecoder from '../../../../tools/dev/components/JwtDecoder';
+import UuidGenerator from '../../../../tools/dev/components/UuidGenerator';
+import TimestampConverter from '../../../../tools/dev/components/TimestampConverter';
+import CaseConverter from '../../../../tools/dev/components/CaseConverter';
+import QrGenerator from '../../../../tools/dev/components/QrGenerator';
+import ColourConverter from '../../../../tools/dev/components/ColourConverter';
+import MarkdownPreview from '../../../../tools/dev/components/MarkdownPreview';
+import CronExplainer from '../../../../tools/dev/components/CronExplainer';
+import WordCounter from '../../../../tools/dev/components/WordCounter';
+import '../../../../tools/dev/dev-tools.css';
+
+export function getStaticPaths() {
+  return DEV_TOOLS.map(tool => ({ params: { slug: tool.slug }, props: { tool } }));
+}
+
+interface Props {
+  tool: DevToolInfo;
+}
+
+const { tool } = Astro.props;
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Tools', href: '/tools/' },
+  { label: 'Developer tools', href: '/tools/dev/' },
+  { label: tool.title, href: tool.href },
+];
+const appJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: tool.title,
+  description: tool.description,
+  url: new URL(tool.href, SITE.url).href,
+  applicationCategory: 'DeveloperApplication',
+  operatingSystem: 'Any (web browser)',
+  isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
+};
+const s = tool.slug;
+---
+
+<BaseLayout title={tool.title} description={tool.description} path={tool.href} breadcrumbs={crumbs} jsonLd={[appJsonLd]}>
+  <div class="stack">
+    <PageIntro title={tool.title} lead={tool.description} />
+    <div class="alert alert--info" role="note">
+      <span class="alert__icon" aria-hidden="true">i</span>
+      <div class="alert__body">
+        <p>
+          <span class="alert__label">Private, no upload. </span>
+          Runs on your device. What you type or choose stays in this browser tab and is never sent to any server.
+        </p>
+      </div>
+    </div>
+    <noscript>
+      <p>This tool needs JavaScript. It runs only in your browser.</p>
+    </noscript>
+    {s === 'json-formatter' && <JsonFormatter client:load />}
+    {s === 'json-converter' && <JsonConverter client:load />}
+    {s === 'yaml-validator' && <YamlValidator client:load />}
+    {s === 'regex-tester' && <RegexTester client:load />}
+    {s === 'text-diff' && <TextDiff client:load />}
+    {s === 'hash-generator' && <HashGenerator client:load />}
+    {s === 'encoder-decoder' && <EncoderDecoder client:load />}
+    {s === 'jwt-decoder' && <JwtDecoder client:load />}
+    {s === 'uuid-generator' && <UuidGenerator client:load />}
+    {s === 'timestamp-converter' && <TimestampConverter client:load />}
+    {s === 'case-converter' && <CaseConverter client:load />}
+    {s === 'qr-generator' && <QrGenerator client:load />}
+    {s === 'colour-converter' && <ColourConverter client:load />}
+    {s === 'markdown-preview' && <MarkdownPreview client:load />}
+    {s === 'cron-explainer' && <CronExplainer client:load />}
+    {s === 'word-counter' && <WordCounter client:load />}
+    <details>
+      <summary>How this tool works</summary>
+      <p>{tool.about}</p>
+    </details>
+  </div>
+  <Sidebar slot="sidebar" title="Developer tools" links={DEV_TOOLS.map(t => ({ label: t.title, href: t.href }))} />
+</BaseLayout>
