@@ -1,0 +1,740 @@
+[
+ {
+  "schemaVersion": "1.1",
+  "id": "svc-bank-rupay-classic-debit",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "research-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.svc.bank.in/rupay-classic-debit-card",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.svc.bank.in/products",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.svc.bank.in/fees-charges",
+     "title": null,
+     "page": null,
+     "kind": "fee-schedule",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.svc.bank.in/sites/default/files/document/SOC_30042026.pdf",
+     "title": null,
+     "page": null,
+     "kind": "fee-schedule",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.svc.bank.in/sites/default/files/2023-05/ContactlessCardFeatures_SVCBank_2023.pdf",
+     "title": null,
+     "page": null,
+     "kind": "benefits-pdf",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.svc.bank.in/svc-rewards",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.svcbank.com/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "RuPay Classic Debit Card",
+   "aliases": [],
+   "issuer": {
+    "id": "svc-bank",
+    "name": "SVC Co-operative Bank Ltd (Shamrao Vithal)",
+    "kind": "co-op-bank",
+    "issuedInPartnershipWith": null,
+    "website": "https://www.svcbank.com/"
+   },
+   "coBrand": null,
+   "type": "debit",
+   "subtype": [],
+   "network": [
+    {
+     "scheme": "RuPay",
+     "variant": null
+    }
+   ],
+   "tier": "entry",
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": true,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [
+   {
+    "kind": "joining",
+    "label": "Joining fee",
+    "amount": {
+     "inr": 0,
+     "currency": "INR",
+     "amount": 0
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "one-time",
+     "count": 1
+    },
+    "waiver": null
+   },
+   {
+    "kind": "annual",
+    "label": "Annual fee",
+    "amount": {
+     "inr": 250,
+     "currency": "INR",
+     "amount": 250
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "card-year",
+     "count": 1
+    },
+    "waiver": {
+     "condition": "Annual fee free in year 1. From year 2: Rs 250, or Rs 500 + GST as applicable to the product scheme (Schedule of Charges w.e.f. 2 May 2026, GST extra). Annual fee exempt for SB Gold, SB Silver Elite, SB Gold Elite, Salary Gold, Salary Silver, Signature, Two-2-Gain Primary, Shakti Savings, CA Pearl/Premier/Silver Plus, Privilege customers, BSBDA, Small Savings and SB Silver accounts.",
+     "spendThresholdInr": 250,
+     "periodMonths": 12
+    }
+   },
+   {
+    "kind": "forex-markup",
+    "label": "Foreign currency markup",
+    "pct": 3.5,
+    "gstExtra": true,
+    "frequency": {
+     "per": "transaction",
+     "count": 1
+    }
+   }
+  ],
+  "interest": null,
+  "rewards": {
+   "program": null,
+   "currency": "points",
+   "baseRate": {
+    "category": "all",
+    "merchants": [],
+    "mcc": [],
+    "units": null,
+    "perSpendInr": null,
+    "effectivePct": null,
+    "cap": null,
+    "notes": "1 SVC Reward Point per INR 500 spent"
+   },
+   "accelerated": [],
+   "excludedCategories": [],
+   "milestones": [],
+   "welcome": {
+    "reward": "100 SVC Reward Points on debit card activation (one time), per SVC Rewards page",
+    "valueInr": null,
+    "condition": null,
+    "withinDays": null
+   },
+   "redemption": [],
+   "expiryMonths": null,
+   "monthlyCap": null
+  },
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://www.svc.bank.in/rupay-classic-debit-card",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": null,
+   "feeSchedule": "https://www.svc.bank.in/fees-charges",
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "No issuance charge. Free unlimited SVC Bank ATM transactions. Fuel: 2.5% surcharge applies (no waiver); railway 1.8% online / 2.5% other. International ATM: balance enquiry Rs 30, cash withdrawal Rs 150. Contactless is disabled by default; enable via NetBanking or branch; no-PIN tap up to INR 5,000. Default card on Classic Savings (INR 25,000/day ATM, POS and e-com, per FAQ, not re-read). Page text says reward rate 'using RuPay Platinum Debit Card' (copy error on the Classic page). Duplicate/re-issue Rs 250.",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ },
+ {
+  "schemaVersion": "1.1",
+  "id": "svc-bank-rupay-platinum-debit",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "research-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.svc.bank.in/rupay-platinium-debit-card",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.svc.bank.in/products",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.svc.bank.in/salary-silver-account",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.svc.bank.in/sites/default/files/document/SOC_30042026.pdf",
+     "title": null,
+     "page": null,
+     "kind": "fee-schedule",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.svc.bank.in/sites/default/files/2023-05/ContactlessCardFeatures_SVCBank_2023.pdf",
+     "title": null,
+     "page": null,
+     "kind": "benefits-pdf",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.svc.bank.in/svc-rewards",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.svcbank.com/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "RuPay Platinum Debit Card",
+   "aliases": [],
+   "issuer": {
+    "id": "svc-bank",
+    "name": "SVC Co-operative Bank Ltd (Shamrao Vithal)",
+    "kind": "co-op-bank",
+    "issuedInPartnershipWith": null,
+    "website": "https://www.svcbank.com/"
+   },
+   "coBrand": null,
+   "type": "debit",
+   "subtype": [],
+   "network": [
+    {
+     "scheme": "RuPay",
+     "variant": null
+    }
+   ],
+   "tier": "mid",
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": true,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [
+   {
+    "kind": "joining",
+    "label": "Joining fee",
+    "amount": {
+     "inr": 0,
+     "currency": "INR",
+     "amount": 0
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "one-time",
+     "count": 1
+    },
+    "waiver": null
+   },
+   {
+    "kind": "annual",
+    "label": "Annual fee",
+    "amount": {
+     "inr": 250,
+     "currency": "INR",
+     "amount": 250
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "card-year",
+     "count": 1
+    },
+    "waiver": {
+     "condition": "Annual fee free in year 1. From year 2: Rs 250, or Rs 500 + GST as applicable to the product scheme (Schedule of Charges w.e.f. 2 May 2026, GST extra). Exempt for SB Gold, SB Silver Elite, SB Gold Elite, Salary Gold, Salary Silver, Signature, Two-2-Gain Primary, Shakti Savings, CA Pearl/Premier/Silver Plus, Privilege, BSBDA, Small Savings and SB Silver accounts.",
+     "spendThresholdInr": 250,
+     "periodMonths": 12
+    }
+   },
+   {
+    "kind": "forex-markup",
+    "label": "Foreign currency markup",
+    "pct": 3.5,
+    "gstExtra": true,
+    "frequency": {
+     "per": "transaction",
+     "count": 1
+    }
+   }
+  ],
+  "interest": null,
+  "rewards": {
+   "program": null,
+   "currency": "points",
+   "baseRate": {
+    "category": "all",
+    "merchants": [],
+    "mcc": [],
+    "units": null,
+    "perSpendInr": null,
+    "effectivePct": null,
+    "cap": null,
+    "notes": "1 SVC Reward Point per INR 500 spent"
+   },
+   "accelerated": [],
+   "excludedCategories": [],
+   "milestones": [],
+   "welcome": {
+    "reward": "100 SVC Reward Points on debit card activation (one time), per SVC Rewards page",
+    "valueInr": null,
+    "condition": null,
+    "withinDays": null
+   },
+   "redemption": [],
+   "expiryMonths": null,
+   "monthlyCap": null
+  },
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://www.svc.bank.in/rupay-platinium-debit-card",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": null,
+   "feeSchedule": "https://www.svc.bank.in/sites/default/files/document/SOC_30042026.pdf",
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "Complimentary personal accidental death and permanent total disability cover up to INR 2 lakh (RuPay-provided, T&C apply). 24/7 concierge and referral services (travel assistance, hotel reservations). No issuance charge. Free unlimited SVC Bank ATM transactions. Lounge access not stated on the SVC pages read, so left null (a third-party summary claimed lounge access for Salary Silver; not confirmed on the official page). Complimentary on Salary Silver account with INR 50,000/day each for ATM, POS and e-com. Fuel 2.5% surcharge applies. International ATM: Rs 30 enquiry, Rs 150 withdrawal. No-PIN tap up to INR 5,000; contactless off by default. URL slug spelled 'platinium' by the bank.",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ },
+ {
+  "schemaVersion": "1.1",
+  "id": "svc-bank-visa-classic-debit",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "research-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.svc.bank.in/visa-classic-debit-card",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.svc.bank.in/products",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.svc.bank.in/sites/default/files/2023-05/SVC-BANK_Visa-Debit-Card_Leaflet.pdf",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.svc.bank.in/sites/default/files/document/SOC_30042026.pdf",
+     "title": null,
+     "page": null,
+     "kind": "fee-schedule",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.svc.bank.in/sites/default/files/2023-05/ContactlessCardFeatures_SVCBank_2023.pdf",
+     "title": null,
+     "page": null,
+     "kind": "benefits-pdf",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.svc.bank.in/svc-rewards",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.svcbank.com/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "Visa Classic Debit Card",
+   "aliases": [],
+   "issuer": {
+    "id": "svc-bank",
+    "name": "SVC Co-operative Bank Ltd (Shamrao Vithal)",
+    "kind": "co-op-bank",
+    "issuedInPartnershipWith": null,
+    "website": "https://www.svcbank.com/"
+   },
+   "coBrand": null,
+   "type": "debit",
+   "subtype": [],
+   "network": [
+    {
+     "scheme": "Visa",
+     "variant": null
+    }
+   ],
+   "tier": "entry",
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": true,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [
+   {
+    "kind": "joining",
+    "label": "Joining fee",
+    "amount": {
+     "inr": 0,
+     "currency": "INR",
+     "amount": 0
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "one-time",
+     "count": 1
+    },
+    "waiver": null
+   },
+   {
+    "kind": "annual",
+    "label": "Annual fee",
+    "amount": {
+     "inr": 250,
+     "currency": "INR",
+     "amount": 250
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "card-year",
+     "count": 1
+    },
+    "waiver": {
+     "condition": "Annual fee free in year 1. From year 2: Rs 250, or Rs 500 + GST as applicable to the product scheme (Schedule of Charges w.e.f. 2 May 2026, GST extra). Exempt for the same account categories as the RuPay cards (SB Gold, Salary Gold, Signature, BSBDA and others).",
+     "spendThresholdInr": 250,
+     "periodMonths": 12
+    }
+   },
+   {
+    "kind": "forex-markup",
+    "label": "Foreign currency markup",
+    "pct": 3.5,
+    "gstExtra": true,
+    "frequency": {
+     "per": "transaction",
+     "count": 1
+    }
+   }
+  ],
+  "interest": null,
+  "rewards": {
+   "program": null,
+   "currency": "points",
+   "baseRate": {
+    "category": "all",
+    "merchants": [],
+    "mcc": [],
+    "units": null,
+    "perSpendInr": null,
+    "effectivePct": null,
+    "cap": null,
+    "notes": "1 SVC Reward Point per INR 500 spent"
+   },
+   "accelerated": [],
+   "excludedCategories": [],
+   "milestones": [],
+   "welcome": {
+    "reward": "100 SVC Reward Points on debit card activation (one time), per SVC Rewards page",
+    "valueInr": null,
+    "condition": null,
+    "withinDays": null
+   },
+   "redemption": [],
+   "expiryMonths": null,
+   "monthlyCap": null
+  },
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://www.svc.bank.in/visa-classic-debit-card",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": null,
+   "feeSchedule": "https://www.svc.bank.in/sites/default/files/document/SOC_30042026.pdf",
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "International use; enable via NetBanking, mobile app or branch. Visa leaflet (2023) limits: ATM and POS/e-com per day INR 25,000 (SB Classic), 50,000 (Signature), 75,000 (Salary Gold). Cash at POS up to INR 2,000/day. Leaflet charges (excl. taxes): issuance NIL, annual 250, replacement 250, lost/duplicate 250. Fuel 2.5% surcharge applies. International ATM: Rs 30 enquiry, Rs 150 withdrawal. No-PIN tap up to INR 5,000; contactless off by default.",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ }
+]

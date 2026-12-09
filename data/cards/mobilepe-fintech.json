@@ -1,0 +1,237 @@
+[
+ {
+  "schemaVersion": "1.1",
+  "id": "mobilepe-fintech-topay-rupay-platinum-prepaid",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "research-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.topay.co.in/card",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.topay.co.in/terms-and-condition",
+     "title": null,
+     "page": null,
+     "kind": "terms",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.topay.co.in/compliance",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.topay.co.in/sitemap.xml",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://rbidocs.rbi.org.in/rdocs/Publications/PDFs/ATH190315ENTPSP.PDF",
+     "title": null,
+     "page": null,
+     "kind": "rbi",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "ToPAY RuPay Platinum Prepaid Card",
+   "aliases": [],
+   "issuer": {
+    "id": "mobilepe-fintech",
+    "name": "MobilePe Fintech Private Limited",
+    "kind": "ppi-issuer",
+    "issuedInPartnershipWith": null
+   },
+   "coBrand": null,
+   "type": "prepaid",
+   "subtype": [
+    "lifetime-free"
+   ],
+   "network": [
+    {
+     "scheme": "RuPay",
+     "variant": null
+    }
+   ],
+   "tier": null,
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": true,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": 18,
+    "salariedMax": null,
+    "selfEmployedMin": 18,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [
+   {
+    "kind": "joining",
+    "label": "Joining fee",
+    "amount": {
+     "inr": 0,
+     "currency": "INR",
+     "amount": 0
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "one-time",
+     "count": 1
+    },
+    "waiver": null
+   },
+   {
+    "kind": "annual",
+    "label": "Annual fee",
+    "amount": {
+     "inr": 0,
+     "currency": "INR",
+     "amount": 0
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "card-year",
+     "count": 1
+    },
+    "waiver": null
+   }
+  ],
+  "interest": null,
+  "rewards": {
+   "program": null,
+   "currency": "cashback",
+   "baseRate": {
+    "category": "all",
+    "merchants": [],
+    "mcc": [],
+    "units": null,
+    "perSpendInr": null,
+    "effectivePct": null,
+    "cap": null,
+    "notes": "1.5% flat cashback on all online and offline spends, credited to the ToPAY wallet every Monday; no expiry; Rs 0 redemption fee"
+   },
+   "accelerated": [
+    {
+     "category": "other",
+     "merchants": [],
+     "mcc": [],
+     "units": null,
+     "perSpendInr": null,
+     "effectivePct": null,
+     "cap": null,
+     "notes": "5X on fuel and travel, capped at Rs 500 per month"
+    },
+    {
+     "category": "other",
+     "merchants": [],
+     "mcc": [],
+     "units": null,
+     "perSpendInr": null,
+     "effectivePct": null,
+     "cap": null,
+     "notes": "40+ partner offers"
+    }
+   ],
+   "excludedCategories": [],
+   "milestones": [],
+   "welcome": null,
+   "redemption": [],
+   "expiryMonths": null,
+   "monthlyCap": null
+  },
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://www.topay.co.in/card",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": "https://www.topay.co.in/terms-and-condition",
+   "feeSchedule": null,
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "Only card product found. ToPAY is a brand of MobilePe Fintech Pvt Ltd (RBI PPI authorisation 8 June 2023; NPCI RuPay live member). Virtual card goes live at once; physical card arrives pre-activated in 5-7 working days; three artwork choices. Replacement card Rs 149. Contactless up to Rs 5,000 without PIN. Full-KYC hold limit Rs 2,00,000; Small PPI capped at Rs 10,000 (monthly load Rs 10,000, yearly Rs 1,20,000). Domestic use only; not valid for payment in foreign exchange (so no forex markup applies). No bank account needed; full KYC via PAN and Aadhaar in app. ATM cash withdrawal Rs 2,000 per transaction and Rs 10,000 per month, Rs 25 per withdrawal, Rs 10 per balance enquiry or mini statement (from T&C). Expiry after 1 year inactive or 2 years with no financial transaction since last load. Lounge, fuel surcharge waiver and other fields are not stated on official pages. Values read from the JS bundle of topay.co.in (SPA; WebFetch saw only the page title). No separate MITC PDF found. An older ToPAY fee table (Rs 150 physical card, Rs 5 virtual card, wallet creation Rs 5/Rs 30) was reported by search for topay.live/Home/Grievanceredressial, but that page now returns 404 and the current site states Rs 0 joining fee, so it was not used. A Rupay MobilePe Card on mfsc.mobilepe.co.in belongs to a different entity (MEPL) and is excluded.",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ }
+]

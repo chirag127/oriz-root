@@ -1,0 +1,2441 @@
+[
+ {
+  "schemaVersion": "1.1",
+  "id": "saraswat-digital-debit-card",
+  "meta": {
+   "status": "unknown",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "research-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.saraswat.bank.in/content.aspx?id=GoMo-Mobile-Banking",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.saraswat.bank.in/Assets/FAQs%20on%20GoMo%20Mobile%20Banking%20New.pdf",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.saraswat.bank.in/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "Digital Debit Card (virtual, via GoMo app)",
+   "aliases": [],
+   "issuer": {
+    "id": "saraswat-bank",
+    "name": "Saraswat Co-operative Bank Ltd.",
+    "kind": "co-op-bank",
+    "issuedInPartnershipWith": null,
+    "website": "https://www.saraswat.bank.in/"
+   },
+   "coBrand": null,
+   "type": "debit",
+   "subtype": [],
+   "network": [
+    {
+     "scheme": "RuPay",
+     "variant": null
+    },
+    {
+     "scheme": "Visa",
+     "variant": null
+    }
+   ],
+   "tier": null,
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": null,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [],
+  "interest": null,
+  "rewards": null,
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://www.saraswat.bank.in/content.aspx?id=GoMo-Mobile-Banking",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": null,
+   "feeSchedule": null,
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "Not read on a primary page: content.aspx?id=Digital-Debit-Card returns 404. Per search summaries of GoMo FAQs, a virtual RuPay Platinum or Visa Classic digital debit card can be generated in GoMo for online/e-commerce only (no POS/ATM). Fees unknown.",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ },
+ {
+  "schemaVersion": "1.1",
+  "id": "saraswat-rupay-classic-international-debit-card",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "research-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.saraswat.bank.in/content.aspx?id=RuPay-Classic-International-Debit-Card",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.saraswat.bank.in/content.aspx?id=Service-Charges",
+     "title": null,
+     "page": null,
+     "kind": "fee-schedule",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.saraswat.bank.in/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "RuPay Classic International Debit Card (Classic EMV RuPay Chip Debit Card)",
+   "aliases": [],
+   "issuer": {
+    "id": "saraswat-bank",
+    "name": "Saraswat Co-operative Bank Ltd.",
+    "kind": "co-op-bank",
+    "issuedInPartnershipWith": null,
+    "website": "https://www.saraswat.bank.in/"
+   },
+   "coBrand": null,
+   "type": "debit",
+   "subtype": [],
+   "network": [
+    {
+     "scheme": "RuPay",
+     "variant": null
+    }
+   ],
+   "tier": "entry",
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": null,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [
+   {
+    "kind": "annual",
+    "label": "Annual fee",
+    "amount": {
+     "inr": 200,
+     "currency": "INR",
+     "amount": 200
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "card-year",
+     "count": 1
+    },
+    "waiver": {
+     "condition": "First year free",
+     "spendThresholdInr": null,
+     "periodMonths": 12
+    }
+   },
+   {
+    "kind": "forex-markup",
+    "label": "Foreign currency markup",
+    "pct": 2.5,
+    "gstExtra": true,
+    "frequency": {
+     "per": "transaction",
+     "count": 1
+    }
+   }
+  ],
+  "interest": null,
+  "rewards": null,
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://www.saraswat.bank.in/content.aspx?id=RuPay-Classic-International-Debit-Card",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": null,
+   "feeSchedule": "https://www.saraswat.bank.in/content.aspx?id=Service-Charges",
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "Not shown on the current Debit Cards listing page, but its product page is live and the Oct 2026 service charges list 'Classic EMV RuPay Chip Debit Card'. Daily limit Rs 50,000 (ATM+POS+online), ATM max Rs 25,000/day. Abroad via Discover/Diners Club International/Pulse acceptance. International transactions: 2.50% of transaction amount (Service Charges page, debit card charges w.e.f. 1 Oct 2026); ATM withdrawal outside India Rs 120/txn; balance enquiry outside India Rs 15. Additional/replacement card Rs 250 + GST. Annual fee is plus GST.",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ },
+ {
+  "schemaVersion": "1.1",
+  "id": "saraswat-rupay-contactless-debit-card",
+  "meta": {
+   "status": "unknown",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "research-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.saraswat.bank.in/content.aspx?id=Rupay-Contactless-Debit-Card",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.saraswat.bank.in/content.aspx?id=Service-Charges",
+     "title": null,
+     "page": null,
+     "kind": "fee-schedule",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.saraswat.bank.in/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "Rupay Contactless Debit Card",
+   "aliases": [],
+   "issuer": {
+    "id": "saraswat-bank",
+    "name": "Saraswat Co-operative Bank Ltd.",
+    "kind": "co-op-bank",
+    "issuedInPartnershipWith": null,
+    "website": "https://www.saraswat.bank.in/"
+   },
+   "coBrand": null,
+   "type": "debit",
+   "subtype": [],
+   "network": [
+    {
+     "scheme": "RuPay",
+     "variant": null
+    }
+   ],
+   "tier": "entry",
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": true,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [],
+  "interest": null,
+  "rewards": null,
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://www.saraswat.bank.in/content.aspx?id=Rupay-Contactless-Debit-Card",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": null,
+   "feeSchedule": "https://www.saraswat.bank.in/content.aspx?id=Service-Charges",
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "Product page is live (tap and pay without PIN up to Rs 2,000; India only), but the card is not on the Debit Cards listing page and has no separate line in the Oct 2026 service charges. May be a legacy page. Fees unknown.",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ },
+ {
+  "schemaVersion": "1.1",
+  "id": "saraswat-rupay-contactless-platinum-debit-card",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "research-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.saraswat.bank.in/content.aspx?id=RuPay-Contactless-Platinum-Debit-Card",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.saraswat.bank.in/navigation.aspx?id=Debit-Cards",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.saraswat.bank.in/content.aspx?id=Service-Charges",
+     "title": null,
+     "page": null,
+     "kind": "fee-schedule",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.saraswat.bank.in/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "RuPay Contactless Platinum Debit Card",
+   "aliases": [],
+   "issuer": {
+    "id": "saraswat-bank",
+    "name": "Saraswat Co-operative Bank Ltd.",
+    "kind": "co-op-bank",
+    "issuedInPartnershipWith": null,
+    "website": "https://www.saraswat.bank.in/"
+   },
+   "coBrand": null,
+   "type": "debit",
+   "subtype": [],
+   "network": [
+    {
+     "scheme": "RuPay",
+     "variant": null
+    }
+   ],
+   "tier": "mid",
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": true,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [
+   {
+    "kind": "annual",
+    "label": "Annual fee",
+    "amount": {
+     "inr": 200,
+     "currency": "INR",
+     "amount": 200
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "card-year",
+     "count": 1
+    },
+    "waiver": {
+     "condition": "First year free",
+     "spendThresholdInr": null,
+     "periodMonths": 12
+    }
+   },
+   {
+    "kind": "forex-markup",
+    "label": "Foreign currency markup",
+    "pct": 2.5,
+    "gstExtra": true,
+    "frequency": {
+     "per": "transaction",
+     "count": 1
+    }
+   }
+  ],
+  "interest": null,
+  "rewards": null,
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://www.saraswat.bank.in/content.aspx?id=RuPay-Contactless-Platinum-Debit-Card",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": null,
+   "feeSchedule": "https://www.saraswat.bank.in/content.aspx?id=Service-Charges",
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "Card limit up to Rs 1 lakh incl. cash Rs 50,000. No PIN up to Rs 5,000. Offline contactless wallet: Rs 500/txn, Rs 2,000 total. International use supported. Rewards, lounge, insurance not mentioned. International transactions: 2.50% of transaction amount (Service Charges page, debit card charges w.e.f. 1 Oct 2026); ATM withdrawal outside India Rs 120/txn; balance enquiry outside India Rs 15. Additional/replacement card Rs 250 + GST. Annual fee is plus GST.",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ },
+ {
+  "schemaVersion": "1.1",
+  "id": "saraswat-rupay-gift-card",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "research-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.saraswat.bank.in/content.aspx?id=Gift-Card",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.saraswat.bank.in/content.aspx?id=Gift-Card-FAQs",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.saraswat.bank.in/navigation.aspx?id=Cards",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.saraswat.bank.in/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "Gift Card",
+   "aliases": [],
+   "issuer": {
+    "id": "saraswat-bank",
+    "name": "Saraswat Co-operative Bank Ltd.",
+    "kind": "co-op-bank",
+    "issuedInPartnershipWith": null,
+    "website": "https://www.saraswat.bank.in/"
+   },
+   "coBrand": null,
+   "type": "prepaid",
+   "subtype": [
+    "gift"
+   ],
+   "network": [
+    {
+     "scheme": "RuPay",
+     "variant": null
+    }
+   ],
+   "tier": null,
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": null,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [
+   {
+    "kind": "joining",
+    "label": "Joining fee",
+    "amount": {
+     "inr": 50,
+     "currency": "INR",
+     "amount": 50
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "one-time",
+     "count": 1
+    },
+    "waiver": null
+   }
+  ],
+  "interest": null,
+  "rewards": {
+   "program": null,
+   "currency": "none",
+   "baseRate": null,
+   "accelerated": [],
+   "excludedCategories": [],
+   "milestones": [],
+   "welcome": null,
+   "redemption": [],
+   "expiryMonths": null,
+   "monthlyCap": null
+  },
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://www.saraswat.bank.in/content.aspx?id=Gift-Card",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": null,
+   "feeSchedule": null,
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "Issuance Rs 50 + GST per card; duplicate Rs 100 + GST. Load Rs 100 to Rs 10,000; not reloadable. Valid 3 years or printed expiry, whichever is earlier. India only, INR. No ATM cash. Online use needs registered mobile (OTP). Buyer must hold a full-KYC Saraswat account. No usage charges.",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ },
+ {
+  "schemaVersion": "1.1",
+  "id": "saraswat-rupay-platinum-credit-card",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "research-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.saraswat.bank.in/content.aspx?id=Credit-Card",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.saraswat.bank.in/navigation.aspx?id=Credit-Cards",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.saraswat.bank.in/content.aspx?id=Add-on-Credit-Card-",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.saraswat.bank.in/Assets/CREDIT%20CARD%20POLICY_2025-2028%20V4_16.12.2025.pdf",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.saraswat.bank.in/content.aspx?id=Saraswat-Bank-Rewardz",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.saraswat.bank.in/content.aspx?id=Credit-Card-FAQs",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.saraswat.bank.in/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "RuPay Platinum Credit Card",
+   "aliases": [],
+   "issuer": {
+    "id": "saraswat-bank",
+    "name": "Saraswat Co-operative Bank Ltd.",
+    "kind": "co-op-bank",
+    "issuedInPartnershipWith": null,
+    "website": "https://www.saraswat.bank.in/"
+   },
+   "coBrand": null,
+   "type": "credit",
+   "subtype": [],
+   "network": [
+    {
+     "scheme": "RuPay",
+     "variant": null
+    }
+   ],
+   "tier": "entry",
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": null,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": 18,
+    "salariedMax": null,
+    "selfEmployedMin": 18,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [
+   {
+    "kind": "joining",
+    "label": "Joining fee",
+    "amount": {
+     "inr": 0,
+     "currency": "INR",
+     "amount": 0
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "one-time",
+     "count": 1
+    },
+    "waiver": null
+   },
+   {
+    "kind": "annual",
+    "label": "Annual fee",
+    "amount": {
+     "inr": 500,
+     "currency": "INR",
+     "amount": 500
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "card-year",
+     "count": 1
+    },
+    "waiver": {
+     "condition": "Annual fee NIL if annual spends are Rs 10,000 or more; Rs 500 if below Rs 10,000. Add-on cards lifetime free.",
+     "spendThresholdInr": 10000,
+     "periodMonths": 12
+    }
+   },
+   {
+    "kind": "forex-markup",
+    "label": "Foreign currency markup",
+    "pct": 3,
+    "gstExtra": true,
+    "frequency": {
+     "per": "transaction",
+     "count": 1
+    }
+   }
+  ],
+  "interest": null,
+  "rewards": {
+   "program": null,
+   "currency": "points",
+   "baseRate": {
+    "category": "all",
+    "merchants": [],
+    "mcc": [],
+    "units": null,
+    "perSpendInr": null,
+    "effectivePct": null,
+    "cap": null,
+    "notes": "1 reward point per Rs 100 spent; 1 point = Rs 0.25 (0.25% value). Points valid 1 year. No points on cash withdrawals."
+   },
+   "accelerated": [],
+   "excludedCategories": [],
+   "milestones": [],
+   "welcome": {
+    "reward": "500 welcome bonus points on activation + 300 reward points on first successful transaction",
+    "valueInr": null,
+    "condition": null,
+    "withinDays": null
+   },
+   "redemption": [],
+   "expiryMonths": null,
+   "monthlyCap": null
+  },
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://www.saraswat.bank.in/content.aspx?id=Credit-Card",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": null,
+   "feeSchedule": null,
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "Unsecured. Charges schedule for all RuPay credit cards w.e.f. Jan 2026: finance charge 2.25% p.m. (27% APR); cash advance Rs 100/txn + 2.25% p.m.; purchase EMI 1.75% p.m. (21% APR); late payment Rs 250; replacement Rs 200; up to 50 days interest-free. Limit Rs 10,000 to Rs 5,00,000; cash limit 40%. Eligibility: residents; salaried 18-65, businessmen 18-70; salaried min net take-home Rs 25,000/month (regular scheme) or Rs 10,000/month (CIBIL1/CIBIL2/two-wheeler/car loan schemes); self-employed min gross income Rs 1.50 lakh p.a. (so minIncomeInrPerYear left null). Nominal membership Rs 100 (limit up to Rs 1 lakh) or shareholding Rs 500 above. Up to 2 add-on cards. International use off by default. Lounge, fuel waiver, contactless not stated on bank pages. UPI on RuPay credit: third-party sources say Saraswat is live, but NPCI live list not confirmed. Bank policy: no co-branded, business or corporate credit cards. 2026 MITC PDF is image-only and was not read.",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ },
+ {
+  "schemaVersion": "1.1",
+  "id": "saraswat-rupay-platinum-international-debit-card",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "research-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.saraswat.bank.in/content.aspx?id=RuPay-Platinum-International-Debit-Card",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.saraswat.bank.in/navigation.aspx?id=Debit-Cards",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.saraswat.bank.in/content.aspx?id=Service-Charges",
+     "title": null,
+     "page": null,
+     "kind": "fee-schedule",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.saraswat.bank.in/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "RuPay Platinum International Debit Card",
+   "aliases": [],
+   "issuer": {
+    "id": "saraswat-bank",
+    "name": "Saraswat Co-operative Bank Ltd.",
+    "kind": "co-op-bank",
+    "issuedInPartnershipWith": null,
+    "website": "https://www.saraswat.bank.in/"
+   },
+   "coBrand": null,
+   "type": "debit",
+   "subtype": [],
+   "network": [
+    {
+     "scheme": "RuPay",
+     "variant": null
+    }
+   ],
+   "tier": "mid",
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": null,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [
+   {
+    "kind": "annual",
+    "label": "Annual fee",
+    "amount": {
+     "inr": 200,
+     "currency": "INR",
+     "amount": 200
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "card-year",
+     "count": 1
+    },
+    "waiver": {
+     "condition": "First year free",
+     "spendThresholdInr": null,
+     "periodMonths": 12
+    }
+   },
+   {
+    "kind": "forex-markup",
+    "label": "Foreign currency markup",
+    "pct": 2.5,
+    "gstExtra": true,
+    "frequency": {
+     "per": "transaction",
+     "count": 1
+    }
+   }
+  ],
+  "interest": null,
+  "rewards": {
+   "program": null,
+   "currency": "cashback",
+   "baseRate": null,
+   "accelerated": [
+    {
+     "category": "other",
+     "merchants": [],
+     "mcc": [],
+     "units": null,
+     "perSpendInr": null,
+     "effectivePct": 5,
+     "cap": null,
+     "notes": "5% cashback on utility bill payments, capped at Rs 50 per month"
+    }
+   ],
+   "excludedCategories": [],
+   "milestones": [],
+   "welcome": null,
+   "redemption": [],
+   "expiryMonths": null,
+   "monthlyCap": null
+  },
+  "lounge": null,
+  "insurance": [],
+  "benefits": [
+   {
+    "category": "fuel",
+    "title": "Fuel surcharge waiver",
+    "description": null,
+    "providedBy": "issuer"
+   }
+  ],
+  "terms": [],
+  "documents": {
+   "productPage": "https://www.saraswat.bank.in/content.aspx?id=RuPay-Platinum-International-Debit-Card",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": null,
+   "feeSchedule": "https://www.saraswat.bank.in/content.aspx?id=Service-Charges",
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "Card limit Rs 1 lakh incl. cash withdrawal Rs 50,000. Personal accident insurance Rs 2 lakh. Concierge services. Fuel waiver amount not stated. Lounge not mentioned. International transactions: 2.50% of transaction amount (Service Charges page, debit card charges w.e.f. 1 Oct 2026); ATM withdrawal outside India Rs 120/txn; balance enquiry outside India Rs 15. Additional/replacement card Rs 250 + GST. Annual fee is plus GST.",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ },
+ {
+  "schemaVersion": "1.1",
+  "id": "saraswat-rupay-prepaid-card",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "research-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.saraswat.bank.in/content.aspx?id=Prepaid-Card",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.saraswat.bank.in/content.aspx?id=Gift-Card-Cust",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.saraswat.bank.in/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "Prepaid Card (RuPay reloadable)",
+   "aliases": [],
+   "issuer": {
+    "id": "saraswat-bank",
+    "name": "Saraswat Co-operative Bank Ltd.",
+    "kind": "co-op-bank",
+    "issuedInPartnershipWith": null,
+    "website": "https://www.saraswat.bank.in/"
+   },
+   "coBrand": null,
+   "type": "prepaid",
+   "subtype": [],
+   "network": [
+    {
+     "scheme": "RuPay",
+     "variant": null
+    }
+   ],
+   "tier": null,
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": null,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [
+   {
+    "kind": "joining",
+    "label": "Joining fee",
+    "amount": {
+     "inr": 100,
+     "currency": "INR",
+     "amount": 100
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "one-time",
+     "count": 1
+    },
+    "waiver": null
+   }
+  ],
+  "interest": null,
+  "rewards": {
+   "program": null,
+   "currency": "none",
+   "baseRate": null,
+   "accelerated": [],
+   "excludedCategories": [],
+   "milestones": [],
+   "welcome": null,
+   "redemption": [],
+   "expiryMonths": null,
+   "monthlyCap": null
+  },
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://www.saraswat.bank.in/content.aspx?id=Prepaid-Card",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": null,
+   "feeSchedule": null,
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "Not linked from the Cards menu but the product page is live. Issuance Rs 100 + GST; reload at branch Rs 50 + GST (online: payment gateway charges); other-bank ATM withdrawal Rs 20 + GST, balance enquiry Rs 10 + GST; replacement and reissue after expiry Rs 100 + GST each. Max balance Rs 49,999. e-KYC at branch. India only; international use not permitted. ATM cash allowed. Inactive after 1 year with no transactions. No annual fee stated.",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ },
+ {
+  "schemaVersion": "1.1",
+  "id": "saraswat-secured-rupay-platinum-credit-card",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "research-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.saraswat.bank.in/content.aspx?id=Secured-Credit-Card",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.saraswat.bank.in/content.aspx?id=Secured-Credit-Card-FAQs",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.saraswat.bank.in/Assets/MITC-Secured-Card-points-final.pdf",
+     "title": null,
+     "page": null,
+     "kind": "mitc",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.saraswat.bank.in/Assets/CREDIT%20CARD%20POLICY_2025-2028%20V4_16.12.2025.pdf",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.saraswat.bank.in/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "Secured RuPay Platinum Credit Card (Secured Credit Card)",
+   "aliases": [],
+   "issuer": {
+    "id": "saraswat-bank",
+    "name": "Saraswat Co-operative Bank Ltd.",
+    "kind": "co-op-bank",
+    "issuedInPartnershipWith": null,
+    "website": "https://www.saraswat.bank.in/"
+   },
+   "coBrand": null,
+   "type": "credit",
+   "subtype": [
+    "lifetime-free",
+    "secured"
+   ],
+   "network": [
+    {
+     "scheme": "RuPay",
+     "variant": null
+    }
+   ],
+   "tier": "entry",
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": null,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": 18,
+    "salariedMax": null,
+    "selfEmployedMin": 18,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [
+   {
+    "kind": "joining",
+    "label": "Joining fee",
+    "amount": {
+     "inr": 0,
+     "currency": "INR",
+     "amount": 0
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "one-time",
+     "count": 1
+    },
+    "waiver": null
+   },
+   {
+    "kind": "annual",
+    "label": "Annual fee",
+    "amount": {
+     "inr": 0,
+     "currency": "INR",
+     "amount": 0
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "card-year",
+     "count": 1
+    },
+    "waiver": {
+     "condition": "Lifetime free (primary and add-on)",
+     "spendThresholdInr": null,
+     "periodMonths": 12
+    }
+   },
+   {
+    "kind": "forex-markup",
+    "label": "Foreign currency markup",
+    "pct": 3,
+    "gstExtra": true,
+    "frequency": {
+     "per": "transaction",
+     "count": 1
+    }
+   }
+  ],
+  "interest": null,
+  "rewards": {
+   "program": null,
+   "currency": "points",
+   "baseRate": {
+    "category": "all",
+    "merchants": [],
+    "mcc": [],
+    "units": null,
+    "perSpendInr": null,
+    "effectivePct": null,
+    "cap": null,
+    "notes": "1 reward point per Rs 100 spent; 1 point = Rs 0.25 (per Credit Card Policy 2025-2028, applies to credit cards generally)"
+   },
+   "accelerated": [],
+   "excludedCategories": [],
+   "milestones": [],
+   "welcome": {
+    "reward": "500 welcome bonus points on activation + 300 reward points on first successful transaction",
+    "valueInr": null,
+    "condition": null,
+    "withinDays": null
+   },
+   "redemption": [],
+   "expiryMonths": null,
+   "monthlyCap": null
+  },
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://www.saraswat.bank.in/content.aspx?id=Secured-Credit-Card",
+   "applyUrl": null,
+   "mitc": "https://www.saraswat.bank.in/Assets/MITC-Secured-Card-points-final.pdf",
+   "kfs": null,
+   "termsAndConditions": null,
+   "feeSchedule": null,
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "Against a Saraswat term deposit (min Rs 6,500, min 12 months, auto-renewal; not tax-saver/minor/HUF/firm deposits). Limit 80% of FD, Rs 5,000 to Rs 25,00,000; cash limit 40%. No income proof needed. NRIs eligible against domestic/NRE FDs. Page rates: retail and cash 1.25% p.m. (15% APR); cash advance Rs 100/txn; late payment Rs 150; replacement Rs 200. Note the page also shows the Jan 2026 schedule 'applicable for all RuPay credit cards' with different figures, so rates may be superseded. Lounge, fuel waiver, contactless, UPI not stated on bank pages.",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ },
+ {
+  "schemaVersion": "1.1",
+  "id": "saraswat-thomas-cook-travel-currency-card",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "research-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.saraswat.bank.in/content.aspx?id=Travel-Currency-Cards",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.saraswat.bank.in/Assets/Summary%20of%20FX%20Transactions_final.pdf",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.saraswat.bank.in/navigation.aspx?id=Cards",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.saraswat.bank.in/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "Travel Currency Card (Thomas Cook Borderless Multi-currency Card)",
+   "aliases": [],
+   "issuer": {
+    "id": "saraswat-bank",
+    "name": "Saraswat Co-operative Bank Ltd.",
+    "kind": "co-op-bank",
+    "issuedInPartnershipWith": null,
+    "website": "https://www.saraswat.bank.in/"
+   },
+   "coBrand": {
+    "partner": "Thomas Cook India Ltd.",
+    "category": "other"
+   },
+   "type": "forex",
+   "subtype": [],
+   "network": [
+    {
+     "scheme": "Visa",
+     "variant": null
+    }
+   ],
+   "tier": null,
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": null,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [
+   {
+    "kind": "joining",
+    "label": "Joining fee",
+    "amount": {
+     "inr": 100,
+     "currency": "INR",
+     "amount": 100
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "one-time",
+     "count": 1
+    },
+    "waiver": null
+   }
+  ],
+  "interest": null,
+  "rewards": null,
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://www.saraswat.bank.in/content.aspx?id=Travel-Currency-Cards",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": null,
+   "feeSchedule": null,
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "Thomas Cook card distributed by Saraswat (card issuer is likely Thomas Cook). 8 currencies (not listed on the page), valid 5 years, reloadable, usable everywhere except India, Nepal and Bhutan. Includes insurance (amount not stated), free replacement if lost or stolen, encash unused balance. Saraswat FX summary lists INR 100 for LRS issuance/reload of travel card (joiningFeeInr reflects this bank charge; Thomas Cook fees and cross-currency markup not stated). Needs LRS form, Thomas Cook form, passport, visa, ticket, PAN.",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ },
+ {
+  "schemaVersion": "1.1",
+  "id": "saraswat-visa-classic-international-debit-card",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "research-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.saraswat.bank.in/content.aspx?id=Visa-Classic-International-Debit-Card",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.saraswat.bank.in/content.aspx?id=Service-Charges",
+     "title": null,
+     "page": null,
+     "kind": "fee-schedule",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.saraswat.bank.in/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "Visa Classic International Debit Card",
+   "aliases": [],
+   "issuer": {
+    "id": "saraswat-bank",
+    "name": "Saraswat Co-operative Bank Ltd.",
+    "kind": "co-op-bank",
+    "issuedInPartnershipWith": null,
+    "website": "https://www.saraswat.bank.in/"
+   },
+   "coBrand": null,
+   "type": "debit",
+   "subtype": [],
+   "network": [
+    {
+     "scheme": "Visa",
+     "variant": null
+    }
+   ],
+   "tier": "entry",
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": null,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [
+   {
+    "kind": "annual",
+    "label": "Annual fee",
+    "amount": {
+     "inr": 200,
+     "currency": "INR",
+     "amount": 200
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "card-year",
+     "count": 1
+    },
+    "waiver": {
+     "condition": "First year free",
+     "spendThresholdInr": null,
+     "periodMonths": 12
+    }
+   },
+   {
+    "kind": "forex-markup",
+    "label": "Foreign currency markup",
+    "pct": 2.5,
+    "gstExtra": true,
+    "frequency": {
+     "per": "transaction",
+     "count": 1
+    }
+   }
+  ],
+  "interest": null,
+  "rewards": null,
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://www.saraswat.bank.in/content.aspx?id=Visa-Classic-International-Debit-Card",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": null,
+   "feeSchedule": "https://www.saraswat.bank.in/content.aspx?id=Service-Charges",
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "Not shown on the current Debit Cards listing page, but its product page is live and listed in the Oct 2026 service charges as 'International Visa Classic Debit Card'. EMV chip. Daily limit Rs 50,000 (POS+online+ATM), ATM max Rs 25,000/day. International transactions: 2.50% of transaction amount (Service Charges page, debit card charges w.e.f. 1 Oct 2026); ATM withdrawal outside India Rs 120/txn; balance enquiry outside India Rs 15. Additional/replacement card Rs 250 + GST. Annual fee is plus GST.",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ },
+ {
+  "schemaVersion": "1.1",
+  "id": "saraswat-visa-platinum-international-contactless-debit-card",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "research-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.saraswat.bank.in/content.aspx?id=Visa-Platinum-International-Contactless-Debit-Card",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.saraswat.bank.in/navigation.aspx?id=Debit-Cards",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.saraswat.bank.in/content.aspx?id=Service-Charges",
+     "title": null,
+     "page": null,
+     "kind": "fee-schedule",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.saraswat.bank.in/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "Visa Platinum International Contactless Debit Card",
+   "aliases": [],
+   "issuer": {
+    "id": "saraswat-bank",
+    "name": "Saraswat Co-operative Bank Ltd.",
+    "kind": "co-op-bank",
+    "issuedInPartnershipWith": null,
+    "website": "https://www.saraswat.bank.in/"
+   },
+   "coBrand": null,
+   "type": "debit",
+   "subtype": [],
+   "network": [
+    {
+     "scheme": "Visa",
+     "variant": null
+    }
+   ],
+   "tier": "mid",
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": true,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [
+   {
+    "kind": "annual",
+    "label": "Annual fee",
+    "amount": {
+     "inr": 300,
+     "currency": "INR",
+     "amount": 300
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "card-year",
+     "count": 1
+    },
+    "waiver": {
+     "condition": "First year free",
+     "spendThresholdInr": null,
+     "periodMonths": 12
+    }
+   },
+   {
+    "kind": "forex-markup",
+    "label": "Foreign currency markup",
+    "pct": 2.5,
+    "gstExtra": true,
+    "frequency": {
+     "per": "transaction",
+     "count": 1
+    }
+   }
+  ],
+  "interest": null,
+  "rewards": null,
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://www.saraswat.bank.in/content.aspx?id=Visa-Platinum-International-Contactless-Debit-Card",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": null,
+   "feeSchedule": "https://www.saraswat.bank.in/content.aspx?id=Service-Charges",
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "Annual fee raised to Rs 300 + GST w.e.f. 01.10.2026 (was Rs 250). NFC tap-to-pay. Limits, rewards, lounge, insurance not mentioned. International transactions: 2.50% of transaction amount (Service Charges page, debit card charges w.e.f. 1 Oct 2026); ATM withdrawal outside India Rs 120/txn; balance enquiry outside India Rs 15. Additional/replacement card Rs 250 + GST. Annual fee is plus GST.",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ },
+ {
+  "schemaVersion": "1.1",
+  "id": "saraswat-visa-platinum-international-debit-card",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "research-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.saraswat.bank.in/content.aspx?id=Visa-Platinum-International-Debit-Card",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.saraswat.bank.in/navigation.aspx?id=Debit-Cards",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.saraswat.bank.in/content.aspx?id=Service-Charges",
+     "title": null,
+     "page": null,
+     "kind": "fee-schedule",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.saraswat.bank.in/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "Visa Platinum International Debit Card",
+   "aliases": [],
+   "issuer": {
+    "id": "saraswat-bank",
+    "name": "Saraswat Co-operative Bank Ltd.",
+    "kind": "co-op-bank",
+    "issuedInPartnershipWith": null,
+    "website": "https://www.saraswat.bank.in/"
+   },
+   "coBrand": null,
+   "type": "debit",
+   "subtype": [],
+   "network": [
+    {
+     "scheme": "Visa",
+     "variant": null
+    }
+   ],
+   "tier": "mid",
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": null,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [
+   {
+    "kind": "annual",
+    "label": "Annual fee",
+    "amount": {
+     "inr": 250,
+     "currency": "INR",
+     "amount": 250
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "card-year",
+     "count": 1
+    },
+    "waiver": {
+     "condition": "First year free",
+     "spendThresholdInr": null,
+     "periodMonths": 12
+    }
+   },
+   {
+    "kind": "forex-markup",
+    "label": "Foreign currency markup",
+    "pct": 2.5,
+    "gstExtra": true,
+    "frequency": {
+     "per": "transaction",
+     "count": 1
+    }
+   }
+  ],
+  "interest": null,
+  "rewards": null,
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://www.saraswat.bank.in/content.aspx?id=Visa-Platinum-International-Debit-Card",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": null,
+   "feeSchedule": "https://www.saraswat.bank.in/content.aspx?id=Service-Charges",
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "EMV chip. Daily limit Rs 1,00,000 (POS + online + ATM), ATM max Rs 50,000/day. Listed as 'Visa Platinum EMV International Debit Card' on the listing page. Rewards, lounge, insurance not mentioned. International transactions: 2.50% of transaction amount (Service Charges page, debit card charges w.e.f. 1 Oct 2026); ATM withdrawal outside India Rs 120/txn; balance enquiry outside India Rs 15. Additional/replacement card Rs 250 + GST. Annual fee is plus GST.",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ }
+]

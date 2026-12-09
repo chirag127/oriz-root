@@ -1,0 +1,6271 @@
+[
+ {
+  "schemaVersion": "1.1",
+  "id": "federal-bank-celesta-business-contactless-debit-card",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "research-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.federal.bank.in/sme-business-debit",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/federal-bank-debit-cards-credit-cards-airport-lounge-program",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/celesta-business-contactless-debit-card",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "Celesta Business Contactless Debit Card",
+   "aliases": [],
+   "issuer": {
+    "id": "federal-bank",
+    "name": "Federal Bank",
+    "kind": "private-bank",
+    "issuedInPartnershipWith": null,
+    "website": "https://www.federal.bank.in/"
+   },
+   "coBrand": null,
+   "type": "debit",
+   "subtype": [
+    "business"
+   ],
+   "network": [],
+   "tier": "premium",
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": true,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [],
+  "interest": null,
+  "rewards": null,
+  "lounge": {
+   "domestic": {
+    "visits": 1,
+    "unlimited": false,
+    "period": {
+     "per": "calendar-quarter",
+     "count": 1
+    },
+    "program": null,
+    "spendCondition": "1 per quarter on Rs 10,000 spend [LIKELY]",
+    "guestVisits": null,
+    "addOnShares": null
+   },
+   "international": null,
+   "railway": null
+  },
+  "insurance": [],
+  "benefits": [
+   {
+    "category": "lounge",
+    "title": "Domestic airport lounge access",
+    "description": "1 per quarter on Rs 10,000 spend [LIKELY]",
+    "providedBy": "issuer"
+   }
+  ],
+  "terms": [],
+  "documents": {
+   "productPage": "https://www.federal.bank.in/celesta-business-contactless-debit-card",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": null,
+   "feeSchedule": null,
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "For SME and current-account customers.",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ },
+ {
+  "schemaVersion": "1.1",
+  "id": "federal-bank-celesta-credit-card",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "research-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.federal.bank.in/credit-cards",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/documents/d/guest/key-fact-statement-07-09-2026-1",
+     "title": null,
+     "page": null,
+     "kind": "kfs",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/documents/d/guest/mitc-07-09-2026-1-",
+     "title": null,
+     "page": null,
+     "kind": "mitc",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/credit-card-faq",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/celesta-credit-card",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "Celesta Credit Card",
+   "aliases": [],
+   "issuer": {
+    "id": "federal-bank",
+    "name": "Federal Bank",
+    "kind": "private-bank",
+    "issuedInPartnershipWith": null,
+    "website": "https://www.federal.bank.in/"
+   },
+   "coBrand": null,
+   "type": "credit",
+   "subtype": [
+    "lifetime-free"
+   ],
+   "network": [
+    {
+     "scheme": "Visa",
+     "variant": null
+    },
+    {
+     "scheme": "Mastercard",
+     "variant": null
+    }
+   ],
+   "tier": "premium",
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": null,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [
+   {
+    "kind": "joining",
+    "label": "Joining fee",
+    "amount": {
+     "inr": 0,
+     "currency": "INR",
+     "amount": 0
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "one-time",
+     "count": 1
+    },
+    "waiver": null
+   },
+   {
+    "kind": "annual",
+    "label": "Annual fee",
+    "amount": {
+     "inr": 0,
+     "currency": "INR",
+     "amount": 0
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "card-year",
+     "count": 1
+    },
+    "waiver": {
+     "condition": "Lifetime free for customers onboarded from 03-04-2023 (limited-period offer).",
+     "spendThresholdInr": null,
+     "periodMonths": 12
+    }
+   },
+   {
+    "kind": "forex-markup",
+    "label": "Foreign currency markup",
+    "pct": 2,
+    "gstExtra": true,
+    "frequency": {
+     "per": "transaction",
+     "count": 1
+    }
+   }
+  ],
+  "interest": null,
+  "rewards": {
+   "program": null,
+   "currency": "points",
+   "baseRate": {
+    "category": "all",
+    "merchants": [],
+    "mcc": [],
+    "units": null,
+    "perSpendInr": null,
+    "effectivePct": null,
+    "cap": null,
+    "notes": "1 reward point per Rs 100 spent"
+   },
+   "accelerated": [
+    {
+     "category": "other",
+     "merchants": [],
+     "mcc": [],
+     "units": null,
+     "perSpendInr": null,
+     "effectivePct": null,
+     "cap": null,
+     "notes": "3X rewards on travel and international spends"
+    }
+   ],
+   "excludedCategories": [],
+   "milestones": [],
+   "welcome": {
+    "reward": "Rs 600 Amazon voucher",
+    "valueInr": 600,
+    "condition": null,
+    "withinDays": null
+   },
+   "redemption": [],
+   "expiryMonths": null,
+   "monthlyCap": null
+  },
+  "lounge": {
+   "domestic": {
+    "visits": 8,
+    "unlimited": false,
+    "period": {
+     "per": "calendar-year",
+     "count": 1
+    },
+    "program": null,
+    "spendCondition": "8 per year (2 per quarter, spend-based)",
+    "guestVisits": null,
+    "addOnShares": null
+   },
+   "international": {
+    "visits": 2,
+    "unlimited": false,
+    "period": {
+     "per": "calendar-year",
+     "count": 1
+    },
+    "program": null,
+    "spendCondition": null,
+    "guestVisits": null,
+    "addOnShares": null
+   },
+   "railway": null
+  },
+  "insurance": [],
+  "benefits": [
+   {
+    "category": "lounge",
+    "title": "Domestic airport lounge access",
+    "description": "8 per year (2 per quarter, spend-based)",
+    "providedBy": "issuer"
+   },
+   {
+    "category": "lounge",
+    "title": "International airport lounge access",
+    "description": "2 per year",
+    "providedBy": "issuer"
+   }
+  ],
+  "terms": [],
+  "documents": {
+   "productPage": "https://www.federal.bank.in/celesta-credit-card",
+   "applyUrl": null,
+   "mitc": "https://www.federal.bank.in/documents/d/guest/mitc-07-09-2026-1-",
+   "kfs": "https://www.federal.bank.in/documents/d/guest/key-fact-statement-07-09-2026-1",
+   "termsAndConditions": null,
+   "feeSchedule": null,
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "Listing page shows a joining/annual fee amount next to a \"No Joining Fee / No Annual Fee\" badge; KFS dated 07-09-2026 lists joining and annual fee NIL for customers onboarded from 03-04-2023 [LIKELY, via search snippet]. Pre-offer fee: Rs 3,000 joining, Rs 3,000 annual. Add-on Rs 100 + GST per card (max 4). Listing names no network; Visa Celesta and Mastercard Celesta pages exist [LIKELY]. Product page blocked by bot check.",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ },
+ {
+  "schemaVersion": "1.1",
+  "id": "federal-bank-edge-credit-card",
+  "meta": {
+   "status": "discontinued",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "research-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.federal.bank.in/co-branded-credit-cards",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/documents/d/guest/edge-mitc-23032026",
+     "title": null,
+     "page": null,
+     "kind": "mitc",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/edge",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "Federal Edge Co-Branded Credit Card (Jupiter)",
+   "aliases": [],
+   "issuer": {
+    "id": "federal-bank",
+    "name": "Federal Bank",
+    "kind": "private-bank",
+    "issuedInPartnershipWith": null,
+    "website": "https://www.federal.bank.in/"
+   },
+   "coBrand": {
+    "partner": "Jupiter",
+    "category": "fintech"
+   },
+   "type": "credit",
+   "subtype": [],
+   "network": [],
+   "tier": null,
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": null,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [
+   {
+    "kind": "forex-markup",
+    "label": "Foreign currency markup",
+    "pct": 2,
+    "gstExtra": true,
+    "frequency": {
+     "per": "transaction",
+     "count": 1
+    }
+   }
+  ],
+  "interest": null,
+  "rewards": null,
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://www.federal.bank.in/edge",
+   "applyUrl": null,
+   "mitc": "https://www.federal.bank.in/documents/d/guest/edge-mitc-23032026",
+   "kfs": null,
+   "termsAndConditions": null,
+   "feeSchedule": null,
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "Co-branded page marks the Edge programme discontinued [LIKELY]. Discontinuation date not found.",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ },
+ {
+  "schemaVersion": "1.1",
+  "id": "federal-bank-fed-starbiz-credit-card",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "research-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.federal.bank.in/fed-starbiz-credit-card1",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/fed-starbiz-credit-card-visa",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/credit-cards-test",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "Fed StarBiz Credit Card",
+   "aliases": [],
+   "issuer": {
+    "id": "federal-bank",
+    "name": "Federal Bank",
+    "kind": "private-bank",
+    "issuedInPartnershipWith": null,
+    "website": "https://www.federal.bank.in/"
+   },
+   "coBrand": null,
+   "type": "corporate",
+   "subtype": [
+    "business"
+   ],
+   "network": [
+    {
+     "scheme": "RuPay",
+     "variant": null
+    },
+    {
+     "scheme": "Visa",
+     "variant": null
+    }
+   ],
+   "tier": null,
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": true,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [
+   {
+    "kind": "joining",
+    "label": "Joining fee",
+    "amount": {
+     "inr": 275,
+     "currency": "INR",
+     "amount": 275
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "one-time",
+     "count": 1
+    },
+    "waiver": null
+   },
+   {
+    "kind": "annual",
+    "label": "Annual fee",
+    "amount": {
+     "inr": 275,
+     "currency": "INR",
+     "amount": 275
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "card-year",
+     "count": 1
+    },
+    "waiver": null
+   }
+  ],
+  "interest": null,
+  "rewards": null,
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://www.federal.bank.in/fed-starbiz-credit-card-visa",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": null,
+   "feeSchedule": null,
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "Business card linked to existing OD/CC accounts (limits up to Rs 50 lakh); daily spend up to Rs 3 lakh or available OD/CC limit. Fees Rs 275 + GST from a bank test listing [LIKELY]; aggregators show Rs 225. Tap & Pay supported [LIKELY].",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ },
+ {
+  "schemaVersion": "1.1",
+  "id": "federal-bank-fedelight-gift-card",
+  "meta": {
+   "status": "discontinued",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "verifier-agent",
+   "confidence": "high",
+   "sources": [
+    {
+     "url": "https://www.federal.bank.in/prepaid-cards",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/cobranded-prepaid-cards",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "FeDelight Gift Card",
+   "aliases": [],
+   "issuer": {
+    "id": "federal-bank",
+    "name": "Federal Bank",
+    "kind": "private-bank",
+    "issuedInPartnershipWith": null,
+    "website": "https://www.federal.bank.in/"
+   },
+   "coBrand": null,
+   "type": "prepaid",
+   "subtype": [
+    "gift"
+   ],
+   "network": [
+    {
+     "scheme": "Mastercard",
+     "variant": null
+    }
+   ],
+   "tier": null,
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": null,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [],
+  "interest": null,
+  "rewards": null,
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://www.federal.bank.in/prepaid-cards",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": null,
+   "feeSchedule": null,
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "[VERIFIED] https://www.federal.bank.in/prepaid-cards: gift and GPR prepaid cards withdrawn from 16-09-2021. Mastercard named in page title only. Co-brand PPI arrangements also terminated [LIKELY].",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ },
+ {
+  "schemaVersion": "1.1",
+  "id": "federal-bank-fi-credit-card",
+  "meta": {
+   "status": "discontinued",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "research-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.federal.bank.in/co-branded-credit-cards",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "Fi-Federal Credit Card (AmpliFi, SimpliFi, MagniFi)",
+   "aliases": [],
+   "issuer": {
+    "id": "federal-bank",
+    "name": "Federal Bank",
+    "kind": "private-bank",
+    "issuedInPartnershipWith": null,
+    "website": "https://www.federal.bank.in/"
+   },
+   "coBrand": {
+    "partner": "Fi Money (epiFi)",
+    "category": "fintech"
+   },
+   "type": "credit",
+   "subtype": [],
+   "network": [],
+   "tier": null,
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": null,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [],
+  "interest": null,
+  "rewards": null,
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://www.federal.bank.in/co-branded-credit-cards",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": null,
+   "feeSchedule": null,
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "Co-branded page marks the Fi programmes discontinued [LIKELY]. Fi partnership ended 31-03-2026 per search result [LIKELY].",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ },
+ {
+  "schemaVersion": "1.1",
+  "id": "federal-bank-fi-debit-card",
+  "meta": {
+   "status": "discontinued",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "research-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.federal.bank.in/fintech-partnerships",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "Fi Federal Debit Card",
+   "aliases": [],
+   "issuer": {
+    "id": "federal-bank",
+    "name": "Federal Bank",
+    "kind": "private-bank",
+    "issuedInPartnershipWith": null,
+    "website": "https://www.federal.bank.in/"
+   },
+   "coBrand": {
+    "partner": "Fi Money (epiFi)",
+    "category": "fintech"
+   },
+   "type": "debit",
+   "subtype": [],
+   "network": [
+    {
+     "scheme": "Visa",
+     "variant": null
+    }
+   ],
+   "tier": null,
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": null,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [],
+  "interest": null,
+  "rewards": null,
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://www.federal.bank.in/fintech-partnerships",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": null,
+   "feeSchedule": null,
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "Fi partnership ended 31-03-2026; app discontinued 06-05-2026 [LIKELY].",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ },
+ {
+  "schemaVersion": "1.1",
+  "id": "federal-bank-flash-pay-smart-key-chain",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "research-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.federal.bank.in/cards",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/documents/d/guest/debit-card-charges-wef-20052026-1",
+     "title": null,
+     "page": null,
+     "kind": "fee-schedule",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/flash-pay",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "Flash Pay Smart Key Chain",
+   "aliases": [],
+   "issuer": {
+    "id": "federal-bank",
+    "name": "Federal Bank",
+    "kind": "private-bank",
+    "issuedInPartnershipWith": null,
+    "website": "https://www.federal.bank.in/"
+   },
+   "coBrand": null,
+   "type": "debit",
+   "subtype": [],
+   "network": [],
+   "tier": null,
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": true,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [
+   {
+    "kind": "joining",
+    "label": "Joining fee",
+    "amount": {
+     "inr": 499,
+     "currency": "INR",
+     "amount": 499
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "one-time",
+     "count": 1
+    },
+    "waiver": null
+   }
+  ],
+  "interest": null,
+  "rewards": null,
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://www.federal.bank.in/flash-pay",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": null,
+   "feeSchedule": "https://www.federal.bank.in/documents/d/guest/debit-card-charges-wef-20052026-1",
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "Contactless key-chain payment device listed under Personal > Cards. Rs 499 joining fee from debit charges snippet [LIKELY].",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ },
+ {
+  "schemaVersion": "1.1",
+  "id": "federal-bank-forex-card",
+  "meta": {
+   "status": "discontinued",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "verifier-agent",
+   "confidence": "high",
+   "sources": [
+    {
+     "url": "https://www.federal.bank.in/prepaid-cards",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/forex-card",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "Federal Bank Forex Card",
+   "aliases": [],
+   "issuer": {
+    "id": "federal-bank",
+    "name": "Federal Bank",
+    "kind": "private-bank",
+    "issuedInPartnershipWith": null,
+    "website": "https://www.federal.bank.in/"
+   },
+   "coBrand": null,
+   "type": "forex",
+   "subtype": [],
+   "network": [],
+   "tier": null,
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": null,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [],
+  "interest": null,
+  "rewards": null,
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://www.federal.bank.in/forex-card",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": null,
+   "feeSchedule": null,
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "[VERIFIED] https://www.federal.bank.in/prepaid-cards: in-house prepaid cards, including forex, withdrawn from 16-09-2021.",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ },
+ {
+  "schemaVersion": "1.1",
+  "id": "federal-bank-imperio-business-contactless-debit-card",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "research-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.federal.bank.in/sme-business-debit",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/imperio-business-contactless-debit-card",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "Imperio Business Contactless Debit Card",
+   "aliases": [],
+   "issuer": {
+    "id": "federal-bank",
+    "name": "Federal Bank",
+    "kind": "private-bank",
+    "issuedInPartnershipWith": null,
+    "website": "https://www.federal.bank.in/"
+   },
+   "coBrand": null,
+   "type": "debit",
+   "subtype": [
+    "business"
+   ],
+   "network": [
+    {
+     "scheme": "Visa",
+     "variant": null
+    }
+   ],
+   "tier": "mid",
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": true,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [],
+  "interest": null,
+  "rewards": null,
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://www.federal.bank.in/imperio-business-contactless-debit-card",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": null,
+   "feeSchedule": null,
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "A Visa Imperio Business page exists [LIKELY].",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ },
+ {
+  "schemaVersion": "1.1",
+  "id": "federal-bank-imperio-credit-card",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "research-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.federal.bank.in/credit-cards",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/documents/d/guest/key-fact-statement-07-09-2026-1",
+     "title": null,
+     "page": null,
+     "kind": "kfs",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/documents/d/guest/mitc-07-09-2026-1-",
+     "title": null,
+     "page": null,
+     "kind": "mitc",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/credit-card-faq",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/imperio-credit-card",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "Imperio Credit Card",
+   "aliases": [],
+   "issuer": {
+    "id": "federal-bank",
+    "name": "Federal Bank",
+    "kind": "private-bank",
+    "issuedInPartnershipWith": null,
+    "website": "https://www.federal.bank.in/"
+   },
+   "coBrand": null,
+   "type": "credit",
+   "subtype": [
+    "lifetime-free"
+   ],
+   "network": [
+    {
+     "scheme": "Visa",
+     "variant": null
+    },
+    {
+     "scheme": "Mastercard",
+     "variant": null
+    }
+   ],
+   "tier": "mid",
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": null,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [
+   {
+    "kind": "joining",
+    "label": "Joining fee",
+    "amount": {
+     "inr": 0,
+     "currency": "INR",
+     "amount": 0
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "one-time",
+     "count": 1
+    },
+    "waiver": null
+   },
+   {
+    "kind": "annual",
+    "label": "Annual fee",
+    "amount": {
+     "inr": 0,
+     "currency": "INR",
+     "amount": 0
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "card-year",
+     "count": 1
+    },
+    "waiver": {
+     "condition": "Lifetime free for customers onboarded from 03-04-2023 (limited-period offer).",
+     "spendThresholdInr": null,
+     "periodMonths": 12
+    }
+   },
+   {
+    "kind": "forex-markup",
+    "label": "Foreign currency markup",
+    "pct": 3.5,
+    "gstExtra": true,
+    "frequency": {
+     "per": "transaction",
+     "count": 1
+    }
+   }
+  ],
+  "interest": null,
+  "rewards": {
+   "program": null,
+   "currency": "points",
+   "baseRate": {
+    "category": "all",
+    "merchants": [],
+    "mcc": [],
+    "units": null,
+    "perSpendInr": null,
+    "effectivePct": null,
+    "cap": null,
+    "notes": "1 reward point per Rs 150 spent"
+   },
+   "accelerated": [
+    {
+     "category": "other",
+     "merchants": [],
+     "mcc": [],
+     "units": null,
+     "perSpendInr": null,
+     "effectivePct": null,
+     "cap": null,
+     "notes": "3X rewards on grocery and healthcare"
+    },
+    {
+     "category": "other",
+     "merchants": [],
+     "mcc": [],
+     "units": null,
+     "perSpendInr": null,
+     "effectivePct": null,
+     "cap": null,
+     "notes": "Rs 300 BigBasket milestone voucher"
+    }
+   ],
+   "excludedCategories": [],
+   "milestones": [],
+   "welcome": {
+    "reward": "Rs 400 Amazon voucher",
+    "valueInr": 400,
+    "condition": null,
+    "withinDays": null
+   },
+   "redemption": [],
+   "expiryMonths": null,
+   "monthlyCap": null
+  },
+  "lounge": {
+   "domestic": {
+    "visits": 8,
+    "unlimited": false,
+    "period": {
+     "per": "calendar-year",
+     "count": 1
+    },
+    "program": null,
+    "spendCondition": "8 per year (2 per quarter on Rs 40,000 quarterly spend)",
+    "guestVisits": null,
+    "addOnShares": null
+   },
+   "international": null,
+   "railway": null
+  },
+  "insurance": [],
+  "benefits": [
+   {
+    "category": "fuel",
+    "title": "Fuel surcharge waiver",
+    "description": "1% at fuel stations across India [LIKELY]",
+    "providedBy": "issuer"
+   },
+   {
+    "category": "lounge",
+    "title": "Domestic airport lounge access",
+    "description": "8 per year (2 per quarter on Rs 40,000 quarterly spend)",
+    "providedBy": "issuer"
+   }
+  ],
+  "terms": [],
+  "documents": {
+   "productPage": "https://www.federal.bank.in/imperio-credit-card",
+   "applyUrl": null,
+   "mitc": "https://www.federal.bank.in/documents/d/guest/mitc-07-09-2026-1-",
+   "kfs": "https://www.federal.bank.in/documents/d/guest/key-fact-statement-07-09-2026-1",
+   "termsAndConditions": null,
+   "feeSchedule": null,
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "Listing page shows a joining/annual fee amount next to a \"No Joining Fee / No Annual Fee\" badge; KFS dated 07-09-2026 lists joining and annual fee NIL for customers onboarded from 03-04-2023 [LIKELY, via search snippet]. Pre-offer fee: Rs 1,500 joining, Rs 1,500 annual. Add-on Rs 100 + GST per card (max 4).",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ },
+ {
+  "schemaVersion": "1.1",
+  "id": "federal-bank-imperio-nri-contactless-debit-card",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "research-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.federal.bank.in/nri-debit-cards",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/-/imperio-personal-contactless-debit-card",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "Imperio NRI Contactless Debit Card",
+   "aliases": [],
+   "issuer": {
+    "id": "federal-bank",
+    "name": "Federal Bank",
+    "kind": "private-bank",
+    "issuedInPartnershipWith": null,
+    "website": "https://www.federal.bank.in/"
+   },
+   "coBrand": null,
+   "type": "debit",
+   "subtype": [
+    "nri"
+   ],
+   "network": [
+    {
+     "scheme": "Mastercard",
+     "variant": null
+    }
+   ],
+   "tier": "mid",
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": true,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [],
+  "interest": null,
+  "rewards": null,
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://www.federal.bank.in/nri-debit-cards",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": null,
+   "feeSchedule": null,
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "Network inferred from lounge table (Mastercard Premium) [LIKELY].",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ },
+ {
+  "schemaVersion": "1.1",
+  "id": "federal-bank-jupiter-debit-card",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "research-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://jupiter.money/fees-rates-charges/",
+     "title": null,
+     "page": null,
+     "kind": "fee-schedule",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/fintech-partnerships",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "Federal Jupiter Debit Card",
+   "aliases": [],
+   "issuer": {
+    "id": "federal-bank",
+    "name": "Federal Bank",
+    "kind": "private-bank",
+    "issuedInPartnershipWith": null,
+    "website": "https://www.federal.bank.in/"
+   },
+   "coBrand": {
+    "partner": "Jupiter",
+    "category": "fintech"
+   },
+   "type": "debit",
+   "subtype": [],
+   "network": [
+    {
+     "scheme": "Visa",
+     "variant": null
+    }
+   ],
+   "tier": "entry",
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": true,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [
+   {
+    "kind": "joining",
+    "label": "Joining fee",
+    "amount": {
+     "inr": 299,
+     "currency": "INR",
+     "amount": 299
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "one-time",
+     "count": 1
+    },
+    "waiver": null
+   },
+   {
+    "kind": "annual",
+    "label": "Annual fee",
+    "amount": {
+     "inr": 300,
+     "currency": "INR",
+     "amount": 300
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "card-year",
+     "count": 1
+    },
+    "waiver": null
+   }
+  ],
+  "interest": null,
+  "rewards": null,
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://jupiter.money/fees-rates-charges/",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": null,
+   "feeSchedule": "https://jupiter.money/fees-rates-charges/",
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "Fintech-partner debit card issued by Federal Bank. Fees (plus GST) from third-party listings [LIKELY]. Forex 3.5% for savings accounts; waived up to limits for PRO and salary accounts [LIKELY].",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ },
+ {
+  "schemaVersion": "1.1",
+  "id": "federal-bank-mastercard-celesta-contactless-debit-card",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "research-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.federal.bank.in/debit-cards",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/federal-bank-debit-cards-credit-cards-airport-lounge-program",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/documents/d/guest/debit-card-charges-wef-20052026-1",
+     "title": null,
+     "page": null,
+     "kind": "fee-schedule",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/celesta-personal-contactless-debit-card",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "Mastercard Celesta Contactless Debit Card",
+   "aliases": [],
+   "issuer": {
+    "id": "federal-bank",
+    "name": "Federal Bank",
+    "kind": "private-bank",
+    "issuedInPartnershipWith": null,
+    "website": "https://www.federal.bank.in/"
+   },
+   "coBrand": null,
+   "type": "debit",
+   "subtype": [],
+   "network": [
+    {
+     "scheme": "Mastercard",
+     "variant": null
+    }
+   ],
+   "tier": "premium",
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": true,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [],
+  "interest": null,
+  "rewards": null,
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://www.federal.bank.in/celesta-personal-contactless-debit-card",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": null,
+   "feeSchedule": "https://www.federal.bank.in/documents/d/guest/debit-card-charges-wef-20052026-1",
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "Daily limits: shopping Rs 5,00,000; cash Rs 1,00,000; total Rs 6,00,000 (listing page).",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ },
+ {
+  "schemaVersion": "1.1",
+  "id": "federal-bank-mastercard-celesta-nri-contactless-debit-card",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "research-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.federal.bank.in/nri-debit-cards",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/celesta-non-resident-contactless-debit-card",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "Mastercard Celesta NRI Contactless Debit Card",
+   "aliases": [],
+   "issuer": {
+    "id": "federal-bank",
+    "name": "Federal Bank",
+    "kind": "private-bank",
+    "issuedInPartnershipWith": null,
+    "website": "https://www.federal.bank.in/"
+   },
+   "coBrand": null,
+   "type": "debit",
+   "subtype": [
+    "nri"
+   ],
+   "network": [
+    {
+     "scheme": "Mastercard",
+     "variant": null
+    }
+   ],
+   "tier": "premium",
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": true,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [],
+  "interest": null,
+  "rewards": null,
+  "lounge": {
+   "domestic": {
+    "visits": 8,
+    "unlimited": false,
+    "period": {
+     "per": "calendar-year",
+     "count": 1
+    },
+    "program": null,
+    "spendCondition": null,
+    "guestVisits": null,
+    "addOnShares": null
+   },
+   "international": {
+    "visits": 4,
+    "unlimited": false,
+    "period": {
+     "per": "calendar-year",
+     "count": 1
+    },
+    "program": null,
+    "spendCondition": null,
+    "guestVisits": null,
+    "addOnShares": null
+   },
+   "railway": null
+  },
+  "insurance": [],
+  "benefits": [
+   {
+    "category": "lounge",
+    "title": "Domestic airport lounge access",
+    "description": "8 per year (2 per quarter) [LIKELY]",
+    "providedBy": "issuer"
+   },
+   {
+    "category": "lounge",
+    "title": "International airport lounge access",
+    "description": "4 per year [LIKELY]",
+    "providedBy": "issuer"
+   }
+  ],
+  "terms": [],
+  "documents": {
+   "productPage": "https://www.federal.bank.in/celesta-non-resident-contactless-debit-card",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": null,
+   "feeSchedule": null,
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "For NRI customers.",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ },
+ {
+  "schemaVersion": "1.1",
+  "id": "federal-bank-mastercard-crown-contactless-debit-card",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "research-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.federal.bank.in/debit-cards",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/documents/d/guest/debit-card-charges-wef-20052026-1",
+     "title": null,
+     "page": null,
+     "kind": "fee-schedule",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/crown-contactless-debit-card",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "Mastercard Crown Contactless Debit Card",
+   "aliases": [],
+   "issuer": {
+    "id": "federal-bank",
+    "name": "Federal Bank",
+    "kind": "private-bank",
+    "issuedInPartnershipWith": null,
+    "website": "https://www.federal.bank.in/"
+   },
+   "coBrand": null,
+   "type": "debit",
+   "subtype": [],
+   "network": [
+    {
+     "scheme": "Mastercard",
+     "variant": null
+    }
+   ],
+   "tier": "entry",
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": true,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [],
+  "interest": null,
+  "rewards": null,
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://www.federal.bank.in/crown-contactless-debit-card",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": null,
+   "feeSchedule": "https://www.federal.bank.in/documents/d/guest/debit-card-charges-wef-20052026-1",
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "Daily limits: shopping Rs 1,00,000; cash Rs 50,000; total Rs 1,50,000. Fee sources conflict (Rs 150 vs Rs 350 + taxes), so left null.",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ },
+ {
+  "schemaVersion": "1.1",
+  "id": "federal-bank-mastercard-imperio-contactless-debit-card",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "research-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.federal.bank.in/debit-cards",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/federal-bank-debit-cards-credit-cards-airport-lounge-program",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/documents/d/guest/debit-card-charges-wef-20052026-1",
+     "title": null,
+     "page": null,
+     "kind": "fee-schedule",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/imperio-personal-contactless-debit-card",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "Mastercard Imperio Contactless Debit Card",
+   "aliases": [],
+   "issuer": {
+    "id": "federal-bank",
+    "name": "Federal Bank",
+    "kind": "private-bank",
+    "issuedInPartnershipWith": null,
+    "website": "https://www.federal.bank.in/"
+   },
+   "coBrand": null,
+   "type": "debit",
+   "subtype": [],
+   "network": [
+    {
+     "scheme": "Mastercard",
+     "variant": null
+    }
+   ],
+   "tier": "mid",
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": true,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [],
+  "interest": null,
+  "rewards": null,
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://www.federal.bank.in/imperio-personal-contactless-debit-card",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": null,
+   "feeSchedule": "https://www.federal.bank.in/documents/d/guest/debit-card-charges-wef-20052026-1",
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "Daily limits: shopping Rs 3,00,000; cash Rs 75,000; total Rs 3,75,000 (listing page).",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ },
+ {
+  "schemaVersion": "1.1",
+  "id": "federal-bank-onecard-credit-card",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "research-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.federal.bank.in/co-branded-credit-cards",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/onecard",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/-/key-fact-statement-onecard",
+     "title": null,
+     "page": null,
+     "kind": "kfs",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.getonecard.app/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "Federal OneCard Credit Card",
+   "aliases": [],
+   "issuer": {
+    "id": "federal-bank",
+    "name": "Federal Bank",
+    "kind": "private-bank",
+    "issuedInPartnershipWith": null,
+    "website": "https://www.federal.bank.in/"
+   },
+   "coBrand": {
+    "partner": "OneCard (FPL Technologies)",
+    "category": "fintech"
+   },
+   "type": "credit",
+   "subtype": [
+    "lifetime-free"
+   ],
+   "network": [
+    {
+     "scheme": "Visa",
+     "variant": null
+    }
+   ],
+   "tier": "mid",
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": null,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [
+   {
+    "kind": "joining",
+    "label": "Joining fee",
+    "amount": {
+     "inr": 0,
+     "currency": "INR",
+     "amount": 0
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "one-time",
+     "count": 1
+    },
+    "waiver": null
+   },
+   {
+    "kind": "annual",
+    "label": "Annual fee",
+    "amount": {
+     "inr": 0,
+     "currency": "INR",
+     "amount": 0
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "card-year",
+     "count": 1
+    },
+    "waiver": {
+     "condition": "No joining or annual fee.",
+     "spendThresholdInr": null,
+     "periodMonths": 12
+    }
+   },
+   {
+    "kind": "forex-markup",
+    "label": "Foreign currency markup",
+    "pct": 1,
+    "gstExtra": true,
+    "frequency": {
+     "per": "transaction",
+     "count": 1
+    }
+   }
+  ],
+  "interest": null,
+  "rewards": {
+   "program": null,
+   "currency": "points",
+   "baseRate": null,
+   "accelerated": [
+    {
+     "category": "other",
+     "merchants": [],
+     "mcc": [],
+     "units": null,
+     "perSpendInr": null,
+     "effectivePct": null,
+     "cap": null,
+     "notes": "5X rewards on top two spend categories each month"
+    }
+   ],
+   "excludedCategories": [],
+   "milestones": [],
+   "welcome": null,
+   "redemption": [],
+   "expiryMonths": null,
+   "monthlyCap": null
+  },
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://www.federal.bank.in/onecard",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": "https://www.federal.bank.in/-/key-fact-statement-onecard",
+   "termsAndConditions": null,
+   "feeSchedule": null,
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "Managed through the OneCard app. getonecard.app read directly: no joining/annual fees, 5X on top 2 categories, points do not expire. MITC mentions Visa/RuPay virtual card [LIKELY]. 1% forex from bank KFS snippet [LIKELY].",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ },
+ {
+  "schemaVersion": "1.1",
+  "id": "federal-bank-paisabazaar-paisaback-credit-card",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "research-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.federal.bank.in/co-branded-credit-cards",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/documents/d/guest/mitc-federal-paisabazaar-paisaback-credit-card-",
+     "title": null,
+     "page": null,
+     "kind": "mitc",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/documents/d/guest/updated-cardholder-agreement-paisabazaar-paisaback-credit-card",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/paisabazaar-federal-cobranded-credit-card",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "Federal Paisabazaar Paisaback RuPay Credit Card",
+   "aliases": [],
+   "issuer": {
+    "id": "federal-bank",
+    "name": "Federal Bank",
+    "kind": "private-bank",
+    "issuedInPartnershipWith": null,
+    "website": "https://www.federal.bank.in/"
+   },
+   "coBrand": {
+    "partner": "Paisabazaar",
+    "category": "other"
+   },
+   "type": "credit",
+   "subtype": [
+    "rupay-upi"
+   ],
+   "network": [
+    {
+     "scheme": "RuPay",
+     "variant": null
+    }
+   ],
+   "tier": "entry",
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": null,
+   "ncmc": null,
+   "upiLinkable": true,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [
+   {
+    "kind": "joining",
+    "label": "Joining fee",
+    "amount": {
+     "inr": 500,
+     "currency": "INR",
+     "amount": 500
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "one-time",
+     "count": 1
+    },
+    "waiver": null
+   },
+   {
+    "kind": "annual",
+    "label": "Annual fee",
+    "amount": {
+     "inr": 500,
+     "currency": "INR",
+     "amount": 500
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "card-year",
+     "count": 1
+    },
+    "waiver": {
+     "condition": "Annual fee waived on Rs 1,50,000 spend in the preceding year.",
+     "spendThresholdInr": 150000,
+     "periodMonths": 12
+    }
+   },
+   {
+    "kind": "forex-markup",
+    "label": "Foreign currency markup",
+    "pct": 3.5,
+    "gstExtra": true,
+    "frequency": {
+     "per": "transaction",
+     "count": 1
+    }
+   }
+  ],
+  "interest": null,
+  "rewards": {
+   "program": null,
+   "currency": "cashback",
+   "baseRate": {
+    "category": "all",
+    "merchants": [],
+    "mcc": [],
+    "units": null,
+    "perSpendInr": null,
+    "effectivePct": 1,
+    "cap": null,
+    "notes": "1% cashback on POS and e-commerce; 0.5% on UPI"
+   },
+   "accelerated": [
+    {
+     "category": "other",
+     "merchants": [],
+     "mcc": [],
+     "units": null,
+     "perSpendInr": null,
+     "effectivePct": 7.5,
+     "cap": null,
+     "notes": "Up to 7.5% cashback on eligible grocery spends (monthly cap)"
+    }
+   ],
+   "excludedCategories": [],
+   "milestones": [],
+   "welcome": null,
+   "redemption": [],
+   "expiryMonths": null,
+   "monthlyCap": null
+  },
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://www.federal.bank.in/paisabazaar-federal-cobranded-credit-card",
+   "applyUrl": null,
+   "mitc": "https://www.federal.bank.in/documents/d/guest/mitc-federal-paisabazaar-paisaback-credit-card-",
+   "kfs": null,
+   "termsAndConditions": null,
+   "feeSchedule": null,
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "Fees plus GST. Co-brand page says it is currently not available to existing Federal Bank customers [LIKELY]. Cash advance 2.5% or Rs 500, whichever is higher.",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ },
+ {
+  "schemaVersion": "1.1",
+  "id": "federal-bank-rupay-crown-debit-card",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "research-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.federal.bank.in/debit-cards",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/documents/d/guest/debit-card-charges-wef-20052026-1",
+     "title": null,
+     "page": null,
+     "kind": "fee-schedule",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/rupay-classic",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "RuPay Crown Debit Card",
+   "aliases": [],
+   "issuer": {
+    "id": "federal-bank",
+    "name": "Federal Bank",
+    "kind": "private-bank",
+    "issuedInPartnershipWith": null,
+    "website": "https://www.federal.bank.in/"
+   },
+   "coBrand": null,
+   "type": "debit",
+   "subtype": [],
+   "network": [
+    {
+     "scheme": "RuPay",
+     "variant": null
+    }
+   ],
+   "tier": "entry",
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": null,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [],
+  "interest": null,
+  "rewards": null,
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://www.federal.bank.in/rupay-classic",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": null,
+   "feeSchedule": "https://www.federal.bank.in/documents/d/guest/debit-card-charges-wef-20052026-1",
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "Domestic RuPay card (page slug rupay-classic). Third-party snippet: Rs 2,00,000 shopping, Rs 25,000 cash daily [LIKELY].",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ },
+ {
+  "schemaVersion": "1.1",
+  "id": "federal-bank-rupay-kisan-card",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "research-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.federal.bank.in/federal-rupay-kisan-card",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/cards",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "Federal RuPay Kisan Card",
+   "aliases": [],
+   "issuer": {
+    "id": "federal-bank",
+    "name": "Federal Bank",
+    "kind": "private-bank",
+    "issuedInPartnershipWith": null,
+    "website": "https://www.federal.bank.in/"
+   },
+   "coBrand": null,
+   "type": "debit",
+   "subtype": [
+    "lifetime-free"
+   ],
+   "network": [
+    {
+     "scheme": "RuPay",
+     "variant": null
+    }
+   ],
+   "tier": "entry",
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": null,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [
+   {
+    "kind": "joining",
+    "label": "Joining fee",
+    "amount": {
+     "inr": 0,
+     "currency": "INR",
+     "amount": 0
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "one-time",
+     "count": 1
+    },
+    "waiver": null
+   },
+   {
+    "kind": "annual",
+    "label": "Annual fee",
+    "amount": {
+     "inr": 0,
+     "currency": "INR",
+     "amount": 0
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "card-year",
+     "count": 1
+    },
+    "waiver": null
+   }
+  ],
+  "interest": null,
+  "rewards": null,
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://www.federal.bank.in/federal-rupay-kisan-card",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": null,
+   "feeSchedule": null,
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "ATM-cum-debit card for Federal Kisan Credit Card holders. Daily cash Rs 25,000; POS Rs 50,000. Nil fees per service charges sheet [LIKELY].",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ },
+ {
+  "schemaVersion": "1.1",
+  "id": "federal-bank-rupay-ncmc-contactless-debit-card",
+  "meta": {
+   "status": "unknown",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "research-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.federal.bank.in/rupay-ncmc-debit-card",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "NCMC RuPay Contactless Debit Card",
+   "aliases": [],
+   "issuer": {
+    "id": "federal-bank",
+    "name": "Federal Bank",
+    "kind": "private-bank",
+    "issuedInPartnershipWith": null,
+    "website": "https://www.federal.bank.in/"
+   },
+   "coBrand": null,
+   "type": "debit",
+   "subtype": [
+    "ncmc"
+   ],
+   "network": [
+    {
+     "scheme": "RuPay",
+     "variant": null
+    }
+   ],
+   "tier": "entry",
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": true,
+   "ncmc": true,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [],
+  "interest": null,
+  "rewards": null,
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://www.federal.bank.in/rupay-ncmc-debit-card",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": null,
+   "feeSchedule": null,
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "National Common Mobility Card for metro, parking and transit. Not on the resident debit listing read 2026-12-09.",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ },
+ {
+  "schemaVersion": "1.1",
+  "id": "federal-bank-rupay-platinum-contactless-debit-card",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "research-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.federal.bank.in/debit-cards",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/documents/d/guest/debit-card-charges-wef-20052026-1",
+     "title": null,
+     "page": null,
+     "kind": "fee-schedule",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/rupay-platinum",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "RuPay Platinum Contactless Debit Card",
+   "aliases": [],
+   "issuer": {
+    "id": "federal-bank",
+    "name": "Federal Bank",
+    "kind": "private-bank",
+    "issuedInPartnershipWith": null,
+    "website": "https://www.federal.bank.in/"
+   },
+   "coBrand": null,
+   "type": "debit",
+   "subtype": [],
+   "network": [
+    {
+     "scheme": "RuPay",
+     "variant": null
+    }
+   ],
+   "tier": "mid",
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": true,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [],
+  "interest": null,
+  "rewards": null,
+  "lounge": {
+   "domestic": {
+    "visits": 2,
+    "unlimited": false,
+    "period": {
+     "per": "calendar-quarter",
+     "count": 1
+    },
+    "program": null,
+    "spendCondition": null,
+    "guestVisits": null,
+    "addOnShares": null
+   },
+   "international": {
+    "visits": 2,
+    "unlimited": false,
+    "period": {
+     "per": "calendar-year",
+     "count": 1
+    },
+    "program": null,
+    "spendCondition": null,
+    "guestVisits": null,
+    "addOnShares": null
+   },
+   "railway": null
+  },
+  "insurance": [],
+  "benefits": [
+   {
+    "category": "lounge",
+    "title": "Domestic airport lounge access",
+    "description": "2 per quarter [LIKELY]",
+    "providedBy": "issuer"
+   },
+   {
+    "category": "lounge",
+    "title": "International airport lounge access",
+    "description": "2 per year [LIKELY]",
+    "providedBy": "issuer"
+   }
+  ],
+  "terms": [],
+  "documents": {
+   "productPage": "https://www.federal.bank.in/rupay-platinum",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": null,
+   "feeSchedule": "https://www.federal.bank.in/documents/d/guest/debit-card-charges-wef-20052026-1",
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "International RuPay card with NPCI.",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ },
+ {
+  "schemaVersion": "1.1",
+  "id": "federal-bank-rupay-pmjdy-debit-card",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "research-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.federal.bank.in/debit-cards",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/rupay-pmjdy-debit-card",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "RuPay PMJDY Debit Card",
+   "aliases": [],
+   "issuer": {
+    "id": "federal-bank",
+    "name": "Federal Bank",
+    "kind": "private-bank",
+    "issuedInPartnershipWith": null,
+    "website": "https://www.federal.bank.in/"
+   },
+   "coBrand": null,
+   "type": "debit",
+   "subtype": [
+    "lifetime-free"
+   ],
+   "network": [
+    {
+     "scheme": "RuPay",
+     "variant": null
+    }
+   ],
+   "tier": "entry",
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": true,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [
+   {
+    "kind": "joining",
+    "label": "Joining fee",
+    "amount": {
+     "inr": 0,
+     "currency": "INR",
+     "amount": 0
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "one-time",
+     "count": 1
+    },
+    "waiver": null
+   },
+   {
+    "kind": "annual",
+    "label": "Annual fee",
+    "amount": {
+     "inr": 0,
+     "currency": "INR",
+     "amount": 0
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "card-year",
+     "count": 1
+    },
+    "waiver": null
+   }
+  ],
+  "interest": null,
+  "rewards": null,
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://www.federal.bank.in/rupay-pmjdy-debit-card",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": null,
+   "feeSchedule": null,
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "ATM limit Rs 25,000; POS/e-com Rs 1,00,000; accident cover up to Rs 2 lakh [LIKELY].",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ },
+ {
+  "schemaVersion": "1.1",
+  "id": "federal-bank-rupay-wave-credit-card",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "research-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.federal.bank.in/credit-cards",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/rupay-wave-credit-card-kfs",
+     "title": null,
+     "page": null,
+     "kind": "kfs",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/rupay-wave-credit-card-mitc",
+     "title": null,
+     "page": null,
+     "kind": "mitc",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/rupay-wave-credit-card-terms-and-conditions",
+     "title": null,
+     "page": null,
+     "kind": "terms",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/credit-card-faq",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/wave-credit-card",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "RuPay Wave Credit Card",
+   "aliases": [],
+   "issuer": {
+    "id": "federal-bank",
+    "name": "Federal Bank",
+    "kind": "private-bank",
+    "issuedInPartnershipWith": null,
+    "website": "https://www.federal.bank.in/"
+   },
+   "coBrand": null,
+   "type": "credit",
+   "subtype": [
+    "lifetime-free",
+    "rupay-upi"
+   ],
+   "network": [
+    {
+     "scheme": "RuPay",
+     "variant": null
+    }
+   ],
+   "tier": "entry",
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": null,
+   "ncmc": null,
+   "upiLinkable": true,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [
+   {
+    "kind": "joining",
+    "label": "Joining fee",
+    "amount": {
+     "inr": 0,
+     "currency": "INR",
+     "amount": 0
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "one-time",
+     "count": 1
+    },
+    "waiver": null
+   },
+   {
+    "kind": "annual",
+    "label": "Annual fee",
+    "amount": {
+     "inr": 0,
+     "currency": "INR",
+     "amount": 0
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "card-year",
+     "count": 1
+    },
+    "waiver": {
+     "condition": "No joining or annual fee.",
+     "spendThresholdInr": null,
+     "periodMonths": 12
+    }
+   },
+   {
+    "kind": "forex-markup",
+    "label": "Foreign currency markup",
+    "pct": 3.5,
+    "gstExtra": true,
+    "frequency": {
+     "per": "transaction",
+     "count": 1
+    }
+   }
+  ],
+  "interest": null,
+  "rewards": {
+   "program": null,
+   "currency": "points",
+   "baseRate": {
+    "category": "all",
+    "merchants": [],
+    "mcc": [],
+    "units": null,
+    "perSpendInr": null,
+    "effectivePct": null,
+    "cap": null,
+    "notes": "1 reward point per Rs 200 spent"
+   },
+   "accelerated": [
+    {
+     "category": "other",
+     "merchants": [],
+     "mcc": [],
+     "units": null,
+     "perSpendInr": null,
+     "effectivePct": null,
+     "cap": null,
+     "notes": "1,000-point milestone bonus (Rs 50,000 quarterly spend per third-party listing [LIKELY])"
+    }
+   ],
+   "excludedCategories": [],
+   "milestones": [],
+   "welcome": {
+    "reward": "10% cashback points on UPI spends (welcome offer)",
+    "valueInr": null,
+    "condition": null,
+    "withinDays": null
+   },
+   "redemption": [],
+   "expiryMonths": null,
+   "monthlyCap": null
+  },
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://www.federal.bank.in/wave-credit-card",
+   "applyUrl": null,
+   "mitc": "https://www.federal.bank.in/rupay-wave-credit-card-mitc",
+   "kfs": "https://www.federal.bank.in/rupay-wave-credit-card-kfs",
+   "termsAndConditions": "https://www.federal.bank.in/rupay-wave-credit-card-terms-and-conditions",
+   "feeSchedule": null,
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "Virtual RuPay card linked to UPI apps. T&C describe it as supplemental to a primary Federal credit card, sharing its limit [LIKELY]. Add-on fee NIL.",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ },
+ {
+  "schemaVersion": "1.1",
+  "id": "federal-bank-scapia-credit-card",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "research-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.federal.bank.in/co-branded-credit-cards",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/scapia",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/documents/d/guest/kfs-v9-27_01_26",
+     "title": null,
+     "page": null,
+     "kind": "kfs",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/documents/d/guest/mitc-v11-30-4-26-eng",
+     "title": null,
+     "page": null,
+     "kind": "mitc",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "Scapia Federal Credit Card",
+   "aliases": [],
+   "issuer": {
+    "id": "federal-bank",
+    "name": "Federal Bank",
+    "kind": "private-bank",
+    "issuedInPartnershipWith": null,
+    "website": "https://www.federal.bank.in/"
+   },
+   "coBrand": {
+    "partner": "Scapia",
+    "category": "fintech"
+   },
+   "type": "credit",
+   "subtype": [
+    "lifetime-free",
+    "rupay-upi"
+   ],
+   "network": [
+    {
+     "scheme": "Visa",
+     "variant": null
+    },
+    {
+     "scheme": "RuPay",
+     "variant": null
+    }
+   ],
+   "tier": "mid",
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": null,
+   "ncmc": null,
+   "upiLinkable": true,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [
+   {
+    "kind": "joining",
+    "label": "Joining fee",
+    "amount": {
+     "inr": 0,
+     "currency": "INR",
+     "amount": 0
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "one-time",
+     "count": 1
+    },
+    "waiver": null
+   },
+   {
+    "kind": "annual",
+    "label": "Annual fee",
+    "amount": {
+     "inr": 0,
+     "currency": "INR",
+     "amount": 0
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "card-year",
+     "count": 1
+    },
+    "waiver": {
+     "condition": "Lifetime free.",
+     "spendThresholdInr": null,
+     "periodMonths": 12
+    }
+   },
+   {
+    "kind": "forex-markup",
+    "label": "Foreign currency markup",
+    "pct": 0,
+    "gstExtra": true,
+    "frequency": {
+     "per": "transaction",
+     "count": 1
+    }
+   }
+  ],
+  "interest": null,
+  "rewards": {
+   "program": null,
+   "currency": "points",
+   "baseRate": {
+    "category": "all",
+    "merchants": [],
+    "mcc": [],
+    "units": null,
+    "perSpendInr": null,
+    "effectivePct": null,
+    "cap": null,
+    "notes": "10% Scapia Coins on eligible Visa spends; 5 coins = Rs 1"
+   },
+   "accelerated": [
+    {
+     "category": "other",
+     "merchants": [],
+     "mcc": [],
+     "units": null,
+     "perSpendInr": null,
+     "effectivePct": null,
+     "cap": null,
+     "notes": "20% Scapia Coins on travel booked in the Scapia app"
+    },
+    {
+     "category": "other",
+     "merchants": [],
+     "mcc": [],
+     "units": null,
+     "perSpendInr": null,
+     "effectivePct": null,
+     "cap": null,
+     "notes": "5% Scapia Coins on eligible RuPay/UPI spends of Rs 500 or more"
+    }
+   ],
+   "excludedCategories": [],
+   "milestones": [],
+   "welcome": null,
+   "redemption": [],
+   "expiryMonths": null,
+   "monthlyCap": null
+  },
+  "lounge": {
+   "domestic": {
+    "visits": null,
+    "unlimited": true,
+    "period": null,
+    "program": null,
+    "spendCondition": "Unlimited after Rs 20,000 spend in the preceding billing cycle [LIKELY]",
+    "guestVisits": null,
+    "addOnShares": null
+   },
+   "international": null,
+   "railway": null
+  },
+  "insurance": [],
+  "benefits": [
+   {
+    "category": "lounge",
+    "title": "Domestic airport lounge access",
+    "description": "Unlimited after Rs 20,000 spend in the preceding billing cycle [LIKELY]",
+    "providedBy": "issuer"
+   }
+  ],
+  "terms": [],
+  "documents": {
+   "productPage": "https://www.federal.bank.in/scapia",
+   "applyUrl": null,
+   "mitc": "https://www.federal.bank.in/documents/d/guest/mitc-v11-30-4-26-eng",
+   "kfs": "https://www.federal.bank.in/documents/d/guest/kfs-v9-27_01_26",
+   "termsAndConditions": null,
+   "feeSchedule": null,
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "Visa and RuPay cards on one account. Interest 3.75% per month (45% p.a.) per KFS [LIKELY]. Rewards detail partly from third-party reviews.",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ },
+ {
+  "schemaVersion": "1.1",
+  "id": "federal-bank-signet-credit-card",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "research-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.federal.bank.in/credit-cards",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/visa-signet-credit-card",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/rupay-signet-credit-card",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/documents/d/guest/key-fact-statement-07-09-2026-1",
+     "title": null,
+     "page": null,
+     "kind": "kfs",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/documents/d/guest/mitc-07-09-2026-1-",
+     "title": null,
+     "page": null,
+     "kind": "mitc",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/credit-card-faq",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/signet-credit-card",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "Signet Credit Card",
+   "aliases": [],
+   "issuer": {
+    "id": "federal-bank",
+    "name": "Federal Bank",
+    "kind": "private-bank",
+    "issuedInPartnershipWith": null,
+    "website": "https://www.federal.bank.in/"
+   },
+   "coBrand": null,
+   "type": "credit",
+   "subtype": [
+    "lifetime-free"
+   ],
+   "network": [
+    {
+     "scheme": "Visa",
+     "variant": null
+    },
+    {
+     "scheme": "Mastercard",
+     "variant": null
+    },
+    {
+     "scheme": "RuPay",
+     "variant": null
+    }
+   ],
+   "tier": "entry",
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": null,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [
+   {
+    "kind": "joining",
+    "label": "Joining fee",
+    "amount": {
+     "inr": 0,
+     "currency": "INR",
+     "amount": 0
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "one-time",
+     "count": 1
+    },
+    "waiver": null
+   },
+   {
+    "kind": "annual",
+    "label": "Annual fee",
+    "amount": {
+     "inr": 0,
+     "currency": "INR",
+     "amount": 0
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "card-year",
+     "count": 1
+    },
+    "waiver": {
+     "condition": "Lifetime free for customers onboarded from 03-04-2023 (limited-period offer).",
+     "spendThresholdInr": null,
+     "periodMonths": 12
+    }
+   },
+   {
+    "kind": "forex-markup",
+    "label": "Foreign currency markup",
+    "pct": 3.5,
+    "gstExtra": true,
+    "frequency": {
+     "per": "transaction",
+     "count": 1
+    }
+   }
+  ],
+  "interest": null,
+  "rewards": {
+   "program": null,
+   "currency": "points",
+   "baseRate": {
+    "category": "all",
+    "merchants": [],
+    "mcc": [],
+    "units": null,
+    "perSpendInr": null,
+    "effectivePct": null,
+    "cap": null,
+    "notes": "1 reward point per Rs 200 spent"
+   },
+   "accelerated": [
+    {
+     "category": "other",
+     "merchants": [],
+     "mcc": [],
+     "units": null,
+     "perSpendInr": null,
+     "effectivePct": null,
+     "cap": null,
+     "notes": "3X rewards on electronics and apparel"
+    },
+    {
+     "category": "other",
+     "merchants": [],
+     "mcc": [],
+     "units": null,
+     "perSpendInr": null,
+     "effectivePct": null,
+     "cap": null,
+     "notes": "INOX buy-one-get-one movie tickets"
+    }
+   ],
+   "excludedCategories": [],
+   "milestones": [],
+   "welcome": {
+    "reward": "Rs 200 Amazon voucher",
+    "valueInr": 200,
+    "condition": null,
+    "withinDays": null
+   },
+   "redemption": [],
+   "expiryMonths": null,
+   "monthlyCap": null
+  },
+  "lounge": {
+   "domestic": {
+    "visits": 4,
+    "unlimited": false,
+    "period": {
+     "per": "calendar-year",
+     "count": 1
+    },
+    "program": null,
+    "spendCondition": "4 per year (1 per quarter on Rs 20,000 quarterly spend)",
+    "guestVisits": null,
+    "addOnShares": null
+   },
+   "international": null,
+   "railway": null
+  },
+  "insurance": [],
+  "benefits": [
+   {
+    "category": "lounge",
+    "title": "Domestic airport lounge access",
+    "description": "4 per year (1 per quarter on Rs 20,000 quarterly spend)",
+    "providedBy": "issuer"
+   }
+  ],
+  "terms": [],
+  "documents": {
+   "productPage": "https://www.federal.bank.in/signet-credit-card",
+   "applyUrl": null,
+   "mitc": "https://www.federal.bank.in/documents/d/guest/mitc-07-09-2026-1-",
+   "kfs": "https://www.federal.bank.in/documents/d/guest/key-fact-statement-07-09-2026-1",
+   "termsAndConditions": null,
+   "feeSchedule": null,
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "Listing page shows a joining/annual fee amount next to a \"No Joining Fee / No Annual Fee\" badge; KFS dated 07-09-2026 lists joining and annual fee NIL for customers onboarded from 03-04-2023 [LIKELY, via search snippet]. Pre-offer fee: Rs 750 joining, Rs 750 annual. UPI support on the RuPay Signet variant not confirmed.",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ },
+ {
+  "schemaVersion": "1.1",
+  "id": "federal-bank-valuemax-credit-card",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "research-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.federal.bank.in/credit-cards",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/documents/d/guest/mitc-07-09-2026-1-",
+     "title": null,
+     "page": null,
+     "kind": "mitc",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/credit-card-faq",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/credit-card-valuemax",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "ValueMax Credit Card (Fuel)",
+   "aliases": [],
+   "issuer": {
+    "id": "federal-bank",
+    "name": "Federal Bank",
+    "kind": "private-bank",
+    "issuedInPartnershipWith": null,
+    "website": "https://www.federal.bank.in/"
+   },
+   "coBrand": null,
+   "type": "credit",
+   "subtype": [
+    "fuel"
+   ],
+   "network": [],
+   "tier": "entry",
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": null,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [
+   {
+    "kind": "joining",
+    "label": "Joining fee",
+    "amount": {
+     "inr": 499,
+     "currency": "INR",
+     "amount": 499
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "one-time",
+     "count": 1
+    },
+    "waiver": null
+   },
+   {
+    "kind": "annual",
+    "label": "Annual fee",
+    "amount": {
+     "inr": 499,
+     "currency": "INR",
+     "amount": 499
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "card-year",
+     "count": 1
+    },
+    "waiver": {
+     "condition": "Annual fee waived on Rs 1,50,000 annual spend.",
+     "spendThresholdInr": 150000,
+     "periodMonths": 12
+    }
+   },
+   {
+    "kind": "forex-markup",
+    "label": "Foreign currency markup",
+    "pct": 3.5,
+    "gstExtra": true,
+    "frequency": {
+     "per": "transaction",
+     "count": 1
+    }
+   }
+  ],
+  "interest": null,
+  "rewards": {
+   "program": null,
+   "currency": "points",
+   "baseRate": {
+    "category": "all",
+    "merchants": [],
+    "mcc": [],
+    "units": null,
+    "perSpendInr": null,
+    "effectivePct": null,
+    "cap": null,
+    "notes": "4 points per Rs 200 (0.5%); 1 point = Rs 0.25"
+   },
+   "accelerated": [
+    {
+     "category": "other",
+     "merchants": [],
+     "mcc": [],
+     "units": null,
+     "perSpendInr": null,
+     "effectivePct": 5,
+     "cap": null,
+     "notes": "5% value back on fuel (40 points per Rs 200)"
+    },
+    {
+     "category": "other",
+     "merchants": [],
+     "mcc": [],
+     "units": null,
+     "perSpendInr": null,
+     "effectivePct": null,
+     "cap": null,
+     "notes": "2% on utilities and dining (16 points per Rs 200)"
+    }
+   ],
+   "excludedCategories": [],
+   "milestones": [],
+   "welcome": {
+    "reward": "3,000 bonus reward points",
+    "valueInr": null,
+    "condition": null,
+    "withinDays": null
+   },
+   "redemption": [],
+   "expiryMonths": null,
+   "monthlyCap": null
+  },
+  "lounge": null,
+  "insurance": [],
+  "benefits": [
+   {
+    "category": "fuel",
+    "title": "Fuel surcharge waiver",
+    "description": "1% [LIKELY, from FAQ snippet]",
+    "providedBy": "issuer"
+   }
+  ],
+  "terms": [],
+  "documents": {
+   "productPage": "https://www.federal.bank.in/credit-card-valuemax",
+   "applyUrl": null,
+   "mitc": "https://www.federal.bank.in/documents/d/guest/mitc-07-09-2026-1-",
+   "kfs": null,
+   "termsAndConditions": null,
+   "feeSchedule": null,
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "Fees plus taxes. The lifetime-free waiver for post-03-04-2023 customers does not apply to ValueMax per MITC 07-09-2026 [LIKELY]. Redemption fee NIL for ValueMax. Network not stated on the listing page.",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ },
+ {
+  "schemaVersion": "1.1",
+  "id": "federal-bank-visa-celesta-contactless-debit-card",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "research-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.federal.bank.in/debit-cards",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/federal-bank-debit-cards-credit-cards-airport-lounge-program",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/documents/d/guest/debit-card-charges-wef-20052026-1",
+     "title": null,
+     "page": null,
+     "kind": "fee-schedule",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/visa-celesta-contactless-cards",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "Visa Celesta Contactless Debit Card",
+   "aliases": [],
+   "issuer": {
+    "id": "federal-bank",
+    "name": "Federal Bank",
+    "kind": "private-bank",
+    "issuedInPartnershipWith": null,
+    "website": "https://www.federal.bank.in/"
+   },
+   "coBrand": null,
+   "type": "debit",
+   "subtype": [],
+   "network": [
+    {
+     "scheme": "Visa",
+     "variant": null
+    }
+   ],
+   "tier": "premium",
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": true,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [],
+  "interest": null,
+  "rewards": null,
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://www.federal.bank.in/visa-celesta-contactless-cards",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": null,
+   "feeSchedule": "https://www.federal.bank.in/documents/d/guest/debit-card-charges-wef-20052026-1",
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "Contactless without PIN under Rs 5,000. Celesta debit lounge: 2 domestic per quarter, 4 international per year [LIKELY]. AMC waived while the account meets Celesta criteria [LIKELY].",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ },
+ {
+  "schemaVersion": "1.1",
+  "id": "federal-bank-visa-crown-contactless-debit-card",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "research-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.federal.bank.in/debit-cards",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/documents/d/guest/debit-card-charges-wef-20052026-1",
+     "title": null,
+     "page": null,
+     "kind": "fee-schedule",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/visa-crown-contactless-debit-cards",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "Visa Crown Contactless Debit Card",
+   "aliases": [],
+   "issuer": {
+    "id": "federal-bank",
+    "name": "Federal Bank",
+    "kind": "private-bank",
+    "issuedInPartnershipWith": null,
+    "website": "https://www.federal.bank.in/"
+   },
+   "coBrand": null,
+   "type": "debit",
+   "subtype": [],
+   "network": [
+    {
+     "scheme": "Visa",
+     "variant": null
+    }
+   ],
+   "tier": "entry",
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": true,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [],
+  "interest": null,
+  "rewards": null,
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://www.federal.bank.in/visa-crown-contactless-debit-cards",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": null,
+   "feeSchedule": "https://www.federal.bank.in/documents/d/guest/debit-card-charges-wef-20052026-1",
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "Daily limits: shopping Rs 1,00,000; cash Rs 50,000; total Rs 1,50,000 (listing page).",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ },
+ {
+  "schemaVersion": "1.1",
+  "id": "federal-bank-visa-fedfirst-contactless-debit-card",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "research-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.federal.bank.in/debit-cards",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/documents/d/guest/debit-card-charges-wef-20052026-1",
+     "title": null,
+     "page": null,
+     "kind": "fee-schedule",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/fedfirst-contactless-debit-card",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "Visa FedFirst Contactless Debit Card",
+   "aliases": [],
+   "issuer": {
+    "id": "federal-bank",
+    "name": "Federal Bank",
+    "kind": "private-bank",
+    "issuedInPartnershipWith": null,
+    "website": "https://www.federal.bank.in/"
+   },
+   "coBrand": null,
+   "type": "debit",
+   "subtype": [],
+   "network": [
+    {
+     "scheme": "Visa",
+     "variant": null
+    }
+   ],
+   "tier": "entry",
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": true,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [
+   {
+    "kind": "annual",
+    "label": "Annual fee",
+    "amount": {
+     "inr": 250,
+     "currency": "INR",
+     "amount": 250
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "card-year",
+     "count": 1
+    },
+    "waiver": null
+   }
+  ],
+  "interest": null,
+  "rewards": null,
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://www.federal.bank.in/fedfirst-contactless-debit-card",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": null,
+   "feeSchedule": "https://www.federal.bank.in/documents/d/guest/debit-card-charges-wef-20052026-1",
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "For a first bank account; contactless up to Rs 5,000 without PIN. AMC Rs 250 from debit charges schedule snippet [LIKELY].",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ },
+ {
+  "schemaVersion": "1.1",
+  "id": "federal-bank-visa-imperio-contactless-debit-card",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "research-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.federal.bank.in/debit-cards",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/federal-bank-debit-cards-credit-cards-airport-lounge-program",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/documents/d/guest/debit-card-charges-wef-20052026-1",
+     "title": null,
+     "page": null,
+     "kind": "fee-schedule",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/visa-imperio-contactless-cards",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "Visa Imperio Contactless Debit Card",
+   "aliases": [],
+   "issuer": {
+    "id": "federal-bank",
+    "name": "Federal Bank",
+    "kind": "private-bank",
+    "issuedInPartnershipWith": null,
+    "website": "https://www.federal.bank.in/"
+   },
+   "coBrand": null,
+   "type": "debit",
+   "subtype": [],
+   "network": [
+    {
+     "scheme": "Visa",
+     "variant": null
+    }
+   ],
+   "tier": "mid",
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": true,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [],
+  "interest": null,
+  "rewards": null,
+  "lounge": {
+   "domestic": {
+    "visits": 2,
+    "unlimited": false,
+    "period": {
+     "per": "calendar-quarter",
+     "count": 1
+    },
+    "program": null,
+    "spendCondition": null,
+    "guestVisits": null,
+    "addOnShares": null
+   },
+   "international": null,
+   "railway": null
+  },
+  "insurance": [],
+  "benefits": [
+   {
+    "category": "lounge",
+    "title": "Domestic airport lounge access",
+    "description": "2 per quarter [LIKELY]",
+    "providedBy": "issuer"
+   }
+  ],
+  "terms": [],
+  "documents": {
+   "productPage": "https://www.federal.bank.in/visa-imperio-contactless-cards",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": null,
+   "feeSchedule": "https://www.federal.bank.in/documents/d/guest/debit-card-charges-wef-20052026-1",
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": null,
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ },
+ {
+  "schemaVersion": "1.1",
+  "id": "federal-bank-visa-signet-platinum-international-debit-card",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "research-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.federal.bank.in/fed-nri-power",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/fed-nre-sb-online",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/nri-debit-cards",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "Visa Signet Platinum International Debit Card",
+   "aliases": [],
+   "issuer": {
+    "id": "federal-bank",
+    "name": "Federal Bank",
+    "kind": "private-bank",
+    "issuedInPartnershipWith": null,
+    "website": "https://www.federal.bank.in/"
+   },
+   "coBrand": null,
+   "type": "debit",
+   "subtype": [],
+   "network": [
+    {
+     "scheme": "Visa",
+     "variant": null
+    }
+   ],
+   "tier": "entry",
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": null,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [],
+  "interest": null,
+  "rewards": null,
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://www.federal.bank.in/nri-debit-cards",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": null,
+   "feeSchedule": null,
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "Issued with NRI accounts such as Fed NRI Power and Fed NRE SB Online. Charges schedule shows Rs 350 for Visa Platinum (Signet NR) [LIKELY], left null.",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ }
+]

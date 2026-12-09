@@ -1,0 +1,1547 @@
+[
+ {
+  "schemaVersion": "1.1",
+  "id": "central-bank-of-india-rupay-business-debit",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "verifier-agent",
+   "confidence": "medium",
+   "sources": [
+    {
+     "url": "https://centralbank.bank.in/en/node/217671",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://centralbank.bank.in/Debit_Card_Charges",
+     "title": null,
+     "page": null,
+     "kind": "fee-schedule",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://centralbank.bank.in/en/debit-card-charges",
+     "title": null,
+     "page": null,
+     "kind": "fee-schedule",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://centralbank.bank.in",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "RuPay Business Debit Card",
+   "aliases": [],
+   "issuer": {
+    "id": "central-bank-of-india",
+    "name": "Central Bank of India",
+    "kind": "public-bank",
+    "issuedInPartnershipWith": null,
+    "website": "https://centralbank.bank.in"
+   },
+   "coBrand": null,
+   "type": "debit",
+   "subtype": [
+    "business"
+   ],
+   "network": [
+    {
+     "scheme": "RuPay",
+     "variant": null
+    }
+   ],
+   "tier": "premium",
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": null,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [
+   {
+    "kind": "joining",
+    "label": "Joining fee",
+    "amount": {
+     "inr": 499,
+     "currency": "INR",
+     "amount": 499
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "one-time",
+     "count": 1
+    },
+    "waiver": null
+   },
+   {
+    "kind": "annual",
+    "label": "Annual fee",
+    "amount": {
+     "inr": 250,
+     "currency": "INR",
+     "amount": 250
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "card-year",
+     "count": 1
+    },
+    "waiver": null
+   },
+   {
+    "kind": "forex-markup",
+    "label": "Foreign currency markup",
+    "pct": 3,
+    "gstExtra": true,
+    "frequency": {
+     "per": "transaction",
+     "count": 1
+    }
+   }
+  ],
+  "interest": null,
+  "rewards": {
+   "program": null,
+   "currency": "points",
+   "baseRate": null,
+   "accelerated": [],
+   "excludedCategories": [],
+   "milestones": [],
+   "welcome": null,
+   "redemption": [],
+   "expiryMonths": null,
+   "monthlyCap": null
+  },
+  "lounge": {
+   "domestic": {
+    "visits": 2,
+    "unlimited": false,
+    "period": {
+     "per": "calendar-quarter",
+     "count": 1
+    },
+    "program": null,
+    "spendCondition": null,
+    "guestVisits": null,
+    "addOnShares": null
+   },
+   "international": {
+    "visits": 2,
+    "unlimited": false,
+    "period": {
+     "per": "calendar-year",
+     "count": 1
+    },
+    "program": null,
+    "spendCondition": null,
+    "guestVisits": null,
+    "addOnShares": null
+   },
+   "railway": null
+  },
+  "insurance": [],
+  "benefits": [
+   {
+    "category": "lounge",
+    "title": "Domestic airport lounge access",
+    "description": "2 per quarter",
+    "providedBy": "issuer"
+   },
+   {
+    "category": "lounge",
+    "title": "International airport lounge access",
+    "description": "2 per year",
+    "providedBy": "issuer"
+   }
+  ],
+  "terms": [],
+  "documents": {
+   "productPage": "https://centralbank.bank.in/en/node/217671",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": null,
+   "feeSchedule": "https://centralbank.bank.in/Debit_Card_Charges",
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "[VERIFIED] product page: card fee 499, renewal 250; ATM domestic Rs 1 lakh, POS/e-com domestic Rs 3 lakh, ATM international Rs 0.75 lakh, POS/e-com international Rs 3 lakh; lounge 2 domestic per quarter and 2 international per year; insurance: accidental death/PTD Rs 10 lakh, air accident Rs 20 lakh, repatriation Rs 2 lakh, lost baggage Rs 0.20 lakh, purchase protection Rs 2 lakh; 'Rewardz on purchase'. Fee conflict: older fee page and product page say annual 250; newer /en/debit-card-charges table (read via Sonar grounding) says 499 renewal, 200 re-card [LIKELY]. Network RuPay per fee page.",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ },
+ {
+  "schemaVersion": "1.1",
+  "id": "central-bank-of-india-rupay-classic-debit",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "verifier-agent",
+   "confidence": "medium",
+   "sources": [
+    {
+     "url": "https://centralbank.bank.in/en/node/1757",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://centralbank.bank.in/en/debit-cards",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://centralbank.bank.in/Debit_Card_Charges",
+     "title": null,
+     "page": null,
+     "kind": "fee-schedule",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://centralbank.bank.in/en/debit-card-charges",
+     "title": null,
+     "page": null,
+     "kind": "fee-schedule",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://centralbank.bank.in",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "RuPay Classic Debit Card (Pre-Gen NCMC)",
+   "aliases": [],
+   "issuer": {
+    "id": "central-bank-of-india",
+    "name": "Central Bank of India",
+    "kind": "public-bank",
+    "issuedInPartnershipWith": null,
+    "website": "https://centralbank.bank.in"
+   },
+   "coBrand": null,
+   "type": "debit",
+   "subtype": [
+    "ncmc"
+   ],
+   "network": [
+    {
+     "scheme": "RuPay",
+     "variant": null
+    }
+   ],
+   "tier": "entry",
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": true,
+   "ncmc": true,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [
+   {
+    "kind": "joining",
+    "label": "Joining fee",
+    "amount": {
+     "inr": 200,
+     "currency": "INR",
+     "amount": 200
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "one-time",
+     "count": 1
+    },
+    "waiver": null
+   },
+   {
+    "kind": "annual",
+    "label": "Annual fee",
+    "amount": {
+     "inr": 200,
+     "currency": "INR",
+     "amount": 200
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "card-year",
+     "count": 1
+    },
+    "waiver": null
+   },
+   {
+    "kind": "forex-markup",
+    "label": "Foreign currency markup",
+    "pct": 3,
+    "gstExtra": true,
+    "frequency": {
+     "per": "transaction",
+     "count": 1
+    }
+   }
+  ],
+  "interest": null,
+  "rewards": {
+   "program": null,
+   "currency": "points",
+   "baseRate": null,
+   "accelerated": [],
+   "excludedCategories": [],
+   "milestones": [],
+   "welcome": null,
+   "redemption": [],
+   "expiryMonths": null,
+   "monthlyCap": null
+  },
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://centralbank.bank.in/en/node/1757",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": null,
+   "feeSchedule": "https://centralbank.bank.in/Debit_Card_Charges",
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "[VERIFIED] product page: International/Domestic, transaction limit up to Rs 1 lakh, 'Anmol Rewards' points on shopping and on Cent Mobile/BHIM Cent UPI after the first 5 transactions post-onboarding (T&C). [VERIFIED] fee page: issuance 200, annual 200, re-card 200 (excl. GST); newer table calls it 'RuPay Pre Gen NCMC Classic'. Issued as pre-generated (instant) card; also the variant typically given for PMJDY/basic accounts [LIKELY]. Contactless via NCMC [LIKELY].",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ },
+ {
+  "schemaVersion": "1.1",
+  "id": "central-bank-of-india-rupay-on-the-go-gokey",
+  "meta": {
+   "status": "unknown",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "verifier-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://centralbank.bank.in/Debit_Card_Charges",
+     "title": null,
+     "page": null,
+     "kind": "fee-schedule",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://centralbank.bank.in",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "RuPay on the Go (GoKey Key Chain)",
+   "aliases": [],
+   "issuer": {
+    "id": "central-bank-of-india",
+    "name": "Central Bank of India",
+    "kind": "public-bank",
+    "issuedInPartnershipWith": null,
+    "website": "https://centralbank.bank.in"
+   },
+   "coBrand": null,
+   "type": "debit",
+   "subtype": [],
+   "network": [
+    {
+     "scheme": "RuPay",
+     "variant": null
+    }
+   ],
+   "tier": null,
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": true,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [
+   {
+    "kind": "joining",
+    "label": "Joining fee",
+    "amount": {
+     "inr": 500,
+     "currency": "INR",
+     "amount": 500
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "one-time",
+     "count": 1
+    },
+    "waiver": null
+   },
+   {
+    "kind": "annual",
+    "label": "Annual fee",
+    "amount": {
+     "inr": 500,
+     "currency": "INR",
+     "amount": 500
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "card-year",
+     "count": 1
+    },
+    "waiver": null
+   }
+  ],
+  "interest": null,
+  "rewards": null,
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://centralbank.bank.in/Debit_Card_Charges",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": null,
+   "feeSchedule": "https://centralbank.bank.in/Debit_Card_Charges",
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "Wearable key-chain contactless debit form factor. [VERIFIED] older fee page only: issuance 500, annual 500, replacement 500. No product page; not on newer fee table, so status unknown. Contactless inferred from 'on the Go' form factor [LIKELY].",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ },
+ {
+  "schemaVersion": "1.1",
+  "id": "central-bank-of-india-rupay-platinum-debit",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "verifier-agent",
+   "confidence": "medium",
+   "sources": [
+    {
+     "url": "https://centralbank.bank.in/en/node/1754",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://centralbank.bank.in/Debit_Card_Charges",
+     "title": null,
+     "page": null,
+     "kind": "fee-schedule",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://centralbank.bank.in/en/debit-card-charges",
+     "title": null,
+     "page": null,
+     "kind": "fee-schedule",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://centralbank.bank.in/sites/default/files/PUBLIC%20NOTICE%20Rupay%20platinum.pdf",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://centralbank.bank.in/en/NCMC-Circular",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://centralbank.bank.in/sites/default/files/Debit_card_policy_2022_23.pdf",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://centralbank.bank.in",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "RuPay Platinum Debit Card (NCMC)",
+   "aliases": [],
+   "issuer": {
+    "id": "central-bank-of-india",
+    "name": "Central Bank of India",
+    "kind": "public-bank",
+    "issuedInPartnershipWith": null,
+    "website": "https://centralbank.bank.in"
+   },
+   "coBrand": null,
+   "type": "debit",
+   "subtype": [
+    "ncmc"
+   ],
+   "network": [
+    {
+     "scheme": "RuPay",
+     "variant": null
+    }
+   ],
+   "tier": "mid",
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": true,
+   "ncmc": true,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [
+   {
+    "kind": "joining",
+    "label": "Joining fee",
+    "amount": {
+     "inr": 300,
+     "currency": "INR",
+     "amount": 300
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "one-time",
+     "count": 1
+    },
+    "waiver": null
+   },
+   {
+    "kind": "annual",
+    "label": "Annual fee",
+    "amount": {
+     "inr": 300,
+     "currency": "INR",
+     "amount": 300
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "card-year",
+     "count": 1
+    },
+    "waiver": null
+   },
+   {
+    "kind": "forex-markup",
+    "label": "Foreign currency markup",
+    "pct": 3,
+    "gstExtra": true,
+    "frequency": {
+     "per": "transaction",
+     "count": 1
+    }
+   }
+  ],
+  "interest": null,
+  "rewards": {
+   "program": null,
+   "currency": "points",
+   "baseRate": null,
+   "accelerated": [],
+   "excludedCategories": [],
+   "milestones": [],
+   "welcome": null,
+   "redemption": [],
+   "expiryMonths": null,
+   "monthlyCap": null
+  },
+  "lounge": {
+   "domestic": {
+    "visits": null,
+    "unlimited": false,
+    "period": null,
+    "program": null,
+    "spendCondition": null,
+    "guestVisits": null,
+    "addOnShares": null
+   },
+   "international": {
+    "visits": null,
+    "unlimited": false,
+    "period": null,
+    "program": null,
+    "spendCondition": null,
+    "guestVisits": null,
+    "addOnShares": null
+   },
+   "railway": null
+  },
+  "insurance": [],
+  "benefits": [
+   {
+    "category": "lounge",
+    "title": "Domestic airport lounge access",
+    "description": "Discontinued from 2026-04-01",
+    "providedBy": "issuer"
+   },
+   {
+    "category": "lounge",
+    "title": "International airport lounge access",
+    "description": "Discontinued from 2026-04-01",
+    "providedBy": "issuer"
+   }
+  ],
+  "terms": [],
+  "documents": {
+   "productPage": "https://centralbank.bank.in/en/node/1754",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": null,
+   "feeSchedule": "https://centralbank.bank.in/Debit_Card_Charges",
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "[VERIFIED] product page: International/Domestic, daily transaction limit up to Rs 2 lakh, personal accident (death) cover Rs 2 lakh, 'Anmol Rewardz' points on shopping (no earn rate published). [VERIFIED] fee page: issuance 300, annual 300, re-card 200 (excl. GST); newer fee page names it 'RuPay NCMC Platinum'. [LIKELY] bank public notice (read via Sonar grounding): domestic, international and railway lounge access on RuPay Platinum debit cards discontinued from 2026-04-01; until 2026-03-31 it needed Rs 5,000 POS/e-com spend in the previous quarter. NCMC dual-interface (contactless) per bank NCMC circular and debit card policy [LIKELY]. FAQ: domestic POS+e-com Rs 2 lakh, international Rs 1 lakh [LIKELY].",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ },
+ {
+  "schemaVersion": "1.1",
+  "id": "central-bank-of-india-rupay-platinum-jcb-debit",
+  "meta": {
+   "status": "unknown",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "verifier-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://centralbank.bank.in/Debit_Card_Charges",
+     "title": null,
+     "page": null,
+     "kind": "fee-schedule",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://centralbank.bank.in/en/Digital_Banking",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://centralbank.bank.in",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "RuPay Platinum JCB Debit Card",
+   "aliases": [],
+   "issuer": {
+    "id": "central-bank-of-india",
+    "name": "Central Bank of India",
+    "kind": "public-bank",
+    "issuedInPartnershipWith": null,
+    "website": "https://centralbank.bank.in"
+   },
+   "coBrand": null,
+   "type": "debit",
+   "subtype": [],
+   "network": [
+    {
+     "scheme": "RuPay",
+     "variant": null
+    }
+   ],
+   "tier": "mid",
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": null,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [
+   {
+    "kind": "joining",
+    "label": "Joining fee",
+    "amount": {
+     "inr": 300,
+     "currency": "INR",
+     "amount": 300
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "one-time",
+     "count": 1
+    },
+    "waiver": null
+   },
+   {
+    "kind": "annual",
+    "label": "Annual fee",
+    "amount": {
+     "inr": 300,
+     "currency": "INR",
+     "amount": 300
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "card-year",
+     "count": 1
+    },
+    "waiver": null
+   },
+   {
+    "kind": "forex-markup",
+    "label": "Foreign currency markup",
+    "pct": 3,
+    "gstExtra": true,
+    "frequency": {
+     "per": "transaction",
+     "count": 1
+    }
+   }
+  ],
+  "interest": null,
+  "rewards": null,
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://centralbank.bank.in/Debit_Card_Charges",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": null,
+   "feeSchedule": "https://centralbank.bank.in/Debit_Card_Charges",
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "RuPay card with JCB network acceptance abroad (schema has no JCB value). [VERIFIED] older fee page only: issuance 300, annual 300, replacement 200; RuPay JCB international non-financial transaction Rs 30. No product page. Not listed on the newer /en/debit-card-charges table, so status unknown (may be legacy).",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ },
+ {
+  "schemaVersion": "1.1",
+  "id": "central-bank-of-india-rupay-select-wellness-debit",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "verifier-agent",
+   "confidence": "medium",
+   "sources": [
+    {
+     "url": "https://centralbank.bank.in/en/node/1738",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://centralbank.bank.in/en/debit-cards",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://centralbank.bank.in/Debit_Card_Charges",
+     "title": null,
+     "page": null,
+     "kind": "fee-schedule",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://centralbank.bank.in/en/debit-card-charges",
+     "title": null,
+     "page": null,
+     "kind": "fee-schedule",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.npci.org.in/PDF/npci/press-releases/2020/press-release-no-223-central-bank-of-india-launches-rupay-select-contactless-debit-card.pdf",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://centralbank.bank.in",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "RuPay Select Wellness Debit Card",
+   "aliases": [],
+   "issuer": {
+    "id": "central-bank-of-india",
+    "name": "Central Bank of India",
+    "kind": "public-bank",
+    "issuedInPartnershipWith": null,
+    "website": "https://centralbank.bank.in"
+   },
+   "coBrand": null,
+   "type": "debit",
+   "subtype": [],
+   "network": [
+    {
+     "scheme": "RuPay",
+     "variant": null
+    }
+   ],
+   "tier": "premium",
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": true,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [
+   {
+    "kind": "joining",
+    "label": "Joining fee",
+    "amount": {
+     "inr": 950,
+     "currency": "INR",
+     "amount": 950
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "one-time",
+     "count": 1
+    },
+    "waiver": null
+   },
+   {
+    "kind": "annual",
+    "label": "Annual fee",
+    "amount": {
+     "inr": 950,
+     "currency": "INR",
+     "amount": 950
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "card-year",
+     "count": 1
+    },
+    "waiver": null
+   },
+   {
+    "kind": "forex-markup",
+    "label": "Foreign currency markup",
+    "pct": 3,
+    "gstExtra": true,
+    "frequency": {
+     "per": "transaction",
+     "count": 1
+    }
+   }
+  ],
+  "interest": null,
+  "rewards": {
+   "program": null,
+   "currency": "points",
+   "baseRate": null,
+   "accelerated": [],
+   "excludedCategories": [],
+   "milestones": [],
+   "welcome": null,
+   "redemption": [],
+   "expiryMonths": null,
+   "monthlyCap": null
+  },
+  "lounge": {
+   "domestic": {
+    "visits": null,
+    "unlimited": false,
+    "period": null,
+    "program": null,
+    "spendCondition": "Airport lounge facility available (count and spend rule not stated on product page)",
+    "guestVisits": null,
+    "addOnShares": null
+   },
+   "international": {
+    "visits": null,
+    "unlimited": false,
+    "period": null,
+    "program": null,
+    "spendCondition": "Airport lounge facility available (count and spend rule not stated on product page)",
+    "guestVisits": null,
+    "addOnShares": null
+   },
+   "railway": null
+  },
+  "insurance": [],
+  "benefits": [
+   {
+    "category": "lounge",
+    "title": "Domestic airport lounge access",
+    "description": "Airport lounge facility available (count and spend rule not stated on product page)",
+    "providedBy": "issuer"
+   },
+   {
+    "category": "lounge",
+    "title": "International airport lounge access",
+    "description": "Airport lounge facility available (count and spend rule not stated on product page)",
+    "providedBy": "issuer"
+   }
+  ],
+  "terms": [],
+  "documents": {
+   "productPage": "https://centralbank.bank.in/en/node/1738",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": null,
+   "feeSchedule": "https://centralbank.bank.in/Debit_Card_Charges",
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "[VERIFIED] product page: International/Domestic card, personal accident cover up to Rs 10 lakh, daily transaction limit up to Rs 2 lakh, airport lounge, spa, golf, gym, health check-ups, merchant offers, concierge, 'attracting redemption points'. [VERIFIED] fee page: issuance 950, annual 950, re-card 200 (excl. GST). forexMarkupPct 3 = fee page line 'Point of Sale and e-commerce transactions: 3% of transaction amount' under international transactions [VERIFIED], applies to all international-enabled debit cards. Contactless per NPCI 2020 launch release [LIKELY]. Lounge quotas not published by the bank [GUESS: NPCI RuPay Select program terms].",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ },
+ {
+  "schemaVersion": "1.1",
+  "id": "central-bank-of-india-visa-platinum-debit",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "verifier-agent",
+   "confidence": "medium",
+   "sources": [
+    {
+     "url": "https://centralbank.bank.in/en/node/221987",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://centralbank.bank.in/en/debit-cards",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://centralbank.bank.in/Debit_Card_Charges",
+     "title": null,
+     "page": null,
+     "kind": "fee-schedule",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://centralbank.bank.in/en/debit-card-charges",
+     "title": null,
+     "page": null,
+     "kind": "fee-schedule",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://centralbank.bank.in",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "CBI Visa Platinum Debit Card",
+   "aliases": [],
+   "issuer": {
+    "id": "central-bank-of-india",
+    "name": "Central Bank of India",
+    "kind": "public-bank",
+    "issuedInPartnershipWith": null,
+    "website": "https://centralbank.bank.in"
+   },
+   "coBrand": null,
+   "type": "debit",
+   "subtype": [],
+   "network": [
+    {
+     "scheme": "Visa",
+     "variant": null
+    }
+   ],
+   "tier": "mid",
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": null,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [
+   {
+    "kind": "joining",
+    "label": "Joining fee",
+    "amount": {
+     "inr": 600,
+     "currency": "INR",
+     "amount": 600
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "one-time",
+     "count": 1
+    },
+    "waiver": null
+   },
+   {
+    "kind": "annual",
+    "label": "Annual fee",
+    "amount": {
+     "inr": 600,
+     "currency": "INR",
+     "amount": 600
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "card-year",
+     "count": 1
+    },
+    "waiver": null
+   },
+   {
+    "kind": "forex-markup",
+    "label": "Foreign currency markup",
+    "pct": 3,
+    "gstExtra": true,
+    "frequency": {
+     "per": "transaction",
+     "count": 1
+    }
+   }
+  ],
+  "interest": null,
+  "rewards": null,
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://centralbank.bank.in/en/node/221987",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": null,
+   "feeSchedule": "https://centralbank.bank.in/Debit_Card_Charges",
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "[VERIFIED] product page: International/Domestic; daily ATM domestic Rs 1 lakh, ATM international Rs 50,000, max 5 ATM cash withdrawals in 24 h; POS/e-com domestic Rs 2 lakh, international Rs 1 lakh. [VERIFIED] fee page: issuance 600, annual 600, re-card 600 (excl. GST). Debit type from the bank's debit card listing. No rewards, lounge or insurance published.",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ }
+]

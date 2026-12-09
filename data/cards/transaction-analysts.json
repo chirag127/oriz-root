@@ -1,0 +1,1516 @@
+[
+ {
+  "schemaVersion": "1.1",
+  "id": "transaction-analysts-akikopay-rupay-prepaid",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "verifier-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://nsearchives.nseindia.com/corporate/AKIKOGLOBAL_07102025114505_Intimation-_TA_and_Akiko_Signed.pdf",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://nsearchives.nseindia.com/corporate/AKIKOGLOBAL_22012026134856_Final_Intimation-_AkikoPay.pdf",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://nsearchives.nseindia.com/corporate/AKIKOGLOBAL_11112026141738_AkikoPayNSE1LakhCustomersAnnouncementsigned.pdf",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://transactionanalysts.com/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "AkikoPay RuPay Prepaid Card",
+   "aliases": [],
+   "issuer": {
+    "id": "transaction-analysts",
+    "name": "Transaction Analysts (India) Private Ltd.",
+    "kind": "ppi-issuer",
+    "issuedInPartnershipWith": null,
+    "website": "https://transactionanalysts.com/"
+   },
+   "coBrand": {
+    "partner": "Akiko Global Services Ltd (AkikoPay)",
+    "category": "other"
+   },
+   "type": "prepaid",
+   "subtype": [],
+   "network": [
+    {
+     "scheme": "RuPay",
+     "variant": null
+    }
+   ],
+   "tier": "entry",
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": null,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [],
+  "interest": null,
+  "rewards": {
+   "program": null,
+   "currency": "none",
+   "baseRate": null,
+   "accelerated": [],
+   "excludedCategories": [],
+   "milestones": [],
+   "welcome": null,
+   "redemption": [],
+   "expiryMonths": null,
+   "monthlyCap": null
+  },
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://nsearchives.nseindia.com/corporate/AKIKOGLOBAL_22012026134856_Final_Intimation-_AkikoPay.pdf",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": null,
+   "feeSchedule": null,
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "[VERIFIED] NSE filing 7 Oct 2025: TA (RBI-licensed PPI issuer) and Akiko signed a co-branding partnership on the TA Wallet platform, with RuPay prepaid acceptance on e-commerce. [VERIFIED] Akiko NSE filings (Jan 2026, Nov 2026): AkikoPay app offers wallet plus RuPay prepaid card for supported online purchases, 'subject to applicable limits and charges'. No fee schedule or MITC found; physical vs virtual not stated. [LIKELY] same card programme and fees as TA Wallet.",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ },
+ {
+  "schemaVersion": "1.1",
+  "id": "transaction-analysts-jan-aadhaar-ewallet-rupay-virtual-prepaid",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "verifier-agent",
+   "confidence": "medium",
+   "sources": [
+    {
+     "url": "https://transactionanalysts.com/file/Website%20JAWS%20Terms%20%26%20Conditions%20English.pdf",
+     "title": null,
+     "page": null,
+     "kind": "terms",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://ewallet.rajasthan.gov.in/FAQ/",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://ewallet.rajasthan.gov.in/WalletUsagePolicy",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://transactionanalysts.com/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "Jan Aadhaar e-Wallet RuPay Virtual Prepaid Card",
+   "aliases": [],
+   "issuer": {
+    "id": "transaction-analysts",
+    "name": "Transaction Analysts (India) Private Ltd.",
+    "kind": "ppi-issuer",
+    "issuedInPartnershipWith": null,
+    "website": "https://transactionanalysts.com/"
+   },
+   "coBrand": {
+    "partner": "Government of Rajasthan (RISL)",
+    "category": "other"
+   },
+   "type": "prepaid",
+   "subtype": [],
+   "network": [
+    {
+     "scheme": "RuPay",
+     "variant": null
+    }
+   ],
+   "tier": "entry",
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": null,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [],
+  "interest": null,
+  "rewards": {
+   "program": null,
+   "currency": "none",
+   "baseRate": null,
+   "accelerated": [],
+   "excludedCategories": [],
+   "milestones": [],
+   "welcome": null,
+   "redemption": [],
+   "expiryMonths": null,
+   "monthlyCap": null
+  },
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://ewallet.rajasthan.gov.in/FAQ/",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": "https://transactionanalysts.com/file/Website%20JAWS%20Terms%20%26%20Conditions%20English.pdf",
+   "feeSchedule": null,
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "[VERIFIED] Jan Aadhaar e-Wallet T&C PDF (on TA site): 'If the customer opts for VIRTUAL Rupay Prepaid card... Physical Rupay Prepaid cards will not be issued.' Charges are at the prerogative of TA and RISL; no card fee published, so joiningFeeInr left null. [VERIFIED] FAQ: Full KYC only, 2-3 working days, online RuPay merchants, no cash withdrawal. Requires a Jan Aadhaar card. Low KYC wallet: Rs 10,000/month load, Rs 1,20,000/year, Rs 10,000 balance.",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ },
+ {
+  "schemaVersion": "1.1",
+  "id": "transaction-analysts-t-wallet-rupay-physical-prepaid",
+  "meta": {
+   "status": "unknown",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "verifier-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://transactionanalysts.com/file/Website%20T%20Wallet%20Terms%20%26%20Conditions%20English.pdf",
+     "title": null,
+     "page": null,
+     "kind": "terms",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://transactionanalysts.com/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "T Wallet RuPay Physical Prepaid Card",
+   "aliases": [],
+   "issuer": {
+    "id": "transaction-analysts",
+    "name": "Transaction Analysts (India) Private Ltd.",
+    "kind": "ppi-issuer",
+    "issuedInPartnershipWith": null,
+    "website": "https://transactionanalysts.com/"
+   },
+   "coBrand": {
+    "partner": "Government of Telangana",
+    "category": "other"
+   },
+   "type": "prepaid",
+   "subtype": [],
+   "network": [
+    {
+     "scheme": "RuPay",
+     "variant": null
+    }
+   ],
+   "tier": "entry",
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": null,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [],
+  "interest": null,
+  "rewards": {
+   "program": null,
+   "currency": "none",
+   "baseRate": null,
+   "accelerated": [],
+   "excludedCategories": [],
+   "milestones": [],
+   "welcome": null,
+   "redemption": [],
+   "expiryMonths": null,
+   "monthlyCap": null
+  },
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://transactionanalysts.com/file/Website%20T%20Wallet%20Terms%20%26%20Conditions%20English.pdf",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": "https://transactionanalysts.com/file/Website%20T%20Wallet%20Terms%20%26%20Conditions%20English.pdf",
+   "feeSchedule": null,
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "[VERIFIED] T Wallet T&C PDF lists 'Issue of Physical Rupay card including card delivery charges - Will be intimated to the customer at the time of issue of card' (fee not published). Whether physical cards are actually issued is not confirmed.",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ },
+ {
+  "schemaVersion": "1.1",
+  "id": "transaction-analysts-t-wallet-rupay-virtual-prepaid",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "verifier-agent",
+   "confidence": "medium",
+   "sources": [
+    {
+     "url": "https://transactionanalysts.com/file/Website%20T%20Wallet%20Terms%20%26%20Conditions%20English.pdf",
+     "title": null,
+     "page": null,
+     "kind": "terms",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://taapp.transactionanalysts.com:444/helpnfaq/TwalletHelpFAQ.aspx",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.medianama.com/2026/05/223-telangana-police-accuse-t-wallet-vendors-withholding-sensitive-data-who-owns-public-data",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://transactionanalysts.com/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "T Wallet RuPay Virtual Prepaid Card",
+   "aliases": [],
+   "issuer": {
+    "id": "transaction-analysts",
+    "name": "Transaction Analysts (India) Private Ltd.",
+    "kind": "ppi-issuer",
+    "issuedInPartnershipWith": null,
+    "website": "https://transactionanalysts.com/"
+   },
+   "coBrand": {
+    "partner": "Government of Telangana",
+    "category": "other"
+   },
+   "type": "prepaid",
+   "subtype": [],
+   "network": [
+    {
+     "scheme": "RuPay",
+     "variant": null
+    }
+   ],
+   "tier": "entry",
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": null,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [
+   {
+    "kind": "joining",
+    "label": "Joining fee",
+    "amount": {
+     "inr": 0,
+     "currency": "INR",
+     "amount": 0
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "one-time",
+     "count": 1
+    },
+    "waiver": null
+   }
+  ],
+  "interest": null,
+  "rewards": {
+   "program": null,
+   "currency": "none",
+   "baseRate": null,
+   "accelerated": [],
+   "excludedCategories": [],
+   "milestones": [],
+   "welcome": null,
+   "redemption": [],
+   "expiryMonths": null,
+   "monthlyCap": null
+  },
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://taapp.transactionanalysts.com:444/helpnfaq/TwalletHelpFAQ.aspx",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": "https://transactionanalysts.com/file/Website%20T%20Wallet%20Terms%20%26%20Conditions%20English.pdf",
+   "feeSchedule": null,
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "[VERIFIED] T Wallet T&C PDF: run by Transaction Analysts co-branding with Telangana Government; 'Issue of virtual Rupay card - No Charges'. [VERIFIED] T Wallet FAQ: Full KYC only, 2-3 working days, online RuPay merchants only, no cash withdrawal. Full KYC funding limit Rs 2,00,000. [LIKELY] status uncertain: a May 2026 MediaNama report describes a dispute between Telangana police and the T-Wallet vendor; twallet.telangana.gov.in WalletCharges.aspx returned 404 on 2026-12-09.",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ },
+ {
+  "schemaVersion": "1.1",
+  "id": "transaction-analysts-ta-payx-corporate-prepaid",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "verifier-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://transactionanalysts.com/tapayx",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://transactionanalysts.com/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "TA PayX Corporate Prepaid Card (employee benefits)",
+   "aliases": [],
+   "issuer": {
+    "id": "transaction-analysts",
+    "name": "Transaction Analysts (India) Private Ltd.",
+    "kind": "ppi-issuer",
+    "issuedInPartnershipWith": null,
+    "website": "https://transactionanalysts.com/"
+   },
+   "coBrand": null,
+   "type": "corporate",
+   "subtype": [
+    "business"
+   ],
+   "network": [
+    {
+     "scheme": "RuPay",
+     "variant": null
+    }
+   ],
+   "tier": null,
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": null,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [],
+  "interest": null,
+  "rewards": null,
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://transactionanalysts.com/tapayx",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": null,
+   "feeSchedule": null,
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "[VERIFIED] TA PayX page (site bundle): employee-benefit wallet/card for meal vouchers, telecom reimbursements, fuel cards, fleet, employee rewards and corporate cards; 'Use at any bank location in India accepting Rupay Cards'; 'Just One Card at any ATM location'; 'free employee card issuance' for employers. No fee schedule, limits or MITC published. Site footer also lists Meals, Telecom, Gift, Travel, Fuel, Virtual and Physical cards with no product pages; treated as TA PayX use cases, not separate cards.",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ },
+ {
+  "schemaVersion": "1.1",
+  "id": "transaction-analysts-ta-wallet-rupay-physical-prepaid",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "verifier-agent",
+   "confidence": "high",
+   "sources": [
+    {
+     "url": "https://transactionanalysts.com/compliance-center/ta-wallet-terms-conditions",
+     "title": null,
+     "page": null,
+     "kind": "terms",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://transactionanalysts.com/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "TA Wallet RuPay Physical Prepaid Card",
+   "aliases": [],
+   "issuer": {
+    "id": "transaction-analysts",
+    "name": "Transaction Analysts (India) Private Ltd.",
+    "kind": "ppi-issuer",
+    "issuedInPartnershipWith": null,
+    "website": "https://transactionanalysts.com/"
+   },
+   "coBrand": null,
+   "type": "prepaid",
+   "subtype": [],
+   "network": [
+    {
+     "scheme": "RuPay",
+     "variant": null
+    }
+   ],
+   "tier": "entry",
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": null,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [
+   {
+    "kind": "joining",
+    "label": "Joining fee",
+    "amount": {
+     "inr": 250,
+     "currency": "INR",
+     "amount": 250
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "one-time",
+     "count": 1
+    },
+    "waiver": null
+   }
+  ],
+  "interest": null,
+  "rewards": {
+   "program": null,
+   "currency": "none",
+   "baseRate": null,
+   "accelerated": [],
+   "excludedCategories": [],
+   "milestones": [],
+   "welcome": null,
+   "redemption": [],
+   "expiryMonths": null,
+   "monthlyCap": null
+  },
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://transactionanalysts.com/compliance-center/ta-wallet-terms-conditions",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": "https://transactionanalysts.com/compliance-center/ta-wallet-terms-conditions",
+   "feeSchedule": null,
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "[VERIFIED] TA Wallet T&C fee table: 'Issue of Physical Rupay card including card delivery charges - Rs.250/- plus GST'; duplicate card also Rs 250 plus GST. joiningFeeInr excludes GST. No annual fee listed. T&C says TA Wallet does not permit cash withdrawal. Contactless support not stated.",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ },
+ {
+  "schemaVersion": "1.1",
+  "id": "transaction-analysts-ta-wallet-rupay-virtual-prepaid",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "verifier-agent",
+   "confidence": "high",
+   "sources": [
+    {
+     "url": "https://transactionanalysts.com/compliance-center/ta-wallet-terms-conditions",
+     "title": null,
+     "page": null,
+     "kind": "terms",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://taapp.transactionanalysts.com:444/helpnfaq/TAWallet_HelpFAQ.aspx?Wallet_Type=Normal",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://transactionanalysts.com/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "TA Wallet RuPay Virtual Prepaid Card",
+   "aliases": [],
+   "issuer": {
+    "id": "transaction-analysts",
+    "name": "Transaction Analysts (India) Private Ltd.",
+    "kind": "ppi-issuer",
+    "issuedInPartnershipWith": null,
+    "website": "https://transactionanalysts.com/"
+   },
+   "coBrand": null,
+   "type": "prepaid",
+   "subtype": [],
+   "network": [
+    {
+     "scheme": "RuPay",
+     "variant": null
+    }
+   ],
+   "tier": "entry",
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": null,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [
+   {
+    "kind": "joining",
+    "label": "Joining fee",
+    "amount": {
+     "inr": 0,
+     "currency": "INR",
+     "amount": 0
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "one-time",
+     "count": 1
+    },
+    "waiver": null
+   }
+  ],
+  "interest": null,
+  "rewards": {
+   "program": null,
+   "currency": "none",
+   "baseRate": null,
+   "accelerated": [],
+   "excludedCategories": [],
+   "milestones": [],
+   "welcome": null,
+   "redemption": [],
+   "expiryMonths": null,
+   "monthlyCap": null
+  },
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://transactionanalysts.com/compliance-center/ta-wallet-terms-conditions",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": "https://transactionanalysts.com/compliance-center/ta-wallet-terms-conditions",
+   "feeSchedule": null,
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "[VERIFIED] TA Wallet T&C fee table: 'Issue of virtual Rupay card - No Charges'. [VERIFIED] TA Wallet FAQ: created inside the wallet, only Full KYC wallet holders, 2-3 working days to generate, OTP via RuPay Pay-Secure, online use at RuPay merchants; blocked virtual card cannot be reused. Draws on wallet balance (Full KYC wallet funding limit Rs 1,00,000 per T&C; Non-Privileged Full KYC loads capped at Rs 25,000 per calendar month). No cash withdrawal. No annual fee listed. Load via Visa/Mastercard/RuPay credit card costs 1.76% + GST (payment gateway).",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ },
+ {
+  "schemaVersion": "1.1",
+  "id": "transaction-analysts-tag-wallet-rupay-physical-prepaid",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "verifier-agent",
+   "confidence": "medium",
+   "sources": [
+    {
+     "url": "https://transactionanalysts.com/compliance-center/tag-wallet-terms-conditions",
+     "title": null,
+     "page": null,
+     "kind": "terms",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://transactionanalysts.com/file/Website%20TAG%20Wallet%20Terms%20%26%20Conditions%20English.pdf",
+     "title": null,
+     "page": null,
+     "kind": "terms",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://transactionanalysts.com/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "TAG Wallet RuPay Physical Prepaid Card",
+   "aliases": [],
+   "issuer": {
+    "id": "transaction-analysts",
+    "name": "Transaction Analysts (India) Private Ltd.",
+    "kind": "ppi-issuer",
+    "issuedInPartnershipWith": null,
+    "website": "https://transactionanalysts.com/"
+   },
+   "coBrand": null,
+   "type": "prepaid",
+   "subtype": [],
+   "network": [
+    {
+     "scheme": "RuPay",
+     "variant": null
+    }
+   ],
+   "tier": "entry",
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": null,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [
+   {
+    "kind": "joining",
+    "label": "Joining fee",
+    "amount": {
+     "inr": 250,
+     "currency": "INR",
+     "amount": 250
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "one-time",
+     "count": 1
+    },
+    "waiver": null
+   }
+  ],
+  "interest": null,
+  "rewards": {
+   "program": null,
+   "currency": "none",
+   "baseRate": null,
+   "accelerated": [],
+   "excludedCategories": [],
+   "milestones": [],
+   "welcome": null,
+   "redemption": [],
+   "expiryMonths": null,
+   "monthlyCap": null
+  },
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://transactionanalysts.com/compliance-center/tag-wallet-terms-conditions",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": "https://transactionanalysts.com/compliance-center/tag-wallet-terms-conditions",
+   "feeSchedule": null,
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "[VERIFIED] TAG Wallet T&C: physical RuPay card Rs 250 plus GST including delivery; duplicate Rs 250 plus GST. No cash withdrawal from the wallet. [LIKELY] same card programme as TA Wallet physical card.",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ },
+ {
+  "schemaVersion": "1.1",
+  "id": "transaction-analysts-tag-wallet-rupay-virtual-prepaid",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "verifier-agent",
+   "confidence": "medium",
+   "sources": [
+    {
+     "url": "https://transactionanalysts.com/compliance-center/tag-wallet-terms-conditions",
+     "title": null,
+     "page": null,
+     "kind": "terms",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://transactionanalysts.com/file/Website%20TAG%20Wallet%20Terms%20%26%20Conditions%20English.pdf",
+     "title": null,
+     "page": null,
+     "kind": "terms",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://transactionanalysts.com/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "TAG Wallet RuPay Virtual Prepaid Card",
+   "aliases": [],
+   "issuer": {
+    "id": "transaction-analysts",
+    "name": "Transaction Analysts (India) Private Ltd.",
+    "kind": "ppi-issuer",
+    "issuedInPartnershipWith": null,
+    "website": "https://transactionanalysts.com/"
+   },
+   "coBrand": null,
+   "type": "prepaid",
+   "subtype": [],
+   "network": [
+    {
+     "scheme": "RuPay",
+     "variant": null
+    }
+   ],
+   "tier": "entry",
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": null,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [
+   {
+    "kind": "joining",
+    "label": "Joining fee",
+    "amount": {
+     "inr": 0,
+     "currency": "INR",
+     "amount": 0
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "one-time",
+     "count": 1
+    },
+    "waiver": null
+   }
+  ],
+  "interest": null,
+  "rewards": {
+   "program": null,
+   "currency": "none",
+   "baseRate": null,
+   "accelerated": [],
+   "excludedCategories": [],
+   "milestones": [],
+   "welcome": null,
+   "redemption": [],
+   "expiryMonths": null,
+   "monthlyCap": null
+  },
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://transactionanalysts.com/compliance-center/tag-wallet-terms-conditions",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": "https://transactionanalysts.com/compliance-center/tag-wallet-terms-conditions",
+   "feeSchedule": null,
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "[VERIFIED] TAG Wallet T&C (web page and PDF): 'Issue of virtual Rupay card - No Charges'; usable at merchants accepting RuPay if the customer opts for the RuPay Prepaid card. Full KYC TAG wallet balance cap Rs 2,00,000; Low KYC Rs 10,000. [LIKELY] TAG Wallet is a separate TA wallet variant; its T&C text still refers to 'TA Wallet' in places, so it may share the TA Wallet card programme.",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ }
+]

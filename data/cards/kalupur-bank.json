@@ -1,0 +1,429 @@
+[
+ {
+  "schemaVersion": "1.1",
+  "id": "kalupur-bank-rupay-classic-debit",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "research-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://kalupur.bank.in/services/atm/",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://kalupur.bank.in/fees-charges/",
+     "title": null,
+     "page": null,
+     "kind": "fee-schedule",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://kalupur.bank.in/faqscategory/atm-pos-ecomm/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://kalupur.bank.in/services/debit-card-security/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://kalupur.bank.in/products/basic-saving/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://kalupur.bank.in/wp-content/uploads/2026/07/CustomerCharter_03072026.pdf",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://kalupur.bank.in/wp-content/uploads/2025/02/RuPay-Classic_Application-Form_Kalupur-Bank.pdf",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://kalupur.bank.in/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "RuPay Classic ATM cum Debit Card",
+   "aliases": [],
+   "issuer": {
+    "id": "kalupur-bank",
+    "name": "The Kalupur Commercial Co-operative Bank Ltd.",
+    "kind": "co-op-bank",
+    "issuedInPartnershipWith": null,
+    "website": "https://kalupur.bank.in/"
+   },
+   "coBrand": null,
+   "type": "debit",
+   "subtype": [],
+   "network": [
+    {
+     "scheme": "RuPay",
+     "variant": null
+    }
+   ],
+   "tier": "entry",
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": true,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [
+   {
+    "kind": "annual",
+    "label": "Annual fee",
+    "amount": {
+     "inr": 100,
+     "currency": "INR",
+     "amount": 100
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "card-year",
+     "count": 1
+    },
+    "waiver": null
+   }
+  ],
+  "interest": null,
+  "rewards": null,
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://kalupur.bank.in/services/atm/",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": null,
+   "feeSchedule": "https://kalupur.bank.in/fees-charges/",
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "Annual maintenance charge Rs 100 + GST (w.e.f. 01/08/2024); card re-issue fee Rs 100 + GST. No separate issuance fee published; Basic Saving Account states 'Free ATM cum Debit Card (Classic Card only)'. Daily limits: own-bank ATM Rs 50,000, other-bank ATM Rs 30,000, POS/e-commerce Rs 1,00,000. Other-bank ATM: first 5 transactions per calendar month free, then cash withdrawal Rs 20 + GST, balance inquiry/mini statement/PIN change Rs 10 + GST each; own-bank ATM free. Insufficient-balance charge Rs 20 + GST per attempt (max Rs 40 + GST per day). Card terms state it is not valid for payment in foreign exchange (domestic only). Contactless per Customer Charter dated 03-07-2026. Only benefit listed: exclusive merchant offers. Channel on/off and limits via Debit Card Security portal, internet and mobile banking. Auto-renewal requires at least 3 uses in the prior year. Eligible: individual savings/current holders; joint/firm/company accounts only if operated singly. Issued with Regular, Kids, Basic and Regular Current accounts.",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ },
+ {
+  "schemaVersion": "1.1",
+  "id": "kalupur-bank-rupay-platinum-debit",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "research-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://kalupur.bank.in/services/atm/",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://kalupur.bank.in/fees-charges/",
+     "title": null,
+     "page": null,
+     "kind": "fee-schedule",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://kalupur.bank.in/faqscategory/atm-pos-ecomm/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://kalupur.bank.in/services/debit-card-security/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://kalupur.bank.in/products/privilege-saving-account/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://kalupur.bank.in/products/premium-saving-account/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://kalupur.bank.in/wp-content/uploads/2026/07/CustomerCharter_03072026.pdf",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://kalupur.bank.in/wp-content/uploads/2025/02/RuPay-Platinum_Application-Form_Kalupur-Bank.pdf",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://kalupur.bank.in/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "RuPay Platinum ATM cum Debit Card",
+   "aliases": [],
+   "issuer": {
+    "id": "kalupur-bank",
+    "name": "The Kalupur Commercial Co-operative Bank Ltd.",
+    "kind": "co-op-bank",
+    "issuedInPartnershipWith": null,
+    "website": "https://kalupur.bank.in/"
+   },
+   "coBrand": null,
+   "type": "debit",
+   "subtype": [],
+   "network": [
+    {
+     "scheme": "RuPay",
+     "variant": null
+    }
+   ],
+   "tier": "mid",
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": true,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [
+   {
+    "kind": "annual",
+    "label": "Annual fee",
+    "amount": {
+     "inr": 150,
+     "currency": "INR",
+     "amount": 150
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "card-year",
+     "count": 1
+    },
+    "waiver": null
+   }
+  ],
+  "interest": null,
+  "rewards": {
+   "program": null,
+   "currency": null,
+   "baseRate": null,
+   "accelerated": [
+    {
+     "category": "other",
+     "merchants": [],
+     "mcc": [],
+     "units": null,
+     "perSpendInr": null,
+     "effectivePct": null,
+     "cap": null,
+     "notes": "Cashback on utility bill payments (rate not published by the bank)"
+    }
+   ],
+   "excludedCategories": [],
+   "milestones": [],
+   "welcome": null,
+   "redemption": [],
+   "expiryMonths": null,
+   "monthlyCap": null
+  },
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://kalupur.bank.in/services/atm/",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": null,
+   "feeSchedule": "https://kalupur.bank.in/fees-charges/",
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "Annual maintenance charge Rs 150 + GST (w.e.f. 01/08/2024); card re-issue fee Rs 150 + GST. No separate issuance fee published. Daily limits: own-bank ATM Rs 1,00,000, other-bank ATM Rs 30,000, POS/e-commerce Rs 1,25,000. Same ATM charges as Classic (5 free other-bank transactions per month, then Rs 20 + GST cash, Rs 10 + GST non-financial; insufficient-balance Rs 20 + GST, max Rs 40 + GST/day). Benefits per bank: accidental death / permanent total disability insurance up to Rs 2 lakh through NPCI (RuPay insurance programme 2026-2027 annexures on ATM page), cashback on utility bill payments, 24/7 concierge, exclusive merchant offers. Lounge access not mentioned by the bank. Contactless per Customer Charter dated 03-07-2026. International usage not stated (application form mostly image-based; text not fully readable). Issued with Privilege and Premium Saving accounts. Auto-renewal requires at least 3 uses in the prior year.",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ }
+]

@@ -1,0 +1,394 @@
+[
+ {
+  "schemaVersion": "1.1",
+  "id": "shinhan-bank-classic-visa-debit",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "research-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://shinhanbankindia.bank.in/savings-account.html",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://shinhanbankindia.bank.in/assets/pdf/Schedule-of-charges.pdf",
+     "title": null,
+     "page": null,
+     "kind": "fee-schedule",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://shinhanbankindia.bank.in/digital-banking.html",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://shinhanbankindia.bank.in/assets/pdf/01.Debit_card_registration_simple_manual_English.pdf",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://in.shinhanglobal.com/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "Classic Visa Debit Card",
+   "aliases": [],
+   "issuer": {
+    "id": "shinhan-bank",
+    "name": "Shinhan Bank",
+    "kind": "foreign-bank",
+    "issuedInPartnershipWith": null,
+    "website": "https://in.shinhanglobal.com/"
+   },
+   "coBrand": null,
+   "type": "debit",
+   "subtype": [],
+   "network": [
+    {
+     "scheme": "Visa",
+     "variant": null
+    }
+   ],
+   "tier": "entry",
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": true,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [
+   {
+    "kind": "joining",
+    "label": "Joining fee",
+    "amount": {
+     "inr": 0,
+     "currency": "INR",
+     "amount": 0
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "one-time",
+     "count": 1
+    },
+    "waiver": null
+   },
+   {
+    "kind": "annual",
+    "label": "Annual fee",
+    "amount": {
+     "inr": 100,
+     "currency": "INR",
+     "amount": 100
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "card-year",
+     "count": 1
+    },
+    "waiver": {
+     "condition": "Annual fee of Rs 100 applies from the second year; no annual fee in year one. Charges attract GST.",
+     "spendThresholdInr": 100,
+     "periodMonths": 12
+    }
+   },
+   {
+    "kind": "forex-markup",
+    "label": "Foreign currency markup",
+    "pct": 3.5,
+    "gstExtra": true,
+    "frequency": {
+     "per": "transaction",
+     "count": 1
+    }
+   }
+  ],
+  "interest": null,
+  "rewards": null,
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://shinhanbankindia.bank.in/savings-account.html",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": null,
+   "feeSchedule": "https://shinhanbankindia.bank.in/assets/pdf/Schedule-of-charges.pdf",
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "Issued to individuals and corporates. Schedule of Charges w.e.f. 01.12.2026 (PDF created 2026-11-13): enrolment fee nil ('-'), annual fee Rs 100 from second year, re-issuance (other than expiry) Rs 200, re-issuance on expiry nil, no monthly average balance requirement, daily ATM cash limit Rs 25,000, daily POS/e-com limit Rs 1,25,000 (savings page says Rs 1,50,000; digital-banking page says Rs 50,000 for the Digital Savings Account Classic card). Domestic: 5 free ATM transactions per month (savings page says first 10 financial and non-financial transactions free), then Rs 21 per cash withdrawal and Rs 15 per balance enquiry; domestic POS free. International: Rs 125 per ATM cash withdrawal and Rs 25 per balance enquiry from the first transaction; international POS free. 3.5% cross-currency markup at the Visa wholesale rate (savings page). Digital-banking page lists 'Visa Classic Debit Card - Free' for the Digital Savings Account, which supports joiningFeeInr 0. Contactless: the bank's debit card portal manual lists a contactless channel you can turn on (off by default); the card spec itself is not published, so treat it as LIKELY. No rewards, lounge, insurance or MITC published. All fees exclude GST.",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ },
+ {
+  "schemaVersion": "1.1",
+  "id": "shinhan-bank-platinum-visa-debit",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "research-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://shinhanbankindia.bank.in/savings-account.html",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://shinhanbankindia.bank.in/assets/pdf/Schedule-of-charges.pdf",
+     "title": null,
+     "page": null,
+     "kind": "fee-schedule",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://shinhanbankindia.bank.in/assets/pdf/01.Debit_card_registration_simple_manual_English.pdf",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://in.shinhanglobal.com/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "Platinum Visa Debit Card",
+   "aliases": [],
+   "issuer": {
+    "id": "shinhan-bank",
+    "name": "Shinhan Bank",
+    "kind": "foreign-bank",
+    "issuedInPartnershipWith": null,
+    "website": "https://in.shinhanglobal.com/"
+   },
+   "coBrand": null,
+   "type": "debit",
+   "subtype": [],
+   "network": [
+    {
+     "scheme": "Visa",
+     "variant": null
+    }
+   ],
+   "tier": "mid",
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": true,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [
+   {
+    "kind": "annual",
+    "label": "Annual fee",
+    "amount": {
+     "inr": 0,
+     "currency": "INR",
+     "amount": 0
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "card-year",
+     "count": 1
+    },
+    "waiver": {
+     "condition": "No annual fee. A charge applies if the primary account's monthly average balance is not kept: Rs 500 for a balance of Rs 25,000 to 49,999, and Rs 700 below Rs 25,000.",
+     "spendThresholdInr": 500,
+     "periodMonths": 12
+    }
+   },
+   {
+    "kind": "forex-markup",
+    "label": "Foreign currency markup",
+    "pct": 3.5,
+    "gstExtra": true,
+    "frequency": {
+     "per": "transaction",
+     "count": 1
+    }
+   }
+  ],
+  "interest": null,
+  "rewards": null,
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://shinhanbankindia.bank.in/savings-account.html",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": null,
+   "feeSchedule": "https://shinhanbankindia.bank.in/assets/pdf/Schedule-of-charges.pdf",
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "Issued to individuals and corporates. Schedule of Charges w.e.f. 01.12.2026: the primary account must keep a monthly average balance of Rs 50,000 (charge Rs 500 for Rs 25,000 to 49,999, Rs 700 below Rs 25,000). Enrolment fee shown as '-' (joining fee not stated, so left null). Annual fee nil, re-issuance (other than expiry) Rs 200, re-issuance on expiry nil. Daily ATM cash limit Rs 50,000. Daily POS/e-com limit Rs 2,00,000 in the Schedule of Charges vs Rs 4,00,000 on the savings-account page (conflict). Domestic ATM cash withdrawals and balance enquiries carry no charge; the Schedule of Charges lists 0 free transactions and Rs 0 charge after that. International: Rs 125 per ATM cash withdrawal and Rs 25 per balance enquiry from the first transaction; POS free. 3.5% cross-currency markup at the Visa wholesale rate. Contactless: LIKELY, from the portal manual's contactless channel setting. No rewards, lounge, insurance or MITC published. All fees exclude GST.",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ }
+]

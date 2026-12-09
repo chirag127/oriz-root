@@ -1,0 +1,837 @@
+[
+ {
+  "schemaVersion": "1.1",
+  "id": "go-payments-go-general-purpose-reloadable-card",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "research-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://avenuesai.com/instant-global-paytech",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.go.ooo/CardsUserTermsAndConditions",
+     "title": null,
+     "page": null,
+     "kind": "terms",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.go.ooo/CardsUserFaqs",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "Go General Purpose Reloadable (Multi-Wallet) Card",
+   "aliases": [],
+   "issuer": {
+    "id": "avenuesai",
+    "name": "IndusInd Bank / Equitas Small Finance Bank (via Go Payments)",
+    "kind": "private-bank",
+    "issuedInPartnershipWith": null
+   },
+   "coBrand": null,
+   "type": "prepaid",
+   "subtype": [],
+   "network": [],
+   "tier": null,
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": null,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": 18,
+    "salariedMax": null,
+    "selfEmployedMin": 18,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [],
+  "interest": null,
+  "rewards": null,
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://avenuesai.com/instant-global-paytech",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": "https://www.go.ooo/CardsUserTermsAndConditions",
+   "feeSchedule": null,
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "Program-managed and sold by Go Payments (Instant Global Paytech Pvt Ltd, a wholly owned AvenuesAI subsidiary). Not issued under AvenuesAI's own GoWallet PPI authorisation. Corporate GPR card with configurable wallets (meal, fuel, communication, gadget, LTA, custom). Min-KYC: load up to Rs 10,000/month and Rs 1,20,000/financial year, balance up to Rs 10,000, no ATM use. Full KYC: balance up to Rs 1,00,000, ATM cash withdrawal allowed. ATM withdrawal fee: Rs 30 + GST in the T&C page but Rs 42 + GST in the FAQ page (conflict); failed ATM withdrawal Rs 5 + GST (T&C) vs Rs 10 + GST (FAQ); ATM balance enquiry Rs 5 + GST; replacement Rs 100 + GST. Fuel transactions block an extra 2% of the amount. Go Payments schedule of charges: inactive card fee Rs 100 + GST after 9 months with no load or spend; Rs 2 + GST per transaction declined for insufficient balance. Valid in India and in INR only; valid until the expiry date printed on the card. Network not named on any page read.",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ },
+ {
+  "schemaVersion": "1.1",
+  "id": "go-payments-go-gift-card",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "research-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://avenuesai.com/instant-global-paytech",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.go.ooo/CardsUserTermsAndConditions",
+     "title": null,
+     "page": null,
+     "kind": "terms",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.go.ooo/CardsUserFaqs",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "Go Gift Card",
+   "aliases": [],
+   "issuer": {
+    "id": "avenuesai",
+    "name": "IndusInd Bank / Equitas Small Finance Bank (via Go Payments)",
+    "kind": "private-bank",
+    "issuedInPartnershipWith": null
+   },
+   "coBrand": null,
+   "type": "prepaid",
+   "subtype": [
+    "gift"
+   ],
+   "network": [],
+   "tier": null,
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": null,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": 18,
+    "salariedMax": null,
+    "selfEmployedMin": 18,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [],
+  "interest": null,
+  "rewards": null,
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://avenuesai.com/instant-global-paytech",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": "https://www.go.ooo/CardsUserTermsAndConditions",
+   "feeSchedule": null,
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "Program-managed and sold by Go Payments (Instant Global Paytech Pvt Ltd, a wholly owned AvenuesAI subsidiary). Not issued under AvenuesAI's own GoWallet PPI authorisation. T&C: PPIs issued by IndusInd Bank and/or Equitas Small Finance Bank. Corporate gifting card, physical or virtual. Non-reloadable; max Rs 10,000 per card; no ATM use. Usable online and offline in India. Go Payments schedule of charges: inactive card fee Rs 100 + GST after 9 months with no load or spend; Rs 2 + GST per transaction declined for insufficient balance. Valid in India and in INR only; valid until the expiry date printed on the card. Network not named on any page read.",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ },
+ {
+  "schemaVersion": "1.1",
+  "id": "go-payments-go-meal-card",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "research-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://avenuesai.com/instant-global-paytech",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.go.ooo/CardsUserTermsAndConditions",
+     "title": null,
+     "page": null,
+     "kind": "terms",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.go.ooo/CardsUserFaqs",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "Go Meal Card",
+   "aliases": [],
+   "issuer": {
+    "id": "avenuesai",
+    "name": "IndusInd Bank / Equitas Small Finance Bank (via Go Payments)",
+    "kind": "private-bank",
+    "issuedInPartnershipWith": null
+   },
+   "coBrand": null,
+   "type": "prepaid",
+   "subtype": [
+    "meal"
+   ],
+   "network": [],
+   "tier": null,
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": null,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": 18,
+    "salariedMax": null,
+    "selfEmployedMin": 18,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [],
+  "interest": null,
+  "rewards": null,
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://avenuesai.com/instant-global-paytech",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": "https://www.go.ooo/CardsUserTermsAndConditions",
+   "feeSchedule": null,
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "Program-managed and sold by Go Payments (Instant Global Paytech Pvt Ltd, a wholly owned AvenuesAI subsidiary). Not issued under AvenuesAI's own GoWallet PPI authorisation. Corporate meal benefit card for food and non-alcoholic beverages at grocery stores and restaurants, online and offline. Reloadable; balance carries forward year to year. Go Payments schedule of charges: inactive card fee Rs 100 + GST after 9 months with no load or spend; Rs 2 + GST per transaction declined for insufficient balance. Valid in India and in INR only; valid until the expiry date printed on the card. Network not named on any page read.",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ },
+ {
+  "schemaVersion": "1.1",
+  "id": "hdfc-bank-egift-card-go-payments",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "research-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.go.ooo/egiftplus/egiftTermsCondition",
+     "title": null,
+     "page": null,
+     "kind": "terms",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.go.ooo/egiftplus/faqs",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://hdfcbankuser.go.ooo/egift/home",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "HDFC Bank eGift Card",
+   "aliases": [],
+   "issuer": {
+    "id": "avenuesai",
+    "name": "HDFC Bank",
+    "kind": "private-bank",
+    "issuedInPartnershipWith": null
+   },
+   "coBrand": null,
+   "type": "prepaid",
+   "subtype": [],
+   "network": [],
+   "tier": null,
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": null,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [],
+  "interest": null,
+  "rewards": null,
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://hdfcbankuser.go.ooo/egift/home",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": "https://www.go.ooo/egiftplus/egiftTermsCondition",
+   "feeSchedule": null,
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "Issued by HDFC Bank Ltd; sold and serviced through the Go Payments platform (AvenuesAI subsidiary), balance via the HDFC Bank Go Card app. Virtual card for e-commerce purchases in India only; no cash withdrawal; max load INR 10,000. Network and fees not stated on pages read. Likely also belongs in the HDFC Bank file; dedupe by id.",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ },
+ {
+  "schemaVersion": "1.1",
+  "id": "hdfc-bank-phoenix-gift-card",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "research-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.go.ooo/phoenix/PhoenixTermsCondition",
+     "title": null,
+     "page": null,
+     "kind": "terms",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "HDFC Bank Phoenix Gift Card",
+   "aliases": [],
+   "issuer": {
+    "id": "avenuesai",
+    "name": "HDFC Bank",
+    "kind": "private-bank",
+    "issuedInPartnershipWith": null
+   },
+   "coBrand": {
+    "partner": "Phoenix Mills (Phoenix malls)",
+    "category": "other"
+   },
+   "type": "prepaid",
+   "subtype": [
+    "gift"
+   ],
+   "network": [],
+   "tier": null,
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": null,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [],
+  "interest": null,
+  "rewards": null,
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://www.go.ooo/phoenix/PhoenixTermsCondition",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": "https://www.go.ooo/phoenix/PhoenixTermsCondition",
+   "feeSchedule": null,
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "Co-branded gift card issued by HDFC Bank with Phoenix Mills as co-branding partner; T&C hosted on the Go Payments site. Valid only in India, INR only, non-transferable; validity as printed on the card. Network, load limit and fees not stated on pages read. Likely also belongs in the HDFC Bank file; dedupe by id.",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ },
+ {
+  "schemaVersion": "1.1",
+  "id": "hdfc-bank-phygift-gift-card",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "research-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.go.ooo/phygift/PhygiftTermsAndCondition",
+     "title": null,
+     "page": null,
+     "kind": "terms",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "HDFC Bank Phygift Gift Card",
+   "aliases": [],
+   "issuer": {
+    "id": "avenuesai",
+    "name": "HDFC Bank",
+    "kind": "private-bank",
+    "issuedInPartnershipWith": null
+   },
+   "coBrand": null,
+   "type": "prepaid",
+   "subtype": [
+    "gift"
+   ],
+   "network": [],
+   "tier": null,
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": null,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [],
+  "interest": null,
+  "rewards": null,
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://www.go.ooo/phygift/PhygiftTermsAndCondition",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": "https://www.go.ooo/phygift/PhygiftTermsAndCondition",
+   "feeSchedule": null,
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "Gift card issued by HDFC Bank; T&C hosted on the Go Payments site under the 'phygift' route (exact consumer product name not confirmed). Validity as printed on the card. Network, limits and fees not stated on pages read. Likely also belongs in the HDFC Bank file; dedupe by id.",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ }
+]

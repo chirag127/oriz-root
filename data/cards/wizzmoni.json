@@ -1,0 +1,812 @@
+[
+ {
+  "schemaVersion": "1.1",
+  "id": "wizzmoni-oman-air-wizz-voyager-multi-currency-forex-card",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "research-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.omanair.com/flights/en-in/wizzvoyagercard",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.hindustantimes.com/brand-stories/wizzmoni-partners-with-oman-air-to-launch-ai-powered-co-branded-wizz-voyager-multi-currency-travel-card-101787295241153.html",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.unimoni.in/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "Oman Air x Wizz Voyager Multi-Currency Forex Card",
+   "aliases": [],
+   "issuer": {
+    "id": "wizzmoni",
+    "name": "Wizzmoni Financial Services Limited (formerly Unimoni Financial Services Limited)",
+    "kind": "nbfc-card-company",
+    "issuedInPartnershipWith": null,
+    "website": "https://www.unimoni.in/"
+   },
+   "coBrand": {
+    "partner": "Oman Air",
+    "category": "other"
+   },
+   "type": "forex",
+   "subtype": [],
+   "network": [
+    {
+     "scheme": "Visa",
+     "variant": null
+    }
+   ],
+   "tier": null,
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": null,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": 12,
+    "salariedMax": null,
+    "selfEmployedMin": 12,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [],
+  "interest": null,
+  "rewards": {
+   "program": null,
+   "currency": null,
+   "baseRate": null,
+   "accelerated": [
+    {
+     "category": "other",
+     "merchants": [],
+     "mcc": [],
+     "units": null,
+     "perSpendInr": null,
+     "effectivePct": null,
+     "cap": null,
+     "notes": "USD 50 Oman Holidays voucher at USD 5,000 eligible forex spend"
+    },
+    {
+     "category": "other",
+     "merchants": [],
+     "mcc": [],
+     "units": null,
+     "perSpendInr": null,
+     "effectivePct": null,
+     "cap": null,
+     "notes": "Additional USD 100 Oman Holidays voucher at USD 10,000 eligible forex spend"
+    },
+    {
+     "category": "other",
+     "merchants": [],
+     "mcc": [],
+     "units": null,
+     "perSpendInr": null,
+     "effectivePct": null,
+     "cap": null,
+     "notes": "Tier 2 (USD 20,000 funding): Tier 1 benefits plus excess baggage"
+    },
+    {
+     "category": "other",
+     "merchants": [],
+     "mcc": [],
+     "units": null,
+     "perSpendInr": null,
+     "effectivePct": null,
+     "cap": null,
+     "notes": "Tier 3 (USD 25,000 funding): Tier 1 and 2 benefits plus priority boarding and free standard seat selection"
+    },
+    {
+     "category": "other",
+     "merchants": [],
+     "mcc": [],
+     "units": null,
+     "perSpendInr": null,
+     "effectivePct": null,
+     "cap": null,
+     "notes": "Highest annual loader: Business Class upgrade on an eligible international flight from India"
+    }
+   ],
+   "excludedCategories": [],
+   "milestones": [],
+   "welcome": null,
+   "redemption": [],
+   "expiryMonths": null,
+   "monthlyCap": null
+  },
+  "lounge": {
+   "domestic": null,
+   "international": {
+    "visits": null,
+    "unlimited": false,
+    "period": null,
+    "program": null,
+    "spendCondition": null,
+    "guestVisits": null,
+    "addOnShares": null
+   },
+   "railway": null
+  },
+  "insurance": [],
+  "benefits": [
+   {
+    "category": "lounge",
+    "title": "International airport lounge access",
+    "description": "Tier 1 (USD 5,000 card funding): international lounge access. Loads or reloads of USD 2,500 or more include free airport lounge access. No visit count is published.",
+    "providedBy": "issuer"
+   }
+  ],
+  "terms": [],
+  "documents": {
+   "productPage": "https://www.omanair.com/flights/en-in/wizzvoyagercard",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": null,
+   "feeSchedule": null,
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "Co-branded card issued by Wizzmoni; Oman Air says the card is not its financial product. 37 currencies. For Indian residents aged 12+ with a passport, PAN and travel documents, under LRS. The Oman Air page lists no fees or markup; the standard Wizz Voyager schedule (INR 300 issuance, 3.50% cross-currency fee) probably applies, but the page does not confirm this. Sindbad miles are not mentioned. All benefits are subject to offer terms.",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ },
+ {
+  "schemaVersion": "1.1",
+  "id": "wizzmoni-wizz-voyager-corporate-business-forex-card",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "research-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://wizzvoyager.com/business",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://wizzvoyager.com/forex-card-charges",
+     "title": null,
+     "page": null,
+     "kind": "fee-schedule",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.unimoni.in/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "Wizz Voyager Corporate Business Forex Card",
+   "aliases": [],
+   "issuer": {
+    "id": "wizzmoni",
+    "name": "Wizzmoni Financial Services Limited (formerly Unimoni Financial Services Limited)",
+    "kind": "nbfc-card-company",
+    "issuedInPartnershipWith": null,
+    "website": "https://www.unimoni.in/"
+   },
+   "coBrand": null,
+   "type": "corporate",
+   "subtype": [
+    "business"
+   ],
+   "network": [
+    {
+     "scheme": "Visa",
+     "variant": null
+    }
+   ],
+   "tier": null,
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": true,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [
+   {
+    "kind": "forex-markup",
+    "label": "Foreign currency markup",
+    "pct": 3.5,
+    "gstExtra": true,
+    "frequency": {
+     "per": "transaction",
+     "count": 1
+    }
+   }
+  ],
+  "interest": null,
+  "rewards": {
+   "program": null,
+   "currency": null,
+   "baseRate": null,
+   "accelerated": [],
+   "excludedCategories": [],
+   "milestones": [],
+   "welcome": {
+    "reward": "Free Global eSIM; complimentary travel insurance (fraud, lost baggage, lost passport).",
+    "valueInr": null,
+    "condition": null,
+    "withinDays": null
+   },
+   "redemption": [],
+   "expiryMonths": null,
+   "monthlyCap": null
+  },
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://wizzvoyager.com/business",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": null,
+   "feeSchedule": "https://wizzvoyager.com/forex-card-charges",
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "Corporate travel version: bulk card issuance, a corporate support desk, trip-wise analytics and receipts, 'Free Lounge Access*' (with an asterisk and no published terms), free monthly ATM withdrawals and Global eSIM. No corporate-specific fee schedule is published. The 3.50% cross-currency fee assumes the shared schedule applies, and corporate pricing may differ. It may be the same card product with a business-focused marketing page.",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ },
+ {
+  "schemaVersion": "1.1",
+  "id": "wizzmoni-wizz-voyager-multi-currency-forex-card",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "research-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://wizzvoyager.com/forex-card-charges",
+     "title": null,
+     "page": null,
+     "kind": "fee-schedule",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.wizzvoyager.com/faqs",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://wizzvoyager.com/terms-conditions",
+     "title": null,
+     "page": null,
+     "kind": "terms",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.unimoni.in/travel-card.php",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.thehindubusinessline.com/brandhub/pr-release/wizz-financial-collaborates-with-city-union-bank-to-unveil-wizz-voyager-the-ultimate-smart-travel-card/article71471480.ece",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://wizzvoyager.com/",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.unimoni.in/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "Wizz Voyager Multi-Currency Forex Card",
+   "aliases": [],
+   "issuer": {
+    "id": "wizzmoni",
+    "name": "Wizzmoni Financial Services Limited (formerly Unimoni Financial Services Limited)",
+    "kind": "nbfc-card-company",
+    "issuedInPartnershipWith": null,
+    "website": "https://www.unimoni.in/"
+   },
+   "coBrand": null,
+   "type": "forex",
+   "subtype": [],
+   "network": [
+    {
+     "scheme": "Visa",
+     "variant": null
+    }
+   ],
+   "tier": null,
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": true,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [
+   {
+    "kind": "joining",
+    "label": "Joining fee",
+    "amount": {
+     "inr": 300,
+     "currency": "INR",
+     "amount": 300
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "one-time",
+     "count": 1
+    },
+    "waiver": null
+   },
+   {
+    "kind": "forex-markup",
+    "label": "Foreign currency markup",
+    "pct": 3.5,
+    "gstExtra": true,
+    "frequency": {
+     "per": "transaction",
+     "count": 1
+    }
+   }
+  ],
+  "interest": null,
+  "rewards": null,
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://wizzvoyager.com/",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": "https://wizzvoyager.com/terms-conditions",
+   "feeSchedule": "https://wizzvoyager.com/forex-card-charges",
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "Prepaid multi-currency forex card for Indian residents under LRS; 35+ currencies on the site (37 in the City Union Bank launch release). Fees excl. 18% GST, from the official schedule: issuance INR 300; reload/refund at branch INR 100; replacement INR 300 in India and INR 3,000 outside India; cross-currency fee 3.50% (0% when spending a loaded currency); inactivity fee USD 5 equivalent after a year unused; cash at POS / cash advance 2%; ATM withdrawal fee per currency (for example USD 2, EUR 1.75, GBP 1.5) and balance enquiry fee (for example USD 0.50). First eligible ATM withdrawal each calendar month is free of the Wizz Voyager fee; third-party ATM charges may apply. Daily limit for USD: ATM USD 3,000 and POS/e-com USD 15,000. Load up to USD 250,000 per financial year. Valid 5 years. Not usable in India, Nepal or Bhutan. Supports contactless and Google Pay / Samsung Pay. FAQ: 'selected variants' include international lounge access; no visit count is published. No annual fee appears in the schedule. Launched Sept 2026 in partnership with City Union Bank on Visa; the press release does not name a separate CUB-branded card. Legacy Unimoni cards (14-currency Multi-Currency, Study Abroad, One Currency/Zero Cross Conversion) are commented out of unimoni.in/travel-card.php, so they are treated as not current.",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ },
+ {
+  "schemaVersion": "1.1",
+  "id": "wizzmoni-wizz-voyager-student-forex-card",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "research-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://wizzvoyager.com/students",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://wizzvoyager.com/forex-card-charges",
+     "title": null,
+     "page": null,
+     "kind": "fee-schedule",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.wizzvoyager.com/faqs",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.unimoni.in/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "Wizz Voyager Student Forex Card",
+   "aliases": [],
+   "issuer": {
+    "id": "wizzmoni",
+    "name": "Wizzmoni Financial Services Limited (formerly Unimoni Financial Services Limited)",
+    "kind": "nbfc-card-company",
+    "issuedInPartnershipWith": null,
+    "website": "https://www.unimoni.in/"
+   },
+   "coBrand": null,
+   "type": "forex",
+   "subtype": [
+    "student"
+   ],
+   "network": [
+    {
+     "scheme": "Visa",
+     "variant": null
+    }
+   ],
+   "tier": null,
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": true,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [
+   {
+    "kind": "joining",
+    "label": "Joining fee",
+    "amount": {
+     "inr": 300,
+     "currency": "INR",
+     "amount": 300
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "one-time",
+     "count": 1
+    },
+    "waiver": null
+   },
+   {
+    "kind": "forex-markup",
+    "label": "Foreign currency markup",
+    "pct": 3.5,
+    "gstExtra": true,
+    "frequency": {
+     "per": "transaction",
+     "count": 1
+    }
+   }
+  ],
+  "interest": null,
+  "rewards": {
+   "program": null,
+   "currency": null,
+   "baseRate": null,
+   "accelerated": [],
+   "excludedCategories": [],
+   "milestones": [],
+   "welcome": {
+    "reward": "Free Global eSIM; ISIC card (per page title); complimentary insurance cover.",
+    "valueInr": null,
+    "condition": null,
+    "withinDays": null
+   },
+   "redemption": [],
+   "expiryMonths": null,
+   "monthlyCap": null
+  },
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://wizzvoyager.com/students",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": null,
+   "feeSchedule": "https://wizzvoyager.com/forex-card-charges",
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "Student version of the Wizz Voyager card. The site lists no separate fee schedule, so the shared Wizz Voyager charges are assumed to apply (issuance INR 300, 3.50% cross-currency fee, excl. GST). Features: parental reload from India, free monthly ATM withdrawals (limits apply), free Global eSIM, insurance, 24x7 WhatsApp support, card valid for the course duration. Needs an admission offer letter. It may be the same card product with a student-focused marketing page.",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ }
+]

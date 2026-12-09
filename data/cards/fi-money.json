@@ -1,0 +1,213 @@
+[
+ {
+  "schemaVersion": "1.1",
+  "id": "fi-federal-fi-federal-debit-card",
+  "meta": {
+   "status": "discontinued",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "research-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://fi.money/debit-card",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://fi.money/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://fi.money/fees",
+     "title": null,
+     "page": null,
+     "kind": "fee-schedule",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://fi.money/T&C",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/epifi-tandc",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.federal.bank.in/fintech-partnerships",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://techcrunch.com/2026/03/11/india-neobank-fi-winds-down-banking-services-on-its-platform/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "Fi-Federal Debit Card (Zero Forex debit card)",
+   "aliases": [],
+   "issuer": {
+    "id": "fi-money",
+    "name": "Federal Bank (co-branded with Fi Brand Pvt Ltd / epiFi)",
+    "kind": "private-bank",
+    "issuedInPartnershipWith": "federal-bank",
+    "website": "https://fi.money/"
+   },
+   "coBrand": {
+    "partner": "Fi Brand Pvt Ltd (Fi Money / epiFi)",
+    "category": "fintech"
+   },
+   "type": "debit",
+   "subtype": [],
+   "network": [
+    {
+     "scheme": "Visa",
+     "variant": null
+    }
+   ],
+   "tier": null,
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": true,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [],
+  "interest": null,
+  "rewards": {
+   "program": null,
+   "currency": "cashback",
+   "baseRate": null,
+   "accelerated": [
+    {
+     "category": "other",
+     "merchants": [],
+     "mcc": [],
+     "units": null,
+     "perSpendInr": null,
+     "effectivePct": 3,
+     "cap": null,
+     "notes": "Legacy page: 3% cashback on spends on select Fi plans"
+    },
+    {
+     "category": "other",
+     "merchants": [],
+     "mcc": [],
+     "units": null,
+     "perSpendInr": null,
+     "effectivePct": null,
+     "cap": null,
+     "notes": "Legacy page: 4X rewards (Fi-Coins/Fi-Points) on card payments; Fi-Points accrual ended 20 March 2026, redemption ended 31 March 2026"
+    }
+   ],
+   "excludedCategories": [],
+   "milestones": [],
+   "welcome": null,
+   "redemption": [],
+   "expiryMonths": null,
+   "monthlyCap": null
+  },
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://fi.money/debit-card",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": null,
+   "feeSchedule": "https://fi.money/fees",
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "Issued by Federal Bank (private-bank) in a co-brand fintech partnership with Fi Brand Pvt Ltd (epiFi). [VERIFIED fi.money/ and fi.money/fees, read 2026-12-09] New savings accounts cannot be opened via the Fi app; existing users are moved to Federal Bank FedMobile; Fi-Points accrual ended 20 Mar 2026 and points expired after 31 Mar 2026. [VERIFIED TechCrunch 2026-03-11] Federal Bank said 'Our partnership with Fi is ending'; savings accounts stay open via FedMobile. [LIKELY, Sonar citing federal.bank.in/epifi-tandc and /fintech-partnerships, both blocked by Radware bot check] The Zero Forex debit card feature was discontinued from 31 Mar 2026, and the Fi app was discontinued 6 May 2026. Network Visa: [LIKELY] from the Visa logo and 'Savings on Visa Fees' text on fi.money/debit-card plus a third-party listing (Paisabazaar, 'Visa Platinum'); no official spec sheet was read. Legacy fi.money/debit-card (stale marketing, no wind-down notice) lists: physical card INR 299 + GST on Regular/Standard/Plus plans; annual fee INR 399/299/199 + GST (Regular/Standard/Plus); zero forex markup on select plans only (other plans not stated); FAQ shows INR 200 per international ATM withdrawal; contactless 'Tap n Pay' plus GPay tokenisation. Fees vary by plan, so the numeric fee fields are left null. Existing physical cards may still work as plain Federal Bank Visa debit cards under Federal Bank's standard terms [GUESS]. The Fi-Federal credit cards (Magnifi, Simplifi) are also discontinued per Federal Bank MITC titles but are out of scope (debit only).",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ }
+]

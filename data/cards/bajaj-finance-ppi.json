@@ -1,0 +1,326 @@
+[
+ {
+  "schemaVersion": "1.1",
+  "id": "bajaj-finance-bajaj-pay-gift-card",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "research-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.bajajfinserv.in/gift-card",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.bajajfinserv.in/terms-of-use",
+     "title": null,
+     "page": null,
+     "kind": "terms",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.bajajfinserv.in/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "Bajaj Pay Gift Card",
+   "aliases": [],
+   "issuer": {
+    "id": "bajaj-finance-ppi",
+    "name": "Bajaj Finance Limited",
+    "kind": "nbfc-card-company",
+    "issuedInPartnershipWith": null,
+    "website": "https://www.bajajfinserv.in/"
+   },
+   "coBrand": null,
+   "type": "prepaid",
+   "subtype": [
+    "gift"
+   ],
+   "network": [],
+   "tier": null,
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": null,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": 18,
+    "salariedMax": null,
+    "selfEmployedMin": 18,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [],
+  "interest": null,
+  "rewards": {
+   "program": null,
+   "currency": "none",
+   "baseRate": null,
+   "accelerated": [],
+   "excludedCategories": [],
+   "milestones": [],
+   "welcome": null,
+   "redemption": [],
+   "expiryMonths": null,
+   "monthlyCap": null
+  },
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://www.bajajfinserv.in/gift-card",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": "https://www.bajajfinserv.in/terms-of-use",
+   "feeSchedule": null,
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "Digital-only PPI gift card issued by BFL (Terms of Use, Annexure I, section (k)). No card network is named. Max Rs 10,000 per gift card; up to 5 cards per day; gift-card wallet balance capped at Rs 10,000, separate from the Bajaj Pay Wallet balance. Valid 1 year from issuance; it does not expire once fully redeemed to the Bajaj Pay Wallet, and an expired card can be revalidated on request. Cannot be reloaded, resold or redeemed for cash; no interest is paid. Buyers pay with UPI, Indian debit or credit cards or net banking, not with a gift card, the wallet or an EMI Network Card. The recipient needs a Bajaj Pay Wallet to redeem it. minAge 18 comes from the Bajaj Pay Wallet terms (resident Indians aged 18+), which redemption requires. No issuance fee amount is published; the page meta only says 'save on the issuance fee'.",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ },
+ {
+  "schemaVersion": "1.1",
+  "id": "bajaj-finance-bajaj-pay-transit-card-ncmc",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "research-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.bajajfinserv.in/terms-of-use",
+     "title": null,
+     "page": null,
+     "kind": "terms",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.bajajfinserv.in/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "Bajaj Pay Transit Card (NCMC)",
+   "aliases": [],
+   "issuer": {
+    "id": "bajaj-finance-ppi",
+    "name": "Bajaj Finance Limited",
+    "kind": "nbfc-card-company",
+    "issuedInPartnershipWith": null,
+    "website": "https://www.bajajfinserv.in/"
+   },
+   "coBrand": {
+    "partner": "IndusInd Bank (sponsor bank)",
+    "category": "other"
+   },
+   "type": "prepaid",
+   "subtype": [
+    "ncmc"
+   ],
+   "network": [],
+   "tier": null,
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": true,
+   "ncmc": true,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [
+   {
+    "kind": "joining",
+    "label": "Joining fee",
+    "amount": {
+     "inr": 350,
+     "currency": "INR",
+     "amount": 350
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "one-time",
+     "count": 1
+    },
+    "waiver": null
+   }
+  ],
+  "interest": null,
+  "rewards": {
+   "program": null,
+   "currency": "none",
+   "baseRate": null,
+   "accelerated": [],
+   "excludedCategories": [],
+   "milestones": [],
+   "welcome": null,
+   "redemption": [],
+   "expiryMonths": null,
+   "monthlyCap": null
+  },
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://www.bajajfinserv.in/terms-of-use",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": "https://www.bajajfinserv.in/terms-of-use",
+   "feeSchedule": null,
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "NCMC-enabled PPI for mass transit (PPI-MTS), offered by BFL through sponsor bank IndusInd Bank Limited (Terms of Use, Annexure I, section F). Schedule I fees: issuance up to Rs 350 per card (joiningFeeInr holds this ceiling), maintenance charge up to Rs 500 per instance, re-issuance up to Rs 350. Usable only with transit operators in India (metro, buses, parking, waterways, tolls); no e-commerce, merchant or cash withdrawal use. The card has a chip (offline) balance synced over NFC, plus a virtual card with the same number; contactless is inferred from the NCMC chip and NFC sync. Inactive after 1 year with no transactions; valid in perpetuity. Card network not stated (NCMC cards are usually RuPay [LIKELY], but unverified). No dedicated product page found: /bajaj-pay-transit-card, /ncmc-card and /transit-card return 404. The T&C text still has blank placeholders for dispatch days and cards per mobile number. Load limits are set by BFL under the PPI Master Directions, with no figures given.",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ }
+]

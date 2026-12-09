@@ -1,0 +1,101 @@
+/* Cards section styles, built only on Clear Paper tokens. */
+
+.cards-controls {
+  display: grid;
+  gap: 0 var(--space-3);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+}
+
+.cards-controls .field {
+  margin-bottom: var(--space-2);
+}
+
+.cards-results {
+  list-style: none;
+  margin: 0 0 var(--space-3);
+  padding: 0;
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  max-width: none;
+}
+
+.cards-results > li {
+  margin: 0;
+}
+
+.cards-results .card {
+  height: 100%;
+}
+
+.cards-results h3 {
+  font-size: var(--text-h3);
+  margin-top: 0;
+}
+
+.cards-facts {
+  margin: 0;
+}
+
+.cards-facts dd {
+  overflow-wrap: anywhere;
+}
+
+.cards-pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.cards-pager p {
+  margin: 0;
+}
+
+.cards-table-wrap td,
+.cards-table-wrap th {
+  overflow-wrap: anywhere;
+}
+
+.cmp-group th {
+  background: var(--color-surface);
+  font-size: var(--text-h3);
+}
+
+.cmp-row--diff th[scope="row"] {
+  border-left: var(--status-bar-width) solid var(--color-warning);
+}
+
+.cmp-diff-label {
+  display: block;
+  color: var(--color-warning);
+  font-weight: 700;
+}
+
+.cmp-best {
+  font-weight: 700;
+}
+
+.cmp-best-label {
+  display: block;
+  color: var(--color-success);
+  font-weight: 700;
+}
+
+.cmp-picked {
+  list-style: none;
+  padding: 0;
+}
+
+.cmp-picked li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+
+.cmp-picker select {
+  width: 100%;
+}

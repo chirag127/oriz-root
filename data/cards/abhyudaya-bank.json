@@ -1,0 +1,436 @@
+[
+ {
+  "schemaVersion": "1.1",
+  "id": "abhyudaya-bank-rupay-classic-debit",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "research-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.abhyudaya.bank.in/English/Rupay-Debit-Card.aspx",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://abhyudaya.bank.in/pdf/Service_Charges_FY_26-27.pdf",
+     "title": null,
+     "page": null,
+     "kind": "fee-schedule",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.abhyudaya.bank.in/English/ATM-Banking.aspx",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.abhyudaya.bank.in/English/FAQ.aspx",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.abhyudaya.bank.in/pdf/IMPORTANT_TERMS_AND_CONDITIONS_OF_DEBIT_-_Print.pdf",
+     "title": null,
+     "page": null,
+     "kind": "terms",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.abhyudaya.bank.in/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "RuPay Classic Debit Card (ATM cum Debit Card)",
+   "aliases": [],
+   "issuer": {
+    "id": "abhyudaya-bank",
+    "name": "Abhyudaya Co-operative Bank Ltd.",
+    "kind": "co-op-bank",
+    "issuedInPartnershipWith": null,
+    "website": "https://www.abhyudaya.bank.in/"
+   },
+   "coBrand": null,
+   "type": "debit",
+   "subtype": [],
+   "network": [
+    {
+     "scheme": "RuPay",
+     "variant": null
+    }
+   ],
+   "tier": "entry",
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": null,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [
+   {
+    "kind": "joining",
+    "label": "Joining fee",
+    "amount": {
+     "inr": 0,
+     "currency": "INR",
+     "amount": 0
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "one-time",
+     "count": 1
+    },
+    "waiver": null
+   },
+   {
+    "kind": "annual",
+    "label": "Annual fee",
+    "amount": {
+     "inr": 100,
+     "currency": "INR",
+     "amount": 100
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "card-year",
+     "count": 1
+    },
+    "waiver": {
+     "condition": "No charge in the financial year in which the card is issued. PMJWY-BSB/PMJWY-SSB (PMJDY) and SB Youth accounts completely exempted. GST extra.",
+     "spendThresholdInr": null,
+     "periodMonths": 12
+    }
+   }
+  ],
+  "interest": null,
+  "rewards": {
+   "program": null,
+   "currency": "none",
+   "baseRate": null,
+   "accelerated": [],
+   "excludedCategories": [],
+   "milestones": [],
+   "welcome": null,
+   "redemption": [],
+   "expiryMonths": null,
+   "monthlyCap": null
+  },
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://www.abhyudaya.bank.in/English/Rupay-Debit-Card.aspx",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": "https://www.abhyudaya.bank.in/pdf/IMPORTANT_TERMS_AND_CONDITIONS_OF_DEBIT_-_Print.pdf",
+   "feeSchedule": "https://abhyudaya.bank.in/pdf/Service_Charges_FY_26-27.pdf",
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "Domestic only; not valid for payment in foreign exchange or overseas subscriptions. Daily limits per T&C: ATM cash withdrawal Rs.25,000, purchases Rs.50,000, combined Rs.75,000. RuPay insurance cover on Classic discontinued from FY 2020-21 (NPCI circular dated 23 May 2019). Service Charges Manual FY 2026-27 (w.e.f. 01.07.2026): AMC Rs.100 p.a. (+ GST); duplicate card Rs.300 (+ GST), surrender/loss Rs.150 (+ GST), PIN retrieval Rs.50 (+ GST). Product page still shows older add-on/replacement charge of Rs.100. Other-bank ATM charges: 5 free transactions (financial + non-financial) per calendar month for savings accounts, then Rs.23 + GST; current accounts pay Rs.23 + GST on all transactions. Eligibility: individual savings accounts with cheque book, individual current accounts, singly-operated joint accounts; minors, joint-signature accounts, non-proprietary firms and cash credit accounts are ineligible. BINs per FAQ: 607261 and 608229 (RuPay), 504487 (ATM card). Contactless/NFC not mentioned on official pages.",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ },
+ {
+  "schemaVersion": "1.1",
+  "id": "abhyudaya-bank-rupay-platinum-debit",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "research-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.abhyudaya.bank.in/English/Rupay-Debit-Card.aspx",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://abhyudaya.bank.in/pdf/Service_Charges_FY_26-27.pdf",
+     "title": null,
+     "page": null,
+     "kind": "fee-schedule",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.abhyudaya.bank.in/English/Current.aspx",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.abhyudaya.bank.in/English/ATM-Banking.aspx",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.abhyudaya.bank.in/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "RuPay Platinum Debit Card (EMV Chip)",
+   "aliases": [],
+   "issuer": {
+    "id": "abhyudaya-bank",
+    "name": "Abhyudaya Co-operative Bank Ltd.",
+    "kind": "co-op-bank",
+    "issuedInPartnershipWith": null,
+    "website": "https://www.abhyudaya.bank.in/"
+   },
+   "coBrand": null,
+   "type": "debit",
+   "subtype": [],
+   "network": [
+    {
+     "scheme": "RuPay",
+     "variant": null
+    }
+   ],
+   "tier": "mid",
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": null,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [
+   {
+    "kind": "joining",
+    "label": "Joining fee",
+    "amount": {
+     "inr": 0,
+     "currency": "INR",
+     "amount": 0
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "one-time",
+     "count": 1
+    },
+    "waiver": null
+   },
+   {
+    "kind": "annual",
+    "label": "Annual fee",
+    "amount": {
+     "inr": 300,
+     "currency": "INR",
+     "amount": 300
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "card-year",
+     "count": 1
+    },
+    "waiver": {
+     "condition": "No charge in the financial year in which the card is issued. PMJWY-BSB/PMJWY-SSB (PMJDY) and SB Youth accounts completely exempted. GST extra.",
+     "spendThresholdInr": null,
+     "periodMonths": 12
+    }
+   }
+  ],
+  "interest": null,
+  "rewards": {
+   "program": null,
+   "currency": "cashback",
+   "baseRate": null,
+   "accelerated": [
+    {
+     "category": "other",
+     "merchants": [],
+     "mcc": [],
+     "units": null,
+     "perSpendInr": null,
+     "effectivePct": 5,
+     "cap": null,
+     "notes": "5% cashback on utility bill payments (telephone, mobile, electricity, gas, water, sanitary bills), capped at Rs.50 per month per card (NPCI RuPay Platinum offer listed on bank page)"
+    }
+   ],
+   "excludedCategories": [],
+   "milestones": [],
+   "welcome": null,
+   "redemption": [],
+   "expiryMonths": null,
+   "monthlyCap": null
+  },
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://www.abhyudaya.bank.in/English/Rupay-Debit-Card.aspx",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": null,
+   "feeSchedule": "https://abhyudaya.bank.in/pdf/Service_Charges_FY_26-27.pdf",
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "Annual fee conflict: Service Charges Manual FY 2026-27 specifies Rs.300 p.a. (+ GST) for Platinum w.e.f. 01.07.2026 (recorded above), while the product page still lists Rs.150 AMC and Rs.150 add-on/re-issue. Daily limits: PoS/e-commerce Rs.1,00,000, ATM cash withdrawal Rs.25,000, combined Rs.1,25,000. Personal accident insurance: Rs.2,00,000 for accidental death or permanent disablement. Airport lounge: product page states domestic and international airport lounge access after swiping for a minimum of Rs.2 at the airport; visit quota is not stated on the bank page, so lounge counts are left null. Merchant offers tied up by NPCI (Croma, Apollo Pharmacy) are listed on the bank page and may be dated. Current account page advertises a free RuPay Platinum debit card (ATM cash up to Rs.25,000/day; not issued to cash credit accounts). Domestic only; not valid for payment in foreign exchange. Existing Classic holders can upgrade at a branch. Contactless/NFC not mentioned on official pages.",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ }
+]

@@ -1,0 +1,188 @@
+[
+ {
+  "schemaVersion": "1.1",
+  "id": "nagaland-rural-bank-contactless-debit-card",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "verifier-agent",
+   "confidence": "medium",
+   "sources": [
+    {
+     "url": "https://www.nrb.bank.in/assets/documents/service-charges-2024.pdf",
+     "title": null,
+     "page": null,
+     "kind": "fee-schedule",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.nagalandruralbank.com/dl/ServiceCharges_updated2024.pdf",
+     "title": null,
+     "page": null,
+     "kind": "fee-schedule",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.nrb.bank.in/downloads",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "http://www.nrb.bank.in/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "Contactless Debit Card",
+   "aliases": [],
+   "issuer": {
+    "id": "nagaland-rural-bank",
+    "name": "Nagaland Rural Bank",
+    "kind": "public-bank",
+    "issuedInPartnershipWith": null,
+    "website": "http://www.nrb.bank.in/"
+   },
+   "coBrand": null,
+   "type": "debit",
+   "subtype": [],
+   "network": [
+    {
+     "scheme": "RuPay",
+     "variant": null
+    }
+   ],
+   "tier": null,
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": true,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [
+   {
+    "kind": "joining",
+    "label": "Joining fee",
+    "amount": {
+     "inr": 125,
+     "currency": "INR",
+     "amount": 125
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "one-time",
+     "count": 1
+    },
+    "waiver": null
+   },
+   {
+    "kind": "annual",
+    "label": "Annual fee",
+    "amount": {
+     "inr": 150,
+     "currency": "INR",
+     "amount": 150
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "card-year",
+     "count": 1
+    },
+    "waiver": null
+   }
+  ],
+  "interest": null,
+  "rewards": null,
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://www.nrb.bank.in/downloads",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": null,
+   "feeSchedule": "https://www.nrb.bank.in/assets/documents/service-charges-2024.pdf",
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "Issuer is a Regional Rural Bank sponsored by SBI (schema has no RRB issuerType; public-bank used). [VERIFIED] Master Circular on Service Charges & Fees (Circular No. 10 of 2024-25, page 4, item 32 'DEBIT CARD'), all amounts plus GST 18%: Contactless Debit Card issuance Rs.125; replacement Rs.100; annual maintenance Rs.150; ATM card/kit returned by courier (wrong address) Rs.100; duplicate PIN/PIN regeneration Rs.50; ATM/POS decline for insufficient balance Rs.50. Read from the scanned page image; the PDF text layer mis-aligns replacement and AMC. Same PDF (identical MD5) on both domains. [LIKELY] Network RuPay: not stated on any official page; a secondary copy of the NFS BIN list ties BINs 607220/607221 (RuPay range) to the bank. No card product page, variant names (Classic/Platinum), limits, or PMJDY/KCC card terms are published on nrb.bank.in. KCC appears only as a loan product. Fee waivers for PMJDY/BSBD not stated.",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ }
+]

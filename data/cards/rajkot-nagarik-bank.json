@@ -1,0 +1,379 @@
+[
+ {
+  "schemaVersion": "1.1",
+  "id": "rajkot-nagarik-bank-rupay-classic-debit",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "research-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "http://web.archive.org/web/20251010155208/https://rnsbindia.com/RNSB/debitcard.php",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "http://web.archive.org/web/2025/https://rnsbindia.com/RNSB/classiccard.php",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "http://web.archive.org/web/2025/https://rnsbindia.com/RNSB/admin/uploads/ClassicCardInfo.jpg",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "http://web.archive.org/web/2025/https://rnsbindia.com/RNSB/admin/uploads/ourservice/Rupay_Classic_Card_RNSB_T_C.pdf",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "http://web.archive.org/web/20250823032635/https://rnsbindia.com/RNSB/Form/SERVICE_CHARGES.pdf",
+     "title": null,
+     "page": null,
+     "kind": "fee-schedule",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://rnsb.bank.in/",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "RuPay Classic Debit Card (Shopping cum ATM Card)",
+   "aliases": [],
+   "issuer": {
+    "id": "rajkot-nagarik-bank",
+    "name": "Rajkot Nagarik Sahakari Bank Ltd.",
+    "kind": "co-op-bank",
+    "issuedInPartnershipWith": null,
+    "website": "https://rnsb.bank.in/"
+   },
+   "coBrand": null,
+   "type": "debit",
+   "subtype": [],
+   "network": [
+    {
+     "scheme": "RuPay",
+     "variant": null
+    }
+   ],
+   "tier": "entry",
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": null,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [],
+  "interest": null,
+  "rewards": null,
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://rnsb.bank.in/",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": null,
+   "feeSchedule": "http://web.archive.org/web/20250823032635/https://rnsbindia.com/RNSB/Form/SERVICE_CHARGES.pdf",
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "Listed on the bank's official debit card page (old domain rnsbindia.com, archived Oct 2025). Bank flyer (Gujarati): daily POS limit Rs 30,000; daily e-com limit Rs 30,000; daily cash withdrawal limit Rs 20,000; total daily limit Rs 80,000; limits settable via Card Control app; reward points and cashback scheme on POS and e-com (RuPay); SMS alert for every transaction. The flyer also claims cash withdrawal at any ATM nationwide without charge, but it is an old flyer (sample card expiry 03/14), so treat that as not current. The archived service charges PDF lists no Classic card fee. The Classic T&C PDF is a scanned image and was not read. The new site rnsb.bank.in (Next.js) only advertises a 'RuPay debit card' in its hero banner and has no per-card page; status is taken from the last official listing.",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ },
+ {
+  "schemaVersion": "1.1",
+  "id": "rajkot-nagarik-bank-rupay-platinum-contactless-debit",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "research-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "http://web.archive.org/web/20251010155208/https://rnsbindia.com/RNSB/debitcard.php",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "http://web.archive.org/web/2025/https://rnsbindia.com/RNSB/platinumcard.php",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "http://web.archive.org/web/2025/https://rnsbindia.com/RNSB/admin/uploads/PlatinumCardInfo.jpg",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "http://web.archive.org/web/2025/https://rnsbindia.com/RNSB/admin/uploads/ourservice/Rupay_Contactless_Card_RNSB_T_C.pdf",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "http://web.archive.org/web/20250823032635/https://rnsbindia.com/RNSB/Form/SERVICE_CHARGES.pdf",
+     "title": null,
+     "page": null,
+     "kind": "fee-schedule",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://rnsb.bank.in/",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "RuPay Platinum Contactless Debit Card",
+   "aliases": [],
+   "issuer": {
+    "id": "rajkot-nagarik-bank",
+    "name": "Rajkot Nagarik Sahakari Bank Ltd.",
+    "kind": "co-op-bank",
+    "issuedInPartnershipWith": null,
+    "website": "https://rnsb.bank.in/"
+   },
+   "coBrand": null,
+   "type": "debit",
+   "subtype": [],
+   "network": [
+    {
+     "scheme": "RuPay",
+     "variant": null
+    }
+   ],
+   "tier": "mid",
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": true,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [
+   {
+    "kind": "annual",
+    "label": "Annual fee",
+    "amount": {
+     "inr": 200,
+     "currency": "INR",
+     "amount": 200
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "card-year",
+     "count": 1
+    },
+    "waiver": {
+     "condition": "Annual charge of Rs 200 per card applies from the second year. It is waived if the customer made online (POS/e-com) transactions of Rs 50,000 or more in the last 12 months.",
+     "spendThresholdInr": 200,
+     "periodMonths": 12
+    }
+   }
+  ],
+  "interest": null,
+  "rewards": null,
+  "lounge": {
+   "domestic": {
+    "visits": null,
+    "unlimited": false,
+    "period": null,
+    "program": "RuPay Lounge",
+    "spendCondition": null,
+    "guestVisits": null,
+    "addOnShares": null
+   },
+   "international": null,
+   "railway": null
+  },
+  "insurance": [],
+  "benefits": [
+   {
+    "category": "lounge",
+    "title": "Domestic airport lounge access",
+    "description": "Airport lounge access for Rs 1 under NPCI's current RuPay Platinum program (as stated in the bank flyer; program terms set by NPCI).",
+    "providedBy": "issuer"
+   }
+  ],
+  "terms": [],
+  "documents": {
+   "productPage": "https://rnsb.bank.in/",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": null,
+   "feeSchedule": "http://web.archive.org/web/20250823032635/https://rnsbindia.com/RNSB/Form/SERVICE_CHARGES.pdf",
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "Bank flyer (Gujarati): contactless transactions up to Rs 5,000; maximum daily ATM cash withdrawal Rs 50,000; maximum POS and e-com limit Rs 1,00,000; limits settable via Card Control app; reward points and cashback scheme on POS and e-com; RuPay offers and discounts on online purchases; Rs 2 lakh accident insurance cover from NPCI if the card was used within 30 days before the accident; SMS alert for every transaction. Service charges PDF (archived Aug 2025) explains the fee: NPCI charges Rs 25 plus tax per card per year, so the bank levies Rs 200 per card per year from the second year. GST treatment of the Rs 200 is not stated clearly; the PDF header says amounts include GST. The contactless T&C PDF is a scanned image and was not read. The new site rnsb.bank.in has no per-card page.",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ }
+]

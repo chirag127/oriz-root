@@ -1,0 +1,674 @@
+[
+ {
+  "schemaVersion": "1.1",
+  "id": "zokudo-gpr-prepaid-card",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "verifier-agent",
+   "confidence": "medium",
+   "sources": [
+    {
+     "url": "https://www.zokudo.com/terms-and-conditions",
+     "title": null,
+     "page": null,
+     "kind": "terms",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.zokudo.com/faq",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.zokudo.com/corporate-solutions",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://rbi.org.in/Scripts/ComplaintPPI.aspx",
+     "title": null,
+     "page": null,
+     "kind": "rbi",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.zokudo.com/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "Zokudo General Purpose Reloadable (GPR) Prepaid Card",
+   "aliases": [],
+   "issuer": {
+    "id": "premium-ebusiness-ventures",
+    "name": "Premium eBusiness Ventures Private Limited (Zokudo)",
+    "kind": "ppi-issuer",
+    "issuedInPartnershipWith": null,
+    "website": "https://www.zokudo.com/"
+   },
+   "coBrand": null,
+   "type": "prepaid",
+   "subtype": [],
+   "network": [
+    {
+     "scheme": "RuPay",
+     "variant": null
+    }
+   ],
+   "tier": null,
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": null,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": 18,
+    "salariedMax": null,
+    "selfEmployedMin": 18,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [
+   {
+    "kind": "annual",
+    "label": "Annual fee",
+    "amount": {
+     "inr": 100,
+     "currency": "INR",
+     "amount": 100
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "card-year",
+     "count": 1
+    },
+    "waiver": null
+   }
+  ],
+  "interest": null,
+  "rewards": {
+   "program": null,
+   "currency": "cashback",
+   "baseRate": null,
+   "accelerated": [],
+   "excludedCategories": [],
+   "milestones": [],
+   "welcome": null,
+   "redemption": [],
+   "expiryMonths": null,
+   "monthlyCap": null
+  },
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://www.zokudo.com/terms-and-conditions",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": "https://www.zokudo.com/terms-and-conditions",
+   "feeSchedule": null,
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "[VERIFIED] Physical or virtual RuPay card, swipe and chip; INR use only, in India only; no international transactions. Two variants. Minimum KYC GPR: monthly load INR 10,000, annual load INR 1,20,000, purchases only, no cash or transfers. Full KYC GPR: max balance INR 2,00,000; daily load INR 10,00,000; annual load INR 60,00,000; load by NEFT, IMPS, UPI or net banking, not cash; interoperable at any RuPay merchant; valid at least 3 years. Where enabled: cash withdrawal up to INR 2,000 per transaction and INR 10,000 per month (ATM, agents, POS), and UPI/IMPS on Eligible Instruments. FAQ: corporates reload the card, and personal funds can be loaded only through a partner app. Schedule of Charges, all excl. taxes: Card Issuance Fee Rs 250 (the same table also says 'Issuance fees NIL', so joiningFeeInr is null); Card Replacement Rs 250; Block/Unblock Rs 50; Closure Rs 100; Account Inactive Rs 50; Annual Fee Rs 100; Plastic card INR 200; Lost card INR 200; ATM fee Rs 21; IMPS issuer fee INR 5 / Rs 7 / Rs 9.5 plus GST by slab; UPI issuer fee 0.6% (P2P and P2M); loading and refund NIL. MCC surcharges: 2.00% on fuel MCCs 5541/5542/5983, 0.70-1.00% on education, government, insurance and broker MCCs. Cashback goes to the 'Pocket' used for the transaction, but no rate is published, so baseRewardRate is null. Pockets let employers split the balance by purpose (food, travel and so on). Also used for meal, fuel, medical, travel and expense, incentive and payroll programmes.",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ },
+ {
+  "schemaVersion": "1.1",
+  "id": "zokudo-ncmc-card",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "verifier-agent",
+   "confidence": "medium",
+   "sources": [
+    {
+     "url": "https://www.zokudo.com/terms-and-conditions",
+     "title": null,
+     "page": null,
+     "kind": "terms",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.zokudo.com/faq",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.zokudo.com/investor-relation/Zokudo%20Product%20Deck.pdf",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.zokudo.com/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "Zokudo National Common Mobility Card (NCMC)",
+   "aliases": [],
+   "issuer": {
+    "id": "premium-ebusiness-ventures",
+    "name": "Premium eBusiness Ventures Private Limited (Zokudo)",
+    "kind": "ppi-issuer",
+    "issuedInPartnershipWith": null,
+    "website": "https://www.zokudo.com/"
+   },
+   "coBrand": null,
+   "type": "prepaid",
+   "subtype": [
+    "ncmc"
+   ],
+   "network": [
+    {
+     "scheme": "RuPay",
+     "variant": null
+    }
+   ],
+   "tier": null,
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": true,
+   "ncmc": true,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": 18,
+    "salariedMax": null,
+    "selfEmployedMin": 18,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [],
+  "interest": null,
+  "rewards": null,
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://www.zokudo.com/terms-and-conditions",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": "https://www.zokudo.com/terms-and-conditions",
+   "feeSchedule": null,
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "[VERIFIED] RuPay-powered NCMC for transit (metro, bus, rail, waterways, tolls and parking) wherever RuPay On-The-Go / NCMC balances are accepted. Variants: (1) Minimum-Detail NCMC, no KYC: Terms cap the balance at INR 3,000, but the FAQ says INR 2,000 balance and INR 2,000 per transaction (conflict, unresolved); no cash, refunds or transfers. (2) Minimum KYC NCMC: balance up to INR 3,000, within the Minimum KYC GPR limits, transit only. (3) Full KYC NCMC: offline sub-wallet on the Full KYC GPR card, with the same limits; works at merchants, online and on other NCMC networks; cash withdrawal, refunds and transfers allowed. Launched in FY 2024-25 (Product Deck). contactless=true is [LIKELY]: it rests on the NCMC / RuPay On-The-Go standard, and the Zokudo pages do not use the word 'contactless'. No fee schedule specific to NCMC is published.",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ },
+ {
+  "schemaVersion": "1.1",
+  "id": "zokudo-rupay-gift-card",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "verifier-agent",
+   "confidence": "high",
+   "sources": [
+    {
+     "url": "https://www.zokudo.com/terms-and-conditions",
+     "title": null,
+     "page": null,
+     "kind": "terms",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.zokudo.com/faq",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.zokudo.com/corporate-solutions",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://rbi.org.in/Scripts/ComplaintPPI.aspx",
+     "title": null,
+     "page": null,
+     "kind": "rbi",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.zokudo.com/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "Zokudo RuPay Gift Card",
+   "aliases": [],
+   "issuer": {
+    "id": "premium-ebusiness-ventures",
+    "name": "Premium eBusiness Ventures Private Limited (Zokudo)",
+    "kind": "ppi-issuer",
+    "issuedInPartnershipWith": null,
+    "website": "https://www.zokudo.com/"
+   },
+   "coBrand": null,
+   "type": "prepaid",
+   "subtype": [
+    "gift"
+   ],
+   "network": [
+    {
+     "scheme": "RuPay",
+     "variant": null
+    }
+   ],
+   "tier": null,
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": null,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": 18,
+    "salariedMax": null,
+    "selfEmployedMin": 18,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [],
+  "interest": null,
+  "rewards": {
+   "program": null,
+   "currency": "none",
+   "baseRate": null,
+   "accelerated": [],
+   "excludedCategories": [],
+   "milestones": [],
+   "welcome": null,
+   "redemption": [],
+   "expiryMonths": null,
+   "monthlyCap": null
+  },
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://www.zokudo.com/terms-and-conditions",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": "https://www.zokudo.com/terms-and-conditions",
+   "feeSchedule": null,
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "[VERIFIED] Unified Terms (read from the site's JS bundle, as the pages render client-side): minimum-detail, non-reloadable PPI; max load INR 10,000 per card; annual gift card loading limit INR 15,00,000 per mobile number per calendar year; max 10 valid gift cards per mobile number per day; no cash-out, cash withdrawal, fund transfer, UPI or IMPS; valid 1 year from issuance unless otherwise stated; usable only in India, in INR, at RuPay merchants (online and POS); international transactions not permitted. FAQ: re-issuance fee INR 250 plus GST; physical card can be ordered in the Zokudo app. Also sold as customised or co-branded corporate gift cards for employees (partners not named). Fees: the unified Schedule of Charges (Card Issuance Fee Rs 250, Annual Fee Rs 100, Plastic card INR 200, all excl. taxes) also lists 'Issuance fees NIL' and does not say which rows apply to gift cards, so fee fields are null. MCC surcharges in the Terms include 2.00% on fuel MCCs 5541/5542/5983 (so no fuel surcharge waiver) and 0.70-1.00% on education, government, insurance and broker MCCs. Minimum age 18 applies to any user who obtains and uses a Zokudo Instrument.",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ },
+ {
+  "schemaVersion": "1.1",
+  "id": "zokudo-zaggle-zinger-multi-wallet-card",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "verifier-agent",
+   "confidence": "high",
+   "sources": [
+    {
+     "url": "https://www.zaggle.in/terms-and-conditions",
+     "title": null,
+     "page": null,
+     "kind": "terms",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://zagglesupport.freshdesk.com/support/solutions/articles/82000921735-zokudo-faq",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.zokudo.com/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "Zokudo Zaggle Prepaid Card (Zinger Multi-Wallet Card)",
+   "aliases": [],
+   "issuer": {
+    "id": "premium-ebusiness-ventures",
+    "name": "Premium eBusiness Ventures Private Limited (Zokudo)",
+    "kind": "ppi-issuer",
+    "issuedInPartnershipWith": null,
+    "website": "https://www.zokudo.com/"
+   },
+   "coBrand": {
+    "partner": "Zaggle Prepaid Ocean Services Ltd",
+    "category": "other"
+   },
+   "type": "prepaid",
+   "subtype": [],
+   "network": [
+    {
+     "scheme": "RuPay",
+     "variant": null
+    }
+   ],
+   "tier": null,
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": null,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [],
+  "interest": null,
+  "rewards": null,
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://www.zaggle.in/terms-and-conditions",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": "https://www.zaggle.in/terms-and-conditions",
+   "feeSchedule": null,
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "[VERIFIED] Zaggle MITC: a co-branded RuPay prepaid card; the card is the property of Premium E-business Ventures Pvt Ltd ('Zokudo', the PPI issuer). An employer issues it to employees for tax-benefit wallets. It is reloadable on the employer's instructions only, works at merchants and e-commerce sites in India, and spending is limited to MCCs such as food, travel, fuel and expenses, as the employer sets. Valid up to 5 years. Fees: ATM cash withdrawal Rs 21 + 18% GST; balance enquiry and mini statement Rs 8 + 18% GST; fuel surcharge 1.18% or Rs 11.80, whichever is higher. Zaggle support FAQ (modified 18 Nov 2025): chip-based, issued after min or full KYC; full KYC balance up to INR 2,00,000; full KYC daily spend INR 2,00,000 and monthly/yearly INR 24,00,000; min KYC INR 10,000 daily/monthly and INR 1,20,000 yearly; ATM up to INR 2,000 per transaction and INR 10,000 per month; split payment and wallet-to-wallet transfer. The FAQ's mention of 'RuPay, VISA or Mastercard outlets' describes acceptance points; the MITC names RuPay as the card network. Issuance and annual fees are not published.",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ }
+]

@@ -1,0 +1,344 @@
+[
+ {
+  "schemaVersion": "1.1",
+  "id": "au-small-finance-bank-cheq-au-credit-card",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "research-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.au.bank.in/personal-banking/credit-cards/cheq-au-credit-card",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://cheq.one/cheq-au-credit-card",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://cheq.one/legal/credit-card-terms-and-conditions",
+     "title": null,
+     "page": null,
+     "kind": "terms",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.au.bank.in/pdf/credit-card/Schedule-of-Charges-CC.pdf",
+     "title": null,
+     "page": null,
+     "kind": "fee-schedule",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.au.bank.in/credit-cards/mitc(with-schedule-of-charges).pdf",
+     "title": null,
+     "page": null,
+     "kind": "mitc",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.au.bank.in/as/credit-cards/credit-card-member-agreement.pdf",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.au.bank.in/pdfs/press-release/2026/Press-Release-CheQ-and-AU-Small-Finance-Bank-launch-Indias-First-Co-branded-LED-Credit-Card.pdf",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://cheq.one/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.au.bank.in/pdf/credit-card/mitc-with-schedule-of-charges.pdf",
+     "title": null,
+     "page": null,
+     "kind": "mitc",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.au.bank.in/pdf/credit-card/credit-card-member-agreement.pdf",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.au.bank.in/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "CheQ AU Credit Card",
+   "aliases": [],
+   "issuer": {
+    "id": "cheq",
+    "name": "AU Small Finance Bank",
+    "kind": "small-finance-bank",
+    "issuedInPartnershipWith": "au-small-finance-bank",
+    "website": "https://cheq.one/"
+   },
+   "coBrand": {
+    "partner": "CheQ (CheQ Digital Private Limited)",
+    "category": "fintech"
+   },
+   "type": "credit",
+   "subtype": [
+    "lifetime-free",
+    "rupay-upi"
+   ],
+   "network": [
+    {
+     "scheme": "Visa",
+     "variant": null
+    },
+    {
+     "scheme": "RuPay",
+     "variant": null
+    }
+   ],
+   "tier": null,
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": true,
+   "ncmc": null,
+   "upiLinkable": true,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": 21,
+    "salariedMax": null,
+    "selfEmployedMin": 21,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": 300000,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [
+   {
+    "kind": "joining",
+    "label": "Joining fee",
+    "amount": {
+     "inr": 0,
+     "currency": "INR",
+     "amount": 0
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "one-time",
+     "count": 1
+    },
+    "waiver": null
+   },
+   {
+    "kind": "annual",
+    "label": "Annual fee",
+    "amount": {
+     "inr": 0,
+     "currency": "INR",
+     "amount": 0
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "card-year",
+     "count": 1
+    },
+    "waiver": {
+     "condition": "Lifetime free. Optional Visa LED card variant carries a one-time fee of INR 999 + GST; Classic Visa and RuPay cards have no charges.",
+     "spendThresholdInr": 999,
+     "periodMonths": 12
+    }
+   },
+   {
+    "kind": "forex-markup",
+    "label": "Foreign currency markup",
+    "pct": 3.49,
+    "gstExtra": true,
+    "frequency": {
+     "per": "transaction",
+     "count": 1
+    }
+   }
+  ],
+  "interest": null,
+  "rewards": {
+   "program": null,
+   "currency": "points",
+   "baseRate": {
+    "category": "all",
+    "merchants": [],
+    "mcc": [],
+    "units": null,
+    "perSpendInr": null,
+    "effectivePct": null,
+    "cap": null,
+    "notes": "1% as CheQ Points (2 CheQ Points per INR 200) on other eligible spends; uncapped"
+   },
+   "accelerated": [
+    {
+     "category": "other",
+     "merchants": [],
+     "mcc": [],
+     "units": null,
+     "perSpendInr": null,
+     "effectivePct": null,
+     "cap": null,
+     "notes": "12% (24 CheQ Points per INR 200) on partner brands (Amazon, Flipkart, Zomato, BigBasket, Apple products via Unicorn), CheQ Travel flights and hotels, and utility bills paid via the CheQ app; on the RuPay card only CheQ Travel, CheQ-app utility bills and CheQ UPI spends qualify"
+    },
+    {
+     "category": "other",
+     "merchants": [],
+     "mcc": [],
+     "units": null,
+     "perSpendInr": null,
+     "effectivePct": null,
+     "cap": null,
+     "notes": "5% (10 CheQ Points per INR 200) on listed MCCs: restaurants and fast food, online marketplaces, apparel, electronics, department and grocery stores, travel (air, rail, bus, taxi, hotels, travel agencies) and more; Visa spends or RuPay UPI via CheQ app"
+    },
+    {
+     "category": "other",
+     "merchants": [],
+     "mcc": [],
+     "units": null,
+     "perSpendInr": null,
+     "effectivePct": null,
+     "cap": null,
+     "notes": "2.5% (5 CheQ Points per INR 200) on UPI payments via CheQ UPI with the RuPay card; uncapped"
+    },
+    {
+     "category": "other",
+     "merchants": [],
+     "mcc": [],
+     "units": null,
+     "perSpendInr": null,
+     "effectivePct": null,
+     "cap": null,
+     "notes": "12% and 5% categories combined capped at 12,000 CheQ Points per statement cycle"
+    },
+    {
+     "category": "other",
+     "merchants": [],
+     "mcc": [],
+     "units": null,
+     "perSpendInr": null,
+     "effectivePct": null,
+     "cap": null,
+     "notes": "Minimum INR 200 per transaction; redemption only in CheQ app: 2 points = INR 1 on CheQ Travel and gift cards, 4 points = INR 1 on bill payments; points valid 2 years"
+    }
+   ],
+   "excludedCategories": [],
+   "milestones": [],
+   "welcome": {
+    "reward": "Complimentary EazyDiner Prime membership worth INR 695, issued after paying at least the minimum amount due on the first statement",
+    "valueInr": 695,
+    "condition": null,
+    "withinDays": null
+   },
+   "redemption": [],
+   "expiryMonths": null,
+   "monthlyCap": null
+  },
+  "lounge": null,
+  "insurance": [],
+  "benefits": [
+   {
+    "category": "fuel",
+    "title": "Fuel surcharge waiver",
+    "description": "1% on fuel transactions of INR 500 to INR 5,000; maximum INR 150 per statement month; GST not reversed",
+    "providedBy": "issuer"
+   }
+  ],
+  "terms": [],
+  "documents": {
+   "productPage": "https://www.au.bank.in/personal-banking/credit-cards/cheq-au-credit-card",
+   "applyUrl": null,
+   "mitc": "https://www.au.bank.in/credit-cards/mitc(with-schedule-of-charges).pdf",
+   "kfs": null,
+   "termsAndConditions": "https://cheq.one/legal/credit-card-terms-and-conditions",
+   "feeSchedule": "https://www.au.bank.in/pdf/credit-card/Schedule-of-Charges-CC.pdf",
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "One application issues two cards: a Visa card (Classic, or LED that lights up on tap) and a RuPay card for UPI. Launched 15 Apr 2026, applications on the CheQ app from 28 Apr 2026. The launch press release listed an INR 499 annual fee (waived on INR 3 lakh annual spend) and an LED fee waiver until 31 May 2026; the current AU Schedule of Charges (updated 2 Nov 2026), MITC (updated 1 Dec 2026), AU product page and CheQ terms all say lifetime free, so that is used here. Min income INR 25,000 per month (salaried or self-employed) and credit score 750+ come from the CheQ page only; AU page gives age 21-60 salaried, 25-65 self-employed, resident Indian. Contactless up to INR 5,000 without PIN. No rewards on wallet reloads, jewellery and gold, rent and real estate, insurance, education, government services, fuel, EMI conversions, digital gaming, cash, or UPI through other apps. Lounge access is not mentioned in any official source. Interest up to 3.75% per month (45% p.a.) per MITC for AU retail cards.",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ }
+]

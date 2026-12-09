@@ -1,0 +1,213 @@
+[
+ {
+  "schemaVersion": "1.1",
+  "id": "india-post-payments-bank-rupay-virtual-debit-card",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "research-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://ippbonline.bank.in/web/ippb/virtual-debit-card",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://ippbonline.bank.in/web/ippb/virtual-debit-card1",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://ippbonline.bank.in/web/ippb/regular-saving-accounts",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://ippbonline.bank.in/web/ippb/basic-savings-bank-deposit-accounts-bsbda-2",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://ippbonline.bank.in/web/ippb/premium-accounts",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://ippbonline.bank.in/web/ippb/qr-card",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://ippbonline.bank.in/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "IPPB RuPay Virtual Debit Card",
+   "aliases": [],
+   "issuer": {
+    "id": "india-post-payments-bank",
+    "name": "India Post Payments Bank",
+    "kind": "payments-bank",
+    "issuedInPartnershipWith": null,
+    "website": "https://ippbonline.bank.in/"
+   },
+   "coBrand": null,
+   "type": "debit",
+   "subtype": [],
+   "network": [
+    {
+     "scheme": "RuPay",
+     "variant": null
+    }
+   ],
+   "tier": "entry",
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": false,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": 10,
+    "salariedMax": null,
+    "selfEmployedMin": 10,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [
+   {
+    "kind": "joining",
+    "label": "Joining fee",
+    "amount": {
+     "inr": 25,
+     "currency": "INR",
+     "amount": 25
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "one-time",
+     "count": 1
+    },
+    "waiver": null
+   },
+   {
+    "kind": "annual",
+    "label": "Annual fee",
+    "amount": {
+     "inr": 25,
+     "currency": "INR",
+     "amount": 25
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "card-year",
+     "count": 1
+    },
+    "waiver": {
+     "condition": "Issuance, reissuance and annual maintenance free for Basic Savings Account (BSBDA) holders. Premium Accounts: nil reissuance and annual maintenance charges. Fees are inclusive of GST/CESS.",
+     "spendThresholdInr": null,
+     "periodMonths": 12
+    }
+   }
+  ],
+  "interest": null,
+  "rewards": null,
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://ippbonline.bank.in/web/ippb/virtual-debit-card",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": null,
+   "feeSchedule": null,
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "Virtual-only card (variant RuPay Classic), generated in the IPPB Mobile Banking app by customers with transaction rights; one card per account type (savings and current). Online/e-commerce use within India only; no ATM cash or POS use, so contactless=false. Online use starts 24 hours after activation. Daily limit: product page says default Rs 50,000, adjustable in app from Rs 1 up to Rs 1,00,000 per card; FAQ page still says max Rs 50,000 per day per card (site inconsistency). Reissuance fee: product page and Regular Savings schedule say Rs 25; FAQ says no reissuance charge (site inconsistency). Not issued to minors below 10 years. Premium Accounts advertise cashback on virtual card transactions; product page mentions RuPay offers and utility bill cashback, no fixed reward rate published. Card/kit returned for wrong address: Rs 50 + GST. tier 'entry' inferred from RuPay Classic variant. No physical, co-branded, prepaid, credit or forex card found on the official site; the IPPB QR Card is an account-access card, not a debit card (official BSBDA FAQ: 'it is not a debit card'), so it is excluded.",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ }
+]

@@ -1,0 +1,1174 @@
+[
+ {
+  "schemaVersion": "1.1",
+  "id": "nkgsb-bank-rupay-platinum-contactless-debit",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "research-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.nkgsb.bank.in/debit-card.php",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.nkgsb.bank.in/pdf/debit-card-terms-and-conditions-2026.pdf",
+     "title": null,
+     "page": null,
+     "kind": "terms",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.nkgsb.bank.in/pdf/revised-service-charges-schedule-wef-01-07-2026-rev.pdf",
+     "title": null,
+     "page": null,
+     "kind": "fee-schedule",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.nkgsb.bank.in/pdf/nkgsb-bank-rupay-platinum-debit-card-user-manual-v1-3-1.pdf",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.nkgsb.bank.in/pdf/debit-card-application-2023.pdf",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.nkgsb.bank.in/savings-deposit.php",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.nkgsb.bank.in/quick-atm.php",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://centralbank.bank.in/sites/default/files/PUBLIC%20NOTICE%20Rupay%20platinum.pdf",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.canarabank.bank.in/documents/d/guest/complimentary-airport-lounge-access-on-debit-cards",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.nkgsb.bank.in/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "RuPay Platinum Contactless Debit Card",
+   "aliases": [],
+   "issuer": {
+    "id": "nkgsb-bank",
+    "name": "NKGSB Co-operative Bank",
+    "kind": "co-op-bank",
+    "issuedInPartnershipWith": null,
+    "website": "https://www.nkgsb.bank.in/"
+   },
+   "coBrand": null,
+   "type": "debit",
+   "subtype": [],
+   "network": [
+    {
+     "scheme": "RuPay",
+     "variant": null
+    }
+   ],
+   "tier": "mid",
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": true,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [
+   {
+    "kind": "joining",
+    "label": "Joining fee",
+    "amount": {
+     "inr": 0,
+     "currency": "INR",
+     "amount": 0
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "one-time",
+     "count": 1
+    },
+    "waiver": null
+   },
+   {
+    "kind": "annual",
+    "label": "Annual fee",
+    "amount": {
+     "inr": 150,
+     "currency": "INR",
+     "amount": 150
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "card-year",
+     "count": 1
+    },
+    "waiver": {
+     "condition": "Primary card free for the first year; Rs.150 plus GST per year from the second year",
+     "spendThresholdInr": 150,
+     "periodMonths": 12
+    }
+   }
+  ],
+  "interest": null,
+  "rewards": {
+   "program": null,
+   "currency": "none",
+   "baseRate": null,
+   "accelerated": [],
+   "excludedCategories": [],
+   "milestones": [],
+   "welcome": null,
+   "redemption": [],
+   "expiryMonths": null,
+   "monthlyCap": null
+  },
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://www.nkgsb.bank.in/debit-card.php",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": "https://www.nkgsb.bank.in/pdf/debit-card-terms-and-conditions-2026.pdf",
+   "feeSchedule": "https://www.nkgsb.bank.in/pdf/revised-service-charges-schedule-wef-01-07-2026-rev.pdf",
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "BIN 817493. Default card on savings accounts ('Free Rupay Platinum Contactless Debit Card No AMC for 1st Year' on savings-deposit.php); the only variant offered on the 2023 application form. Fees re-checked 2026-12-09: schedule w.e.f. 01.07.2026 item 26 (first year free, Rs.150 plus GST from second year, add-on or duplicate Rs.150 plus GST); 2026 T&C section 12 and manual v1.3 agree. Limits: ATM Rs.20,000/day, POS+ECOM Rs.1,00,000/day, contactless POS Rs.10,000/day including Rs.5,000 per transaction without PIN (domestic only). PIN mailer Rs.25 plus taxes per manual v1.3; Green PIN free. Petrol pump and IRCTC surcharge 2.50%. Lounge 0: no NKGSB document names any lounge benefit, and NPCI circular NPCI/2025-26/RuPay/045 (15.12.2025) ended lounge access on RuPay Platinum debit cards from 01.04.2026 (read on Central Bank of India and Canara Bank notices). Rewards none: RuPay network offers only. Complimentary accidental insurance per NPCI terms (2026 T&C section 18).",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ },
+ {
+  "schemaVersion": "1.1",
+  "id": "nkgsb-bank-rupay-platinum-debit",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "research-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.nkgsb.bank.in/debit-card.php",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.nkgsb.bank.in/pdf/debit-card-terms-and-conditions-2026.pdf",
+     "title": null,
+     "page": null,
+     "kind": "terms",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.nkgsb.bank.in/pdf/revised-service-charges-schedule-wef-01-07-2026-rev.pdf",
+     "title": null,
+     "page": null,
+     "kind": "fee-schedule",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.nkgsb.bank.in/pdf/nkgsb-bank-rupay-platinum-debit-card-user-manual-v1-3-1.pdf",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.nkgsb.bank.in/pdf/debit-card-application-2023.pdf",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.nkgsb.bank.in/quick-atm.php",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://centralbank.bank.in/sites/default/files/PUBLIC%20NOTICE%20Rupay%20platinum.pdf",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.canarabank.bank.in/documents/d/guest/complimentary-airport-lounge-access-on-debit-cards",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.nkgsb.bank.in/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "RuPay Platinum Debit Card",
+   "aliases": [],
+   "issuer": {
+    "id": "nkgsb-bank",
+    "name": "NKGSB Co-operative Bank",
+    "kind": "co-op-bank",
+    "issuedInPartnershipWith": null,
+    "website": "https://www.nkgsb.bank.in/"
+   },
+   "coBrand": null,
+   "type": "debit",
+   "subtype": [],
+   "network": [
+    {
+     "scheme": "RuPay",
+     "variant": null
+    }
+   ],
+   "tier": "mid",
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": null,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [
+   {
+    "kind": "joining",
+    "label": "Joining fee",
+    "amount": {
+     "inr": 0,
+     "currency": "INR",
+     "amount": 0
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "one-time",
+     "count": 1
+    },
+    "waiver": null
+   },
+   {
+    "kind": "annual",
+    "label": "Annual fee",
+    "amount": {
+     "inr": 125,
+     "currency": "INR",
+     "amount": 125
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "card-year",
+     "count": 1
+    },
+    "waiver": {
+     "condition": "Primary card free for the first year; Rs.125 plus GST per year from the second year",
+     "spendThresholdInr": 125,
+     "periodMonths": 12
+    }
+   }
+  ],
+  "interest": null,
+  "rewards": {
+   "program": null,
+   "currency": "none",
+   "baseRate": null,
+   "accelerated": [],
+   "excludedCategories": [],
+   "milestones": [],
+   "welcome": null,
+   "redemption": [],
+   "expiryMonths": null,
+   "monthlyCap": null
+  },
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://www.nkgsb.bank.in/debit-card.php",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": "https://www.nkgsb.bank.in/pdf/debit-card-terms-and-conditions-2026.pdf",
+   "feeSchedule": "https://www.nkgsb.bank.in/pdf/revised-service-charges-schedule-wef-01-07-2026-rev.pdf",
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "BIN 608113. Domestic card. Fees re-checked 2026-12-09: schedule w.e.f. 01.07.2026 item 25 (first year free, Rs.125 plus GST from second year, add-on or duplicate Rs.125 plus GST); 2026 T&C section 12 says 'RuPay Debit Card: Rs. 125 per year (exclusive of applicable tax)'. Limits per 2026 T&C: ATM Rs.20,000/day, POS+ECOM Rs.1,00,000/day (quick-atm.php still says Rs.15,000/day ATM). Printed PIN mailer Rs.25 plus taxes per manual v1.3; Green PIN free per the 2023 application form. Lounge 0: no NKGSB document names any lounge benefit, and NPCI circular NPCI/2025-26/RuPay/045 (15.12.2025) ended airport and railway lounge access on RuPay Platinum debit cards from 01.04.2026 (read on Central Bank of India and Canara Bank notices). Rewards none: no bank reward programme for card spend; RuPay network offers only; the QuickMobil scratch-card loyalty points come from app activity, not card spend. Complimentary accidental insurance per NPCI terms (2026 T&C section 18). Contactless left null: not stated, though the T&C and manual give contactless limits only for the Contactless (817493) and International (652353) variants, which suggests this card has none [LIKELY]. Status caveat: the 2023 application form offers only the Contactless variant, so new issuance of 608113 may have stopped; it is still priced in the 01.07.2026 schedule and listed in the 2026 T&C limits table.",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ },
+ {
+  "schemaVersion": "1.1",
+  "id": "nkgsb-bank-rupay-platinum-international-debit",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "research-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.nkgsb.bank.in/debit-card.php",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.nkgsb.bank.in/pdf/debit-card-terms-and-conditions-2026.pdf",
+     "title": null,
+     "page": null,
+     "kind": "terms",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.nkgsb.bank.in/pdf/revised-service-charges-schedule-wef-01-07-2026-rev.pdf",
+     "title": null,
+     "page": null,
+     "kind": "fee-schedule",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.nkgsb.bank.in/pdf/nkgsb-bank-rupay-platinum-debit-card-user-manual-v1-3-1.pdf",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.nkgsb.bank.in/quick-atm.php",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://centralbank.bank.in/sites/default/files/PUBLIC%20NOTICE%20Rupay%20platinum.pdf",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.canarabank.bank.in/documents/d/guest/complimentary-airport-lounge-access-on-debit-cards",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.nkgsb.bank.in/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "RuPay Platinum International Debit Card",
+   "aliases": [],
+   "issuer": {
+    "id": "nkgsb-bank",
+    "name": "NKGSB Co-operative Bank",
+    "kind": "co-op-bank",
+    "issuedInPartnershipWith": null,
+    "website": "https://www.nkgsb.bank.in/"
+   },
+   "coBrand": null,
+   "type": "debit",
+   "subtype": [],
+   "network": [
+    {
+     "scheme": "RuPay",
+     "variant": null
+    }
+   ],
+   "tier": "mid",
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": true,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [
+   {
+    "kind": "joining",
+    "label": "Joining fee",
+    "amount": {
+     "inr": 0,
+     "currency": "INR",
+     "amount": 0
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "one-time",
+     "count": 1
+    },
+    "waiver": null
+   },
+   {
+    "kind": "annual",
+    "label": "Annual fee",
+    "amount": {
+     "inr": 250,
+     "currency": "INR",
+     "amount": 250
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "card-year",
+     "count": 1
+    },
+    "waiver": {
+     "condition": "Primary card free for the first year; Rs.250 plus GST per year from the second year",
+     "spendThresholdInr": 250,
+     "periodMonths": 12
+    }
+   }
+  ],
+  "interest": null,
+  "rewards": {
+   "program": null,
+   "currency": "none",
+   "baseRate": null,
+   "accelerated": [],
+   "excludedCategories": [],
+   "milestones": [],
+   "welcome": null,
+   "redemption": [],
+   "expiryMonths": null,
+   "monthlyCap": null
+  },
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://www.nkgsb.bank.in/debit-card.php",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": "https://www.nkgsb.bank.in/pdf/debit-card-terms-and-conditions-2026.pdf",
+   "feeSchedule": "https://www.nkgsb.bank.in/pdf/revised-service-charges-schedule-wef-01-07-2026-rev.pdf",
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "BIN 652353. Usable in India and abroad. Fees re-checked 2026-12-09: schedule w.e.f. 01.07.2026 item 28 (first year free, Rs.250 plus GST from second year; add-on, duplicate, additional card and card replacement Rs.250 plus GST; printed PIN mailer Rs.50 plus GST); 2026 T&C section 12 and manual v1.3 agree on Rs.250 (manual lists PIN mailer at Rs.25). Limits: ATM Rs.25,000/day, POS+ECOM Rs.1,00,000/day, contactless POS Rs.10,000/day (Rs.5,000 without PIN), domestic only; contactless not available at international POS. No forex markup percentage published; the 2026 T&C only mention a currency rate fluctuation charge. Petrol pump and IRCTC surcharge 2.50%. Lounge 0: no NKGSB document names any lounge benefit, and NPCI circular NPCI/2025-26/RuPay/045 (15.12.2025) ended domestic and international lounge access on RuPay Platinum debit cards from 01.04.2026 (read on Central Bank of India and Canara Bank notices). Rewards none: RuPay network offers only. Complimentary accidental insurance per NPCI terms (2026 T&C section 18).",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ },
+ {
+  "schemaVersion": "1.1",
+  "id": "nkgsb-bank-visa-classic-debit",
+  "meta": {
+   "status": "discontinued",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "research-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.nkgsb.bank.in/debit-card.php",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.nkgsb.bank.in/pdf/NKGSB-Bank-VISA-Classic-Debit-card-user-manual.pdf",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.nkgsb.bank.in/pdf/visa-debit-card-charges.pdf",
+     "title": null,
+     "page": null,
+     "kind": "fee-schedule",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.nkgsb.bank.in/pdf/add-on-debit-card-application.pdf",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.nkgsb.bank.in/pdf/debit-card-application.pdf",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.nkgsb.bank.in/pdf/debit-card-terms-and-conditions-2026.pdf",
+     "title": null,
+     "page": null,
+     "kind": "terms",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.nkgsb.bank.in/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "Visa Classic Debit Card",
+   "aliases": [],
+   "issuer": {
+    "id": "nkgsb-bank",
+    "name": "NKGSB Co-operative Bank",
+    "kind": "co-op-bank",
+    "issuedInPartnershipWith": null,
+    "website": "https://www.nkgsb.bank.in/"
+   },
+   "coBrand": null,
+   "type": "debit",
+   "subtype": [],
+   "network": [
+    {
+     "scheme": "Visa",
+     "variant": null
+    }
+   ],
+   "tier": "entry",
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": null,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [
+   {
+    "kind": "joining",
+    "label": "Joining fee",
+    "amount": {
+     "inr": 0,
+     "currency": "INR",
+     "amount": 0
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "one-time",
+     "count": 1
+    },
+    "waiver": null
+   },
+   {
+    "kind": "annual",
+    "label": "Annual fee",
+    "amount": {
+     "inr": 125,
+     "currency": "INR",
+     "amount": 125
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "card-year",
+     "count": 1
+    },
+    "waiver": {
+     "condition": "Issuance free; Rs.125 plus taxes per year from the second year (2020 user manual)",
+     "spendThresholdInr": 125,
+     "periodMonths": 12
+    }
+   },
+   {
+    "kind": "forex-markup",
+    "label": "Foreign currency markup",
+    "pct": 3,
+    "gstExtra": true,
+    "frequency": {
+     "per": "transaction",
+     "count": 1
+    }
+   }
+  ],
+  "interest": null,
+  "rewards": {
+   "program": null,
+   "currency": "none",
+   "baseRate": null,
+   "accelerated": [],
+   "excludedCategories": [],
+   "milestones": [],
+   "welcome": null,
+   "redemption": [],
+   "expiryMonths": null,
+   "monthlyCap": null
+  },
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://www.nkgsb.bank.in/debit-card.php",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": "https://www.nkgsb.bank.in/pdf/debit-card-terms-and-conditions-2026.pdf",
+   "feeSchedule": "https://www.nkgsb.bank.in/pdf/visa-debit-card-charges.pdf",
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "Discontinued for new issuance: the 2026 Debit Card T&C (section 2.1) say 'Bank will issue RuPay debit card only', and Visa is absent from the 01.07.2026 schedule and the 2023 application form. The debit-card page still links the Visa Classic user manual, so existing cards may be serviced until expiry. Annual fee: the newest Visa document, the user manual (PDF dated 2020-01-28), says Rs.125 plus taxes from the second year; the older visa-debit-card-charges.pdf (2017-07-25) and the undated old application forms say Rs.99 p.a. including taxes. No current (2026) fee is published. Limits per manual: ATM Rs.15,000/day, POS+ECOM Rs.50,000/day. International: 3% currency conversion charge; ATM abroad Rs.120 per withdrawal, Rs.25 per balance enquiry. PIN replacement Rs.25 plus taxes. Rewards none: Visa network offers only. No lounge benefit is mentioned in any NKGSB Visa document.",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ },
+ {
+  "schemaVersion": "1.1",
+  "id": "nkgsb-bank-visa-platinum-debit",
+  "meta": {
+   "status": "discontinued",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "research-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.nkgsb.bank.in/debit-card.php",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.nkgsb.bank.in/pdf/NKGSB-Bank-VISA-Platinum-Debit-card-user-manual.pdf",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.nkgsb.bank.in/pdf/visa-debit-card-charges.pdf",
+     "title": null,
+     "page": null,
+     "kind": "fee-schedule",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.nkgsb.bank.in/pdf/add-on-debit-card-application.pdf",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.nkgsb.bank.in/pdf/debit-card-application.pdf",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.nkgsb.bank.in/pdf/debit-card-terms-and-conditions-2026.pdf",
+     "title": null,
+     "page": null,
+     "kind": "terms",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.nkgsb.bank.in/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "Visa Platinum Debit Card",
+   "aliases": [],
+   "issuer": {
+    "id": "nkgsb-bank",
+    "name": "NKGSB Co-operative Bank",
+    "kind": "co-op-bank",
+    "issuedInPartnershipWith": null,
+    "website": "https://www.nkgsb.bank.in/"
+   },
+   "coBrand": null,
+   "type": "debit",
+   "subtype": [],
+   "network": [
+    {
+     "scheme": "Visa",
+     "variant": null
+    }
+   ],
+   "tier": "mid",
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": null,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [
+   {
+    "kind": "joining",
+    "label": "Joining fee",
+    "amount": {
+     "inr": 0,
+     "currency": "INR",
+     "amount": 0
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "one-time",
+     "count": 1
+    },
+    "waiver": null
+   },
+   {
+    "kind": "annual",
+    "label": "Annual fee",
+    "amount": {
+     "inr": 150,
+     "currency": "INR",
+     "amount": 150
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "card-year",
+     "count": 1
+    },
+    "waiver": {
+     "condition": "Issuance free; Rs.150 plus taxes per year from the second year (2020 user manual)",
+     "spendThresholdInr": 150,
+     "periodMonths": 12
+    }
+   },
+   {
+    "kind": "forex-markup",
+    "label": "Foreign currency markup",
+    "pct": 3,
+    "gstExtra": true,
+    "frequency": {
+     "per": "transaction",
+     "count": 1
+    }
+   }
+  ],
+  "interest": null,
+  "rewards": {
+   "program": null,
+   "currency": "none",
+   "baseRate": null,
+   "accelerated": [],
+   "excludedCategories": [],
+   "milestones": [],
+   "welcome": null,
+   "redemption": [],
+   "expiryMonths": null,
+   "monthlyCap": null
+  },
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://www.nkgsb.bank.in/debit-card.php",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": "https://www.nkgsb.bank.in/pdf/debit-card-terms-and-conditions-2026.pdf",
+   "feeSchedule": "https://www.nkgsb.bank.in/pdf/visa-debit-card-charges.pdf",
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "Discontinued for new issuance: the 2026 Debit Card T&C (section 2.1) say 'Bank will issue RuPay debit card only', and Visa is absent from the 01.07.2026 schedule and the 2023 application form. The debit-card page still links the Visa Platinum user manual, so existing cards may be serviced until expiry. Annual fee: the newest Visa document, the user manual (PDF dated 2020-01-28), says Rs.150 plus taxes from the second year; the older visa-debit-card-charges.pdf (2017-07-25) and the undated old application forms say Rs.199 p.a. including taxes. No current (2026) fee is published. Limits per manual: ATM Rs.20,000/day, POS+ECOM Rs.1,00,000/day. International: 3% currency conversion charge; ATM abroad Rs.120 per withdrawal, Rs.25 per balance enquiry. PIN replacement Rs.25 plus taxes. Rewards none: Visa network offers only. Lounge access is not mentioned in any NKGSB Visa document, so it is left unknown.",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ }
+]

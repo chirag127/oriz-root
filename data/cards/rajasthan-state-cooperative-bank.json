@@ -1,0 +1,305 @@
+[
+ {
+  "schemaVersion": "1.1",
+  "id": "rajasthan-state-cooperative-bank-rupay-debit-card",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "verifier-agent",
+   "confidence": "medium",
+   "sources": [
+    {
+     "url": "https://rscb.bank.in/bank-accounts/savings-account",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://rscb.bank.in/bank-accounts/current-account",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://rscb.bank.in/rscb-services/atm-services",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://rscb.bank.in/Content/pdf/RFPFIG202616032026.pdf",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://rscb.bank.in/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "RuPay Debit Card",
+   "aliases": [],
+   "issuer": {
+    "id": "rajasthan-state-cooperative-bank",
+    "name": "The Rajasthan State Co-operative Bank Ltd. (RSCB / RStC Bank)",
+    "kind": "co-op-bank",
+    "issuedInPartnershipWith": null,
+    "website": "https://rscb.bank.in/"
+   },
+   "coBrand": null,
+   "type": "debit",
+   "subtype": [],
+   "network": [
+    {
+     "scheme": "RuPay",
+     "variant": null
+    }
+   ],
+   "tier": null,
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": null,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [],
+  "interest": null,
+  "rewards": null,
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://rscb.bank.in/bank-accounts/savings-account",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": null,
+   "feeSchedule": null,
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "[VERIFIED] The savings account page lists 'Debit Card: Rupay Debit Card, Daily withdrawal / Purchase limit of Rs. 40,000 /-' and 'Physical debit card' among its features. The current account page does not state this limit. Both pages carry a 'Fee details of RuPay Debit Card (GST extra)' table inside a charges schedule headed 'Charges effective from 1.8.2008'. At the bank's own ATMs, the first 5 transactions a month (financial or non-financial) are free; from the 6th, a cash withdrawal costs Rs. 17 and a balance enquiry or mini statement Rs. 9. At other banks' ATMs, the first 3 are free; from the 4th, the same Rs. 17 and Rs. 9 apply. Because of the 2008 heading, it is not confirmed that these ATM charges still apply. Card hot listing: 1800-180-1999. No variant (Classic, Platinum or Select) is published, and no issuance, annual or replacement fee, contactless, lounge or insurance detail. [VERIFIED] RSCB RFP No. RSCB/EDP/FIG/2025-26/01 dated 16.03.2026 says debit and RuPay card transactions work at bank BC (agent) locations with the ATM PIN. The ATM services page gives no card details. The district central co-operative banks (DCCBs) are separate banks and are not covered by this record.",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ },
+ {
+  "schemaVersion": "1.1",
+  "id": "rajasthan-state-cooperative-bank-rupay-kisan-debit-card",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "verifier-agent",
+   "confidence": "medium",
+   "sources": [
+    {
+     "url": "https://rscb.bank.in/card-rural/Kisan-Credit-Card",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://rscb.bank.in/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "Kisan Credit Card (RuPay Kisan Debit Card)",
+   "aliases": [],
+   "issuer": {
+    "id": "rajasthan-state-cooperative-bank",
+    "name": "The Rajasthan State Co-operative Bank Ltd. (RSCB / RStC Bank)",
+    "kind": "co-op-bank",
+    "issuedInPartnershipWith": null,
+    "website": "https://rscb.bank.in/"
+   },
+   "coBrand": null,
+   "type": "debit",
+   "subtype": [],
+   "network": [
+    {
+     "scheme": "RuPay",
+     "variant": null
+    }
+   ],
+   "tier": null,
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": null,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [],
+  "interest": null,
+  "rewards": null,
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://rscb.bank.in/card-rural/Kisan-Credit-Card",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": null,
+   "feeSchedule": null,
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "[VERIFIED] The product page is titled 'Kisan Credit Card (Rupay Kisan Debit Card)'. It lists Card Limit 'Upto Rs. 3 lakhs', Flexible Tenure 'Upto 1 Year', Cover for Crops 'Crop Insurance PMFBY' and Coverage 'Accidental insurance upto Rs. 1 Lakh'. It ends: 'For more information please contact to nearest DCCB Bank or Branch.' No fees, interest rate, eligibility or variant are published. The record is typed debit because the bank calls it a RuPay Kisan Debit Card. [LIKELY] The card draws on the farmer's KCC loan account, but the page does not say so. upiOnRupayCredit is null because the page does not say. Card hot listing: 1800-180-1999.",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ }
+]

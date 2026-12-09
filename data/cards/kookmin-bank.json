@@ -1,0 +1,196 @@
+[
+ {
+  "schemaVersion": "1.1",
+  "id": "kookmin-bank-debit-card",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "verifier-agent",
+   "confidence": "medium",
+   "sources": [
+    {
+     "url": "https://kbstar.bank.in/ind/main",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://kbstar.bank.in/ind/customer/fees",
+     "title": null,
+     "page": null,
+     "kind": "fee-schedule",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://kbstar.bank.in/chunk-2d0d9fd3.a87fb929.js",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://kbstar.bank.in/app.a87fb929.js",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "KB Kookmin Bank Debit Card",
+   "aliases": [],
+   "issuer": {
+    "id": "kookmin-bank",
+    "name": "KB Kookmin Bank (India branches)",
+    "kind": "foreign-bank",
+    "issuedInPartnershipWith": null,
+    "website": "https://kbstar.bank.in/ind/main"
+   },
+   "coBrand": null,
+   "type": "debit",
+   "subtype": [
+    "lifetime-free"
+   ],
+   "network": [],
+   "tier": null,
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": null,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [
+   {
+    "kind": "joining",
+    "label": "Joining fee",
+    "amount": {
+     "inr": 0,
+     "currency": "INR",
+     "amount": 0
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "one-time",
+     "count": 1
+    },
+    "waiver": null
+   },
+   {
+    "kind": "annual",
+    "label": "Annual fee",
+    "amount": {
+     "inr": 0,
+     "currency": "INR",
+     "amount": 0
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "card-year",
+     "count": 1
+    },
+    "waiver": null
+   }
+  ],
+  "interest": null,
+  "rewards": {
+   "program": null,
+   "currency": "none",
+   "baseRate": null,
+   "accelerated": [],
+   "excludedCategories": [],
+   "milestones": [],
+   "welcome": null,
+   "redemption": [],
+   "expiryMonths": null,
+   "monthlyCap": null
+  },
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://kbstar.bank.in/ind/customer/fees",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": null,
+   "feeSchedule": "https://kbstar.bank.in/ind/customer/fees",
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "Re-checked 2026-12-09 [VERIFIED] against the routed India fee page (route 'fees', name 'feesIND', chunk-2d0d9fd3, 'Effective Date : 4th February 2025', GST exclusive): Issuance of Debit Card Nil, Re-issuance INR 200, Annual Fee of Debit Card Nil, Debit Card transaction Nil. This is the generic debit card for Savings and Current account holders. The India site is a Vue single-page app with no card product page, card listing or MITC. Internet banking lets users change debit card limits for KB ATM, Other ATM and POS/ONLINE in units of INR 1,000. The bundle also has a 'report lost cash/debit card' route. The bundle names no card network (no RuPay or Mastercard strings; the only 'Visa' strings refer to travel visas), so networks is empty. No rewards, lounge access or co-brand cards are offered or mentioned. International use is unknown: an older fee table (module 8977) lists 'International ATM Usage: Not applicable' under its ATM rows, but no route uses that module, so it is not current evidence [GUESS]. India branches: Gurugram, Chennai and Pune [LIKELY, from KB Financial Group and news reports].",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ }
+]

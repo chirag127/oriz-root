@@ -1,0 +1,204 @@
+[
+ {
+  "schemaVersion": "1.1",
+  "id": "csc-egov-cscpay-rupay-prepaid",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "verifier-agent",
+   "confidence": "medium",
+   "sources": [
+    {
+     "url": "https://www.cscpay.in/",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.cscpay.in/privacy",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.cscpay.in/assets/SelfRegistrationPage-D9o2Rkz7.js",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.cscpay.in/assets/VerifiedByDmDc-C7r0uXFr.js",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://play.google.com/store/apps/details?id=com.card91.mobile.customerapp.new_flow_cust_app.cscapp&hl=en",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://cards.com.in/in/prepaid-cards/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://rbidocs.rbi.org.in/rdocs/Publications/PDFs/ATH190315ENTPSP.PDF",
+     "title": null,
+     "page": null,
+     "kind": "rbi",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "CSCPay RuPay Prepaid Card",
+   "aliases": [],
+   "issuer": {
+    "id": "csc-egov",
+    "name": "CSC e-Governance Services India Limited",
+    "kind": "ppi-issuer",
+    "issuedInPartnershipWith": null
+   },
+   "coBrand": null,
+   "type": "prepaid",
+   "subtype": [],
+   "network": [
+    {
+     "scheme": "RuPay",
+     "variant": null
+    }
+   ],
+   "tier": null,
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": null,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [
+   {
+    "kind": "joining",
+    "label": "Joining fee",
+    "amount": {
+     "inr": 149,
+     "currency": "INR",
+     "amount": 149
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "one-time",
+     "count": 1
+    },
+    "waiver": null
+   }
+  ],
+  "interest": null,
+  "rewards": {
+   "program": null,
+   "currency": "none",
+   "baseRate": null,
+   "accelerated": [],
+   "excludedCategories": [],
+   "milestones": [],
+   "welcome": null,
+   "redemption": [],
+   "expiryMonths": null,
+   "monthlyCap": null
+  },
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://www.cscpay.in/",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": null,
+   "feeSchedule": null,
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "Issued under CSC's RBI PPI authorisation for 'CSCPay' (authorised 23 June 2025 per cards.com.in listing and Sonar citing the RBI authorisation list; RBI PDF itself could not be read, bot challenge) [LIKELY]. Network RuPay and issuance fee: the official cscpay.in onboarding screens say 'a deduction of Amount Rs. 149/- will be processed ... as the fee for issuing your personalised RuPay Prepaid Card' and that the card is dispatched to the Aadhaar-registered address [VERIFIED in site JS bundle, not in a published fee schedule or MITC]. Fee is deducted from the CSC DSP Wallet; onboarding is through CSC VLE/agent, district-manager-verified, employee and self-registration flows with PAN, mobile OTP, Aadhaar biometric eKYC and eSign. Google Play listing (developer CSC e-Governance Services India Limited, app built on Card91 platform per package id, updated 1 Jul 2026) describes prepaid wallet, prepaid card and NCMC Transit card in one app; UPI Scan and Pay 'coming soon' [VERIFIED]. Whether NCMC is the same card or a separate variant is not stated; contactless left null for that reason. No published MITC, annual fee, load limits, reload or ATM charges found. Support: support@cscpay.in. No forex, gift or co-brand cards found.",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ }
+]

@@ -1,0 +1,186 @@
+[
+ {
+  "schemaVersion": "1.1",
+  "id": "transcorp-junio-card",
+  "meta": {
+   "status": "unknown",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "verifier-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://blog.junio.in/junio-receives-final-rbi-ppi-authorisation/",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://blog.junio.in/junio-cashback-how-it-works-teach-saving/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://blog.junio.in/how-a-prepaid-card-works-explained-to-a-10-year-old/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://junio.in/fees-and-charges",
+     "title": null,
+     "page": null,
+     "kind": "fee-schedule",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://junio.in/terms",
+     "title": null,
+     "page": null,
+     "kind": "terms",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "Junio Card (legacy Junio prepaid RuPay card)",
+   "aliases": [],
+   "issuer": {
+    "id": "junio-payments",
+    "name": "Transcorp International Limited",
+    "kind": "ppi-issuer",
+    "issuedInPartnershipWith": null
+   },
+   "coBrand": {
+    "partner": "Junio (Junio Payments Private Limited, a subsidiary of Firstpay Technologies Private Limited)",
+    "category": "fintech"
+   },
+   "type": "prepaid",
+   "subtype": [],
+   "network": [
+    {
+     "scheme": "RuPay",
+     "variant": null
+    }
+   ],
+   "tier": "entry",
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": null,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [],
+  "interest": null,
+  "rewards": {
+   "program": null,
+   "currency": "cashback",
+   "baseRate": {
+    "category": "all",
+    "merchants": [],
+    "mcc": [],
+    "units": null,
+    "perSpendInr": null,
+    "effectivePct": 1.5,
+    "cap": null,
+    "notes": "Up to 1.5% cashback on eligible spends, credited to the app"
+   },
+   "accelerated": [],
+   "excludedCategories": [],
+   "milestones": [],
+   "welcome": null,
+   "redemption": [],
+   "expiryMonths": null,
+   "monthlyCap": null
+  },
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://blog.junio.in/junio-receives-final-rbi-ppi-authorisation/",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": "https://junio.in/terms",
+   "feeSchedule": "https://junio.in/fees-and-charges",
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "Not issued by Junio Payments. Junio blog footer [VERIFIED]: 'The Junio Card is a prepaid payment instrument issued by Transcorp International Limited'; it is a RuPay card with up to 1.5% cashback on eligible spends. Junio's RBI PPI post (27 May 2026, updated 8 Dec 2026) [VERIFIED]: the new Junio UPI wallet app 'doesn't include a physical card'; cards may return later, issued by Junio itself, with no timeline; balances on the older Junio Card stay in the Junio Card app. Whether the legacy card still accepts new sign-ups or spends is not stated, so status is unknown. The old junio.in/card-charges page now 301-redirects to /fees-and-charges, which lists wallet charges only. Search snippets of the old page (₹0 annual fee, free virtual card, ₹99 physical card, NCMC card up to ₹149, NCMC sticker up to ₹249, ATM per Transcorp PPI policy) and Play Store title 'NCMC card for students' could not be confirmed on a live official page, so fee and contactless fields are null [LIKELY historical]. Parents could block ATM and international categories in the app [VERIFIED, blog troubleshooting post]. Deduplicate with any Transcorp International record.",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ }
+]

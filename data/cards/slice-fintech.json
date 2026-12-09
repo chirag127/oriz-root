@@ -1,0 +1,505 @@
+[
+ {
+  "schemaVersion": "1.1",
+  "id": "slice-savings-account-debit-card",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "research-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://slice.bank.in/rates-and-pricing",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://slice.bank.in/terms-of-services",
+     "title": null,
+     "page": null,
+     "kind": "terms",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://slice.bank.in/documents/imp/schedule-of-charges-savings-and-current-account-effective-oct-2026.pdf",
+     "title": null,
+     "page": null,
+     "kind": "fee-schedule",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://slice.bank.in/documents/imp/limits.pdf",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://slice.bank.in/product-information",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://slice.bank.in/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "slice Debit Card (linked to slice savings / current account)",
+   "aliases": [],
+   "issuer": {
+    "id": "slice-fintech",
+    "name": "slice small finance bank limited (formerly North East Small Finance Bank)",
+    "kind": "small-finance-bank",
+    "issuedInPartnershipWith": "slice-small-finance-bank",
+    "website": "https://slice.bank.in/"
+   },
+   "coBrand": null,
+   "type": "debit",
+   "subtype": [
+    "lifetime-free"
+   ],
+   "network": [
+    {
+     "scheme": "RuPay",
+     "variant": null
+    }
+   ],
+   "tier": null,
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": true,
+   "ncmc": null,
+   "upiLinkable": false,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [
+   {
+    "kind": "joining",
+    "label": "Joining fee",
+    "amount": {
+     "inr": 0,
+     "currency": "INR",
+     "amount": 0
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "one-time",
+     "count": 1
+    },
+    "waiver": null
+   },
+   {
+    "kind": "annual",
+    "label": "Annual fee",
+    "amount": {
+     "inr": 0,
+     "currency": "INR",
+     "amount": 0
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "card-year",
+     "count": 1
+    },
+    "waiver": {
+     "condition": "Virtual card issuance free; annual maintenance 'No charges' for the digital savings account. Physical card optional at Rs 300 (re-issuance Rs 300).",
+     "spendThresholdInr": 300,
+     "periodMonths": 12
+    }
+   }
+  ],
+  "interest": null,
+  "rewards": {
+   "program": null,
+   "currency": "none",
+   "baseRate": null,
+   "accelerated": [],
+   "excludedCategories": [],
+   "milestones": [],
+   "welcome": null,
+   "redemption": [],
+   "expiryMonths": null,
+   "monthlyCap": null
+  },
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://slice.bank.in/rates-and-pricing",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": "https://slice.bank.in/terms-of-services",
+   "feeSchedule": "https://slice.bank.in/documents/imp/schedule-of-charges-savings-and-current-account-effective-oct-2026.pdf",
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "No named variant on any official page. Network: the debit MITC (terms-of-services Annexure VI) names 'Master Card/Visa/RuPay' generically but says insurance cover is provided through RuPay, so RuPay is LIKELY, not confirmed. Virtual card issued on savings account onboarding; physical card requested in app. Insurance: lost card liability, purchase protection, personal accident (death only); amounts not stated. Contactless up to Rs 5,000 without PIN. Limits (limits.pdf): daily 5L overall; default per-transaction 1L, max 5L for contactless/PoS/online; ATM 20k. ATM: 5 free own-ATM withdrawals/month, other banks 3 metro / 5 non-metro, then Rs 27 per withdrawal, Rs 10 non-financial; insufficient-funds decline Rs 30. Schedule of charges effective 1 Oct 2026 shows Rs 300 debit card annual charges for some branch accounts (slice rhino savings/current, TASC, SHG); layout of that PDF is garbled, so per-account fees are LIKELY only. Also issued against Digital Current Account and BSBDA accounts. No lounge access stated.",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ },
+ {
+  "schemaVersion": "1.1",
+  "id": "slice-upi-credit-card",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "research-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://slice.bank.in/credit-card",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://slice.bank.in/cc-mitc/",
+     "title": null,
+     "page": null,
+     "kind": "mitc",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://slice.bank.in/cc-terms",
+     "title": null,
+     "page": null,
+     "kind": "terms",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://slice.bank.in/rates-and-pricing",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://slice.bank.in/product-information",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://help.slice.bank.in/support/solutions/articles/84000397663-is-there-any-joining-or-annual-fee-for-the-slice-upi-credit-card-",
+     "title": null,
+     "page": null,
+     "kind": "fee-schedule",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://help.slice.bank.in/support/solutions/articles/84000399760-does-the-slice-upi-credit-card-offer-rupay-select-benefits-",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://slice.bank.in/documents/press/slice-super-card-press-release.pdf",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://slice.bank.in/documents/press/slice-super-card-faqs.pdf",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://slice.bank.in/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "slice UPI Credit Card (also marketed as slice super card)",
+   "aliases": [],
+   "issuer": {
+    "id": "slice-fintech",
+    "name": "slice small finance bank limited (formerly North East Small Finance Bank)",
+    "kind": "small-finance-bank",
+    "issuedInPartnershipWith": "slice-small-finance-bank",
+    "website": "https://slice.bank.in/"
+   },
+   "coBrand": null,
+   "type": "credit",
+   "subtype": [
+    "lifetime-free",
+    "rupay-upi"
+   ],
+   "network": [
+    {
+     "scheme": "RuPay",
+     "variant": null
+    }
+   ],
+   "tier": "entry",
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": true,
+   "ncmc": null,
+   "upiLinkable": true,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": 18,
+    "salariedMax": null,
+    "selfEmployedMin": 18,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [
+   {
+    "kind": "joining",
+    "label": "Joining fee",
+    "amount": {
+     "inr": 0,
+     "currency": "INR",
+     "amount": 0
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "one-time",
+     "count": 1
+    },
+    "waiver": null
+   },
+   {
+    "kind": "annual",
+    "label": "Annual fee",
+    "amount": {
+     "inr": 0,
+     "currency": "INR",
+     "amount": 0
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "card-year",
+     "count": 1
+    },
+    "waiver": {
+     "condition": "Lifetime free: no joining or annual fee. Card replacement fee 0. Bank reserves the right to levy a renewal fee on renewal (amount not stated).",
+     "spendThresholdInr": null,
+     "periodMonths": 12
+    }
+   },
+   {
+    "kind": "forex-markup",
+    "label": "Foreign currency markup",
+    "pct": 0,
+    "gstExtra": true,
+    "frequency": {
+     "per": "transaction",
+     "count": 1
+    }
+   }
+  ],
+  "interest": null,
+  "rewards": {
+   "program": null,
+   "currency": "cashback",
+   "baseRate": {
+    "category": "all",
+    "merchants": [],
+    "mcc": [],
+    "units": null,
+    "perSpendInr": null,
+    "effectivePct": 3,
+    "cap": null,
+    "notes": "1 monies per Rs 1 on eligible spends (card or UPI). Monies redeem as cash to the slice savings account at 1% (spends up to Rs 3,00,000), 1.5% (Rs 3,00,001 to 5,00,000), 2% (above Rs 5,00,000). Marketed as 'up to 3% cashback'."
+   },
+   "accelerated": [
+    {
+     "category": "other",
+     "merchants": [],
+     "mcc": [],
+     "units": null,
+     "perSpendInr": null,
+     "effectivePct": null,
+     "cap": null,
+     "notes": "3% redemption rate only if the cardholder keeps an average quarterly savings balance of at least Rs 5,00,000 and a monies balance of at least Rs 5,00,000 (per MITC)"
+    },
+    {
+     "category": "other",
+     "merchants": [],
+     "mcc": [],
+     "units": null,
+     "perSpendInr": null,
+     "effectivePct": null,
+     "cap": null,
+     "notes": "sparks: weekly brand offers with instant cashback; caps set per offer"
+    }
+   ],
+   "excludedCategories": [],
+   "milestones": [],
+   "welcome": null,
+   "redemption": [],
+   "expiryMonths": null,
+   "monthlyCap": null
+  },
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://slice.bank.in/credit-card",
+   "applyUrl": null,
+   "mitc": "https://slice.bank.in/cc-mitc/",
+   "kfs": null,
+   "termsAndConditions": "https://slice.bank.in/cc-terms",
+   "feeSchedule": "https://help.slice.bank.in/support/solutions/articles/84000397663-is-there-any-joining-or-annual-fee-for-the-slice-upi-credit-card-",
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "Launched 28 June 2025 (press release). Interest 42% p.a. (3.5% per month), interest-free period up to 46 days plus 3-day grace. 'slice in 3' / Pay in 3: convert spends into 3 interest-free instalments. DCC markup 0 (network rate applies). Cash advance limit up to Rs 2,00,000 subject to assessment. Bank transfer from credit limit 2.5% (min Rs 25). Surcharges excl. GST: education 1%, wallet load 1%, utility 1% above Rs 25,000/month, rent 1% above Rs 10,000/month (min Rs 10 each). Late fee slabs Rs 0 to Rs 1,300. Contactless up to Rs 5,000 without PIN. No monies on international, fuel, rent, wallet loads, education, insurance, taxes, government, gaming, EMI-converted spends. Not eligible for RuPay Select benefits (help article). Virtual card on approval; physical card on request (7-10 working days). Requires a slice digital savings account, Indian resident, not a PEP. Product information lists credit card limits up to Rs 10 lakh.",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ }
+]

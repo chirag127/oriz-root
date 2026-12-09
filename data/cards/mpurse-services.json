@@ -1,0 +1,166 @@
+[
+ {
+  "schemaVersion": "1.1",
+  "id": "mpurse-services-mpurse-prepaid-card",
+  "meta": {
+   "status": "unknown",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "research-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://mpurse.in/prepaid-cards/",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://mpurse.in/co-branded-prepaid-cards/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://mpurse.in/terms-and-conditions/",
+     "title": null,
+     "page": null,
+     "kind": "terms",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://mpurse.in/about-us/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.rbi.org.in/Scripts/PPIStatisticsView.aspx?PPIid=56",
+     "title": null,
+     "page": null,
+     "kind": "rbi",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://mpurseservices.com/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "MPurse Prepaid Card",
+   "aliases": [],
+   "issuer": {
+    "id": "mpurse-services",
+    "name": "MPurse Services Pvt. Ltd.",
+    "kind": "ppi-issuer",
+    "issuedInPartnershipWith": null,
+    "website": "https://mpurseservices.com/"
+   },
+   "coBrand": null,
+   "type": "prepaid",
+   "subtype": [],
+   "network": [],
+   "tier": null,
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": true,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": 18,
+    "salariedMax": null,
+    "selfEmployedMin": 18,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [],
+  "interest": null,
+  "rewards": null,
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://mpurse.in/prepaid-cards/",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": "https://mpurse.in/terms-and-conditions/",
+   "feeSchedule": null,
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "The official page is generic marketing only. It says the card is reloadable, physical or virtual, issued with minimum or full KYC, has NFC tap and pay, and loads by UPI, wallet or net banking. MPurse publishes no card network, fee schedule, MITC or load limits. The card artwork on the page is a mock-up with no network logo. contactless=true comes from the marketing line 'NFC-enabled contactless transactions'. minAge 18 comes from the general T&C, clauses 4.1 and 5.1. The page claims international and ATM use. The T&C describe an INR-only, India-only semi-closed wallet with cash withdrawal prohibited, so the two sources conflict. RBI entity-wise PPI statistics for October 2026 list MPurse Services Pvt. Ltd. with 0 PPI cards outstanding and 0 active, against 5,378 wallets outstanding and 806 active. June to September 2026 show the same figures, so no card appears to be in issue. A separate 'Co-branded Prepaid Cards' page offers a B2B white-label card program but names no partners and shows no live co-brand cards. The old domain mpurseservices.com redirects (301) to mpurse.in.",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ }
+]

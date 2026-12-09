@@ -1,0 +1,431 @@
+[
+ {
+  "schemaVersion": "1.1",
+  "id": "doha-bank-basic-atm-cum-debit-card",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "research-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://in.dohabank.bank.in/personal-banking/savings-account/",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "http://dohabank.co.in/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "Basic ATM-cum-Debit Card (Small Savings Account)",
+   "aliases": [],
+   "issuer": {
+    "id": "doha-bank",
+    "name": "Doha Bank Q.P.S.C. (India Branch)",
+    "kind": "foreign-bank",
+    "issuedInPartnershipWith": null,
+    "website": "http://dohabank.co.in/"
+   },
+   "coBrand": null,
+   "type": "debit",
+   "subtype": [
+    "lifetime-free"
+   ],
+   "network": [],
+   "tier": "entry",
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": null,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": 18,
+    "salariedMax": null,
+    "selfEmployedMin": 18,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [
+   {
+    "kind": "joining",
+    "label": "Joining fee",
+    "amount": {
+     "inr": 0,
+     "currency": "INR",
+     "amount": 0
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "one-time",
+     "count": 1
+    },
+    "waiver": null
+   },
+   {
+    "kind": "annual",
+    "label": "Annual fee",
+    "amount": {
+     "inr": 0,
+     "currency": "INR",
+     "amount": 0
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "card-year",
+     "count": 1
+    },
+    "waiver": null
+   }
+  ],
+  "interest": null,
+  "rewards": null,
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://in.dohabank.bank.in/personal-banking/savings-account/",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": null,
+   "feeSchedule": null,
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "Savings Account page, Doha Bank Small Savings Account section: 'Basic ATM-cum-debit card will be issued.' Service Charge: 'Basic ATM-cum-Debit card will be issued free of cost and no annual maintenance charge will be applied.' Other charges follow the regular savings account schedule. minAge 18 comes from the account rule 'can be opened by any individual above 18 years old' who lacks officially valid KYC documents. Account limits: balance at most Rs 50,000; withdrawals and transfers at most Rs 10,000 a month; credits at most Rs 1 lakh a financial year; at most 4 withdrawals a month, including ATM withdrawals at own and other banks' ATMs. Network, card branding, forex markup and rewards are not stated, so networks is empty and rewardType is null. [GUESS] It may be the same Visa card stock. Tier 'entry' is editorial.",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ },
+ {
+  "schemaVersion": "1.1",
+  "id": "doha-bank-visa-platinum-debit-card",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "research-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://in.dohabank.bank.in/personal-banking/platinum-debit-card/",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://in.dohabank.bank.in/personal-banking/savings-account/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://in.dohabank.bank.in/nri-banking/nri-accounts/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://in.dohabank.bank.in/customer-service/schedule-of-charges/",
+     "title": null,
+     "page": null,
+     "kind": "fee-schedule",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://in.dohabank.bank.in/wp-content/uploads/sites/2/Schedule-of-charges-2025.pdf",
+     "title": null,
+     "page": null,
+     "kind": "fee-schedule",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://in.dohabank.bank.in/customer-service/card-control-app-faq/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://in.dohabank.bank.in/customer-service/debit-card-activation-procedure/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://in.dohabank.bank.in/customer-service/visa-international-card-charges/",
+     "title": null,
+     "page": null,
+     "kind": "fee-schedule",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://web.archive.org/web/20260612174145/https://in.dohabank.bank.in/customer-service/visa-international-card-charges/",
+     "title": null,
+     "page": null,
+     "kind": "fee-schedule",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://in.dohabank.bank.in/page-sitemap.xml",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "http://dohabank.co.in/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "Visa Platinum Debit Card",
+   "aliases": [],
+   "issuer": {
+    "id": "doha-bank",
+    "name": "Doha Bank Q.P.S.C. (India Branch)",
+    "kind": "foreign-bank",
+    "issuedInPartnershipWith": null,
+    "website": "http://dohabank.co.in/"
+   },
+   "coBrand": null,
+   "type": "debit",
+   "subtype": [],
+   "network": [
+    {
+     "scheme": "Visa",
+     "variant": null
+    }
+   ],
+   "tier": "mid",
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": null,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [
+   {
+    "kind": "joining",
+    "label": "Joining fee",
+    "amount": {
+     "inr": 0,
+     "currency": "INR",
+     "amount": 0
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "one-time",
+     "count": 1
+    },
+    "waiver": null
+   },
+   {
+    "kind": "annual",
+    "label": "Annual fee",
+    "amount": {
+     "inr": 150,
+     "currency": "INR",
+     "amount": 150
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "card-year",
+     "count": 1
+    },
+    "waiver": {
+     "condition": "First card issue free (Tariff of Charges, prepared Jun 2025). Premium Salary Account: 'Free VISA debit card for primary account holder with annual charges waived' (Savings Account page). Waiver covers the primary holder only.",
+     "spendThresholdInr": null,
+     "periodMonths": 12
+    }
+   },
+   {
+    "kind": "forex-markup",
+    "label": "Foreign currency markup",
+    "pct": 3.5,
+    "gstExtra": true,
+    "frequency": {
+     "per": "transaction",
+     "count": 1
+    }
+   }
+  ],
+  "interest": null,
+  "rewards": {
+   "program": null,
+   "currency": "none",
+   "baseRate": null,
+   "accelerated": [],
+   "excludedCategories": [],
+   "milestones": [],
+   "welcome": null,
+   "redemption": [],
+   "expiryMonths": null,
+   "monthlyCap": null
+  },
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://in.dohabank.bank.in/personal-banking/platinum-debit-card/",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": null,
+   "feeSchedule": "https://in.dohabank.bank.in/customer-service/schedule-of-charges/",
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "Only named card product on the India site: page-sitemap.xml (lastmod 2026-12-05) lists one card product page. Issued with Savings, Salary (called 'Visa International Platinum Debit Card', with higher limits) and NRE/NRO accounts. Tariff of Charges Manual DB-IN-OP-TC-01-02 (prepared Jun 2025; still the file linked from the Schedule of Charges page on 2026-12-09; rates for non-relationship customers; GST extra): debit card annual fee Rs 150 per card; first ATM/debit card issue free; duplicate or replacement Rs 250; first add-on free; Doha Bank ATMs and any Visa ATM in India unlimited free; international ATM Rs 125 per cash withdrawal and Rs 25 per balance enquiry plus taxes; 3.5% cross-currency markup at the Visa/Mastercard wholesale rate. Conflict: the Visa International Card Charges page (live URL loops in an Imperva redirect; read from the Wayback snapshot of 2026-06-12; content undated) says Visa ATMs in India are free up to 5 transactions a month (withdrawal, balance enquiry and mini statement together), then INR 20 per withdrawal and INR 10 per enquiry or mini statement; abroad INR 120 per withdrawal and INR 25 per enquiry; and 'Only two transactions are allowed on ATM and POS per day.' The dated tariff is treated as authoritative. Tier 'mid' is an editorial classification (Visa Platinum debit, Rs 150 fee, no published lounge or rewards). No reward programme, lounge access or contactless feature is published; rewardType 'none' reflects that the product page lists only Visa merchant offers (Qatar Airways code APVISA26, Air India, Visa Dine & Save, IHG, M&G meet-and-assist, Hotels.com, Expedia, Home Centre, mostly valid to 30 or 31 Dec 2026; the Joyalukkas and Yatra offers were listed as valid till 30 Sep 2026). Card Control App FAQ: new cards work for domestic ATM/POS only until online and international use is enabled in the Doha Bank Card Control app; debit cards linked to NRO accounts are not eligible for international use. Activation page: the card is inactive on delivery and is activated by one PIN transaction at an ATM or POS in India, or by calling the international contact centre. Daily rupee limits are not published. The Current Account page mentions only an 'ATM card' facility; no separate card is named. The Salary Account page mentions 'Fx currency & prepaid Card facility through our associate', which is a third-party product, not a Doha Bank card.",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ }
+]

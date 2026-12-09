@@ -1,0 +1,194 @@
+[
+ {
+  "schemaVersion": "1.1",
+  "id": "idisha-info-labs-quick-ride-rupay-prepaid-card",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "research-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://quickride.in/qrWallet.php",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://quickride.in/qrWallet-faqs.php",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://quickride.in/qrWallet-terms-and-conditions.php",
+     "title": null,
+     "page": null,
+     "kind": "terms",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://quickride.in/qrWallet-safe-usage.php",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=12043",
+     "title": null,
+     "page": null,
+     "kind": "rbi",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "Quick Ride RuPay Prepaid Card",
+   "aliases": [],
+   "issuer": {
+    "id": "idisha-info-labs",
+    "name": "iDisha Info Labs Private Limited",
+    "kind": "ppi-issuer",
+    "issuedInPartnershipWith": null
+   },
+   "coBrand": null,
+   "type": "prepaid",
+   "subtype": [],
+   "network": [
+    {
+     "scheme": "RuPay",
+     "variant": null
+    }
+   ],
+   "tier": null,
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": null,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": 18,
+    "salariedMax": null,
+    "selfEmployedMin": 18,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [
+   {
+    "kind": "joining",
+    "label": "Joining fee",
+    "amount": {
+     "inr": 300,
+     "currency": "INR",
+     "amount": 300
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "one-time",
+     "count": 1
+    },
+    "waiver": null
+   },
+   {
+    "kind": "annual",
+    "label": "Annual fee",
+    "amount": {
+     "inr": 300,
+     "currency": "INR",
+     "amount": 300
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "card-year",
+     "count": 1
+    },
+    "waiver": null
+   }
+  ],
+  "interest": null,
+  "rewards": null,
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://quickride.in/qrWallet.php",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": "https://quickride.in/qrWallet-terms-and-conditions.php",
+   "feeSchedule": null,
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "Re-verified 2026-12-09 against the official Quick Ride pages and the RBI authorisation list. RBI row 18 (non-bank PPI issuers): iDisha Info Labs Private Limited, Bengaluru, 'Prepaid Payment Instruments known as Quick Ride Wallet', authorised 14.06.2024. The card is the wallet's RuPay card; the FAQ calls it 'a physical card linked to your Quick Ride Wallet, issued in partnership with Maximus Infowares (India) Pvt. Ltd.' (partner, not issuer; the T&C name iDisha as Issuer). Virtual card activation is permitted for Min-KYC and Full-KYC; physical card activation only for Full-KYC. All customers start on Min-KYC and upgrade in the app. Usable 'anywhere in India that accepts RuPay cards'; international use is not mentioned. Fee fields hold the base amount before GST: 'New Card Issuance: Rs 300 + GST' (stored as joiningFeeInr) and 'Annual Card Charges: Rs 300 + GST'; whether the issuance fee also applies to the virtual card is not stated. Other charges (all excl. tax): lost/duplicate card Rs 300 + GST; duplicate PIN Rs 25; wallet load 2% by credit card, 1% by debit card/UPI/net banking; Min-KYC to Full-KYC upgrade Rs 25; PPI maintenance Rs 25/month active, Rs 50/month inactive; wallet-to-bank withdrawal 3% or min Rs 10; ATM: first 5 transactions/month free, then Rs 20 (balance enquiry, mini statement, PIN change, cash withdrawal Rs 20; slip retrieval Rs 100). Limits: Min-KYC max balance Rs 10,000, 2 card txns/day; Full-KYC max balance Rs 2,00,000, 5 card txns/day, cash withdrawal 1/day up to Rs 10,000 and 5/month up to Rs 50,000. Card inactivated after 1 year of no use. Eligibility: Indian resident, at least 18. The official pages contradict each other: Full-KYC validity is 5 years in the T&C text (wallet and T&C pages) but 'Max 3 Years' in the limits tables on the FAQ and T&C pages ('Max 5 Years' in the wallet-page table); monthly fund-transfer limit is Rs 20,000 (FAQ page), Rs 1,00,000 (wallet page) or Rs 2,00,000 to registered beneficiaries (T&C page). No rewards, lounge, fuel-surcharge, forex or contactless terms are published, so those fields stay null.",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ }
+]

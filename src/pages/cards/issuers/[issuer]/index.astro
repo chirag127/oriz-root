@@ -1,0 +1,70 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import PageIntro from '../../../../components/PageIntro.astro';
+import NotAdvice from '../../../../cards/components/NotAdvice.astro';
+import ConfidenceBadge from '../../../../cards/components/ConfidenceBadge.astro';
+import { getCardsByIssuer, getIssuers } from '../../../../cards/loader';
+import { formatInr, humanize, TYPE_LABEL } from '../../../../cards/format';
+import { cardPath, issuerPath } from '../../../../cards/paths';
+import type { CardType, IssuerSummary } from '../../../../cards/types';
+import '../../../../cards/cards.css';
+
+export function getStaticPaths() {
+  return getIssuers().map(issuer => ({ params: { issuer: issuer.id }, props: { issuer } }));
+}
+
+interface Props {
+  issuer: IssuerSummary;
+}
+
+const { issuer } = Astro.props;
+const cards = getCardsByIssuer(issuer.id);
+const types: CardType[] = ['credit', 'debit', 'prepaid', 'forex', 'corporate'];
+const groups = types.map(t => ({ type: t, cards: cards.filter(c => c.identity.type === t) })).filter(g => g.cards.length > 0);
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Cards', href: '/cards/' },
+  { label: 'Issuers', href: '/cards/issuers/' },
+  { label: issuer.name, href: issuerPath(issuer.id) },
+];
+const lead = `${issuer.totalCards} cards from ${issuer.name}. ${issuer.verifiedCards} are checked by a verifier.`;
+---
+
+<BaseLayout title={`${issuer.name} cards`} description={lead} path={issuerPath(issuer.id)} breadcrumbs={crumbs}>
+  <PageIntro title={`${issuer.name} cards`} lead={lead} />
+  <dl>
+    <dt>Kind of issuer</dt>
+    <dd>{issuer.kind ? humanize(issuer.kind) : 'Not known'}</dd>
+    <dt>Official website</dt>
+    <dd>{issuer.website ? <a href={issuer.website} rel="noopener">{issuer.website}</a> : 'Not known'}</dd>
+  </dl>
+  <NotAdvice />
+  {
+    groups.map(g => (
+      <section>
+        <h2>{TYPE_LABEL[g.type]}s ({g.cards.length})</h2>
+        <table class="table cards-table-wrap">
+          <caption>{issuer.name}: {TYPE_LABEL[g.type].toLowerCase()}s</caption>
+          <thead>
+            <tr>
+              <th scope="col">Card</th>
+              <th scope="col">Joining fee</th>
+              <th scope="col">Annual fee</th>
+              <th scope="col">Data</th>
+            </tr>
+          </thead>
+          <tbody>
+            {g.cards.map(c => (
+              <tr>
+                <td data-label="Card"><a href={cardPath(c.id)}>{c.identity.name}</a></td>
+                <td data-label="Joining fee">{formatInr(c.compare['fees.joining.inr'] as number | null)}</td>
+                <td data-label="Annual fee">{formatInr(c.compare['fees.annual.inr'] as number | null)}</td>
+                <td data-label="Data"><ConfidenceBadge level={c.meta.confidence} /></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+    ))
+  }
+</BaseLayout>

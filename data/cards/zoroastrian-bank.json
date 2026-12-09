@@ -1,0 +1,181 @@
+[
+ {
+  "schemaVersion": "1.1",
+  "id": "zoroastrian-bank-rupay-debit-cum-atm-card",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "research-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.zoroastrianbank.bank.in/ATM-cards.aspx",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.zoroastrianbank.bank.in/personal-banking.aspx",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.zoroastrianbank.bank.in/news.aspx",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.zoroastrianbank.bank.in/download/Service_Charges.pdf",
+     "title": null,
+     "page": null,
+     "kind": "fee-schedule",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.zoroastrianbank.bank.in/sitemap.aspx",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://play.google.com/store/apps/details?id=com.sil.zcblimps",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "RuPay Debit cum ATM Card",
+   "aliases": [],
+   "issuer": {
+    "id": "zoroastrian-bank",
+    "name": "The Zoroastrian Co-operative Bank Ltd.",
+    "kind": "co-op-bank",
+    "issuedInPartnershipWith": null
+   },
+   "coBrand": null,
+   "type": "debit",
+   "subtype": [],
+   "network": [
+    {
+     "scheme": "RuPay",
+     "variant": null
+    }
+   ],
+   "tier": null,
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": null,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [],
+  "interest": null,
+  "rewards": {
+   "program": null,
+   "currency": "none",
+   "baseRate": null,
+   "accelerated": [],
+   "excludedCategories": [],
+   "milestones": [],
+   "welcome": null,
+   "redemption": [],
+   "expiryMonths": null,
+   "monthlyCap": null
+  },
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://www.zoroastrianbank.bank.in/ATM-cards.aspx",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": null,
+   "feeSchedule": "https://www.zoroastrianbank.bank.in/download/Service_Charges.pdf",
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "The only card the bank lists. Official Cards page (re-read 2026-12-09): a RuPay-branded Debit cum ATM Card for 24x7 cash withdrawal at any NFS-network ATM, online purchases and utility bill payments, and cashless shopping at POS terminals of merchants that show the RuPay logo. The news page says the bank is live on ECOM; the Play Store listing for the Zoro Mobile app says the bank offers RuPay Debit Cards (ATM, POS and Ecom transactions). The personal banking page mentions BANCS network access to other member banks' ATMs. The bank publishes no variant (Classic, Platinum or Select), contactless or NCMC support, limits or eligibility. The Service Charges PDF (charges exclusive of GST, w.e.f. April 01, 2022; PDF created 2026-10-21) lists no card issuance, annual or replacement fee, so fees are left null rather than 0. Section 42 of that PDF lists own-bank and other-bank ATM charges as Free, with the note 'All ATM charges have been discontinued w.e.f. 21.10.2026' (confirmed in both the layout and raw PDF text, and matching the PDF creation date). No rewards, lounge access or forex markup are published. The bank lists no credit, prepaid, forex, gift or co-brand card. The old domain zoroastrianbank.com served an expired TLS certificate on 2026-12-09; zoroastrianbank.bank.in is the live domain.",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ }
+]

@@ -1,0 +1,1103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://oriz.in/schemas/card.schema.json",
+  "title": "Oriz Indian card record",
+  "description": "One card (credit, debit, prepaid, forex or corporate) issued in India. Fixed fields drive comparison and filters; the benefits, terms and custom lists hold every remaining detail. Unknown values are null, never guessed. Draft 2026-12-09.",
+  "type": "object",
+  "required": ["schemaVersion", "id", "identity", "meta", "compare"],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.1"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "issuer-slug + card-slug, stable forever"
+    },
+    "meta": {
+      "type": "object",
+      "required": ["status", "lastVerified", "confidence", "sources"],
+      "properties": {
+        "status": {
+          "enum": ["active", "invite-only", "closed-to-new", "discontinued", "unknown"]
+        },
+        "lastVerified": {
+          "type": "string",
+          "format": "date"
+        },
+        "verifiedBy": {
+          "enum": ["research-agent", "verifier-agent", "human", null]
+        },
+        "confidence": {
+          "enum": ["high", "medium", "low"]
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/source"
+          },
+          "minItems": 1
+        },
+        "pendingChanges": {
+          "type": "array",
+          "description": "Announced changes not yet in force (RBI 30-day notice, devaluations)",
+          "items": {
+            "type": "object",
+            "properties": {
+              "effectiveOn": {
+                "type": "string",
+                "format": "date"
+              },
+              "field": {
+                "type": "string"
+              },
+              "summary": {
+                "type": "string"
+              },
+              "source": {
+                "$ref": "#/$defs/source"
+              }
+            }
+          }
+        },
+        "changelog": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "date": {
+                "type": "string",
+                "format": "date"
+              },
+              "summary": {
+                "type": "string"
+              },
+              "kind": {
+                "enum": ["devaluation", "enhancement", "fee-change", "launch", "discontinuation", "correction"]
+              }
+            }
+          }
+        }
+      }
+    },
+    "identity": {
+      "type": "object",
+      "required": ["name", "issuer", "type"],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "issuer": {
+          "type": "object",
+          "required": ["id", "name"],
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "kind": {
+              "enum": [
+                "public-bank",
+                "private-bank",
+                "foreign-bank",
+                "small-finance-bank",
+                "payments-bank",
+                "regional-rural-bank",
+                "co-op-bank",
+                "nbfc-card-company",
+                "ppi-issuer",
+                "fintech-cobrand"
+              ]
+            },
+            "website": {
+              "type": "string",
+              "format": "uri",
+              "description": ".bank.in domain where migrated (RBI/2025-26/28)"
+            },
+            "issuedInPartnershipWith": {
+              "type": ["string", "null"],
+              "description": "Bank behind a fintech card (for example OneCard -> partner bank)"
+            }
+          }
+        },
+        "coBrand": {
+          "type": ["object", "null"],
+          "properties": {
+            "partner": {
+              "type": "string"
+            },
+            "category": {
+              "enum": [
+                "airline",
+                "hotel",
+                "fuel",
+                "ecommerce",
+                "travel",
+                "telecom",
+                "retail",
+                "food",
+                "fintech",
+                "other"
+              ]
+            }
+          }
+        },
+        "type": {
+          "enum": ["credit", "debit", "prepaid", "forex", "corporate"]
+        },
+        "subtype": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "secured",
+              "fd-backed",
+              "lifetime-free",
+              "student",
+              "ncmc",
+              "gift",
+              "meal",
+              "fuel",
+              "travel",
+              "business",
+              "commercial",
+              "kids",
+              "senior",
+              "women",
+              "nri",
+              "rupay-upi",
+              "wallet-linked"
+            ]
+          }
+        },
+        "network": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "scheme": {
+                "enum": ["Visa", "Mastercard", "RuPay", "Amex", "Diners", "Discover", "JCB", "UnionPay"]
+              },
+              "variant": {
+                "type": ["string", "null"],
+                "description": "Visa Signature, Mastercard World, RuPay Select, ..."
+              }
+            }
+          }
+        },
+        "tier": {
+          "enum": ["entry", "mid", "premium", "super-premium", null]
+        },
+        "formFactor": {
+          "type": "array",
+          "items": {
+            "enum": ["physical", "virtual", "metal", "wearable", "sticker"]
+          }
+        },
+        "imageUrl": {
+          "type": ["string", "null"],
+          "format": "uri"
+        },
+        "launchedOn": {
+          "type": ["string", "null"],
+          "format": "date"
+        },
+        "discontinuedOn": {
+          "type": ["string", "null"],
+          "format": "date"
+        },
+        "replacedBy": {
+          "type": ["string", "null"],
+          "description": "id of successor card"
+        },
+        "variantOf": {
+          "type": ["string", "null"],
+          "description": "id of the parent card when this is a variant"
+        }
+      }
+    },
+    "features": {
+      "type": "object",
+      "properties": {
+        "contactless": {
+          "type": ["boolean", "null"]
+        },
+        "ncmc": {
+          "type": ["boolean", "null"]
+        },
+        "upiLinkable": {
+          "type": ["boolean", "null"],
+          "description": "RuPay credit on UPI"
+        },
+        "internationalUsage": {
+          "type": ["boolean", "null"]
+        },
+        "tokenization": {
+          "type": ["boolean", "null"]
+        },
+        "virtualCardInstant": {
+          "type": ["boolean", "null"]
+        },
+        "emiConversion": {
+          "type": ["boolean", "null"]
+        },
+        "balanceTransfer": {
+          "type": ["boolean", "null"]
+        },
+        "addOnCards": {
+          "type": ["object", "null"],
+          "properties": {
+            "allowed": {
+              "type": "boolean"
+            },
+            "max": {
+              "type": ["integer", "null"]
+            },
+            "fee": {
+              "$ref": "#/$defs/money"
+            }
+          }
+        },
+        "cardControls": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "on/off for online, intl, contactless, limits"
+        }
+      }
+    },
+    "eligibility": {
+      "type": "object",
+      "properties": {
+        "age": {
+          "type": "object",
+          "properties": {
+            "salariedMin": {
+              "type": ["integer", "null"]
+            },
+            "salariedMax": {
+              "type": ["integer", "null"]
+            },
+            "selfEmployedMin": {
+              "type": ["integer", "null"]
+            },
+            "selfEmployedMax": {
+              "type": ["integer", "null"]
+            },
+            "addOnMin": {
+              "type": ["integer", "null"]
+            }
+          }
+        },
+        "income": {
+          "type": "object",
+          "properties": {
+            "salariedPerYearInr": {
+              "type": ["number", "null"]
+            },
+            "selfEmployedPerYearInr": {
+              "type": ["number", "null"]
+            },
+            "itrRequired": {
+              "type": ["boolean", "null"]
+            }
+          }
+        },
+        "minCreditScore": {
+          "type": ["integer", "null"]
+        },
+        "residency": {
+          "type": "array",
+          "items": {
+            "enum": ["resident", "nri", "oci", "foreign-national"]
+          }
+        },
+        "employment": {
+          "type": "array",
+          "items": {
+            "enum": ["salaried", "self-employed", "student", "homemaker", "retired", "business"]
+          }
+        },
+        "relationshipRequired": {
+          "type": ["object", "null"],
+          "properties": {
+            "accountType": {
+              "type": "string"
+            },
+            "fixedDepositMinInr": {
+              "type": ["number", "null"]
+            },
+            "averageBalanceInr": {
+              "type": ["number", "null"]
+            },
+            "trv": {
+              "type": ["number", "null"],
+              "description": "total relationship value for invite cards"
+            }
+          }
+        },
+        "serviceableCities": {
+          "type": ["array", "null"],
+          "items": {
+            "type": "string"
+          }
+        },
+        "documents": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "notes": {
+          "type": ["string", "null"]
+        }
+      }
+    },
+    "limits": {
+      "type": "object",
+      "properties": {
+        "creditLimitInr": {
+          "type": "object",
+          "properties": {
+            "min": {
+              "type": ["number", "null"]
+            },
+            "max": {
+              "type": ["number", "null"]
+            }
+          }
+        },
+        "cashLimitPctOfCredit": {
+          "type": ["number", "null"]
+        },
+        "interestFreeDays": {
+          "type": "object",
+          "properties": {
+            "min": {
+              "type": ["integer", "null"]
+            },
+            "max": {
+              "type": ["integer", "null"]
+            }
+          }
+        },
+        "minimumDuePct": {
+          "type": ["number", "null"]
+        },
+        "dailyAtmInr": {
+          "type": ["number", "null"]
+        },
+        "dailyPosInr": {
+          "type": ["number", "null"]
+        },
+        "dailyEcomInr": {
+          "type": ["number", "null"]
+        },
+        "dailyContactlessPerTxnInr": {
+          "type": ["number", "null"]
+        },
+        "loadMaxInr": {
+          "type": ["number", "null"],
+          "description": "prepaid/forex per load"
+        },
+        "balanceMaxInr": {
+          "type": ["number", "null"]
+        },
+        "monthlyLoadMaxInr": {
+          "type": ["number", "null"]
+        },
+        "forexCurrencies": {
+          "type": ["array", "null"],
+          "items": {
+            "type": "string"
+          }
+        },
+        "validityYears": {
+          "type": ["number", "null"]
+        }
+      }
+    },
+    "fees": {
+      "type": "array",
+      "description": "Every fee as its own row; GST is shown separately",
+      "items": {
+        "type": "object",
+        "required": ["kind"],
+        "properties": {
+          "kind": {
+            "enum": [
+              "joining",
+              "annual",
+              "renewal",
+              "add-on",
+              "replacement",
+              "late-payment",
+              "over-limit",
+              "cash-advance",
+              "forex-markup",
+              "dcc-markup",
+              "fuel-transaction",
+              "rent-transaction",
+              "education-transaction",
+              "wallet-load",
+              "utility-transaction",
+              "gaming-transaction",
+              "atm-domestic",
+              "atm-international",
+              "balance-enquiry",
+              "pin-regeneration",
+              "reload",
+              "inactivity",
+              "closure",
+              "duplicate-statement",
+              "payment-return",
+              "emi-processing",
+              "emi-foreclosure",
+              "balance-transfer",
+              "reward-redemption",
+              "issuance",
+              "sms-alerts",
+              "other"
+            ]
+          },
+          "label": {
+            "type": ["string", "null"]
+          },
+          "amount": {
+            "$ref": "#/$defs/money"
+          },
+          "pct": {
+            "type": ["number", "null"]
+          },
+          "min": {
+            "$ref": "#/$defs/money"
+          },
+          "max": {
+            "$ref": "#/$defs/money"
+          },
+          "slabs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "fromInr": {
+                  "type": "number"
+                },
+                "toInr": {
+                  "type": ["number", "null"]
+                },
+                "feeInr": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "gstExtra": {
+            "type": ["boolean", "null"]
+          },
+          "frequency": {
+            "$ref": "#/$defs/period"
+          },
+          "waiver": {
+            "type": ["object", "null"],
+            "properties": {
+              "condition": {
+                "type": "string"
+              },
+              "spendThresholdInr": {
+                "type": ["number", "null"]
+              },
+              "periodMonths": {
+                "type": ["integer", "null"]
+              }
+            }
+          },
+          "source": {
+            "$ref": "#/$defs/source"
+          }
+        }
+      }
+    },
+    "interest": {
+      "type": ["object", "null"],
+      "properties": {
+        "monthlyPct": {
+          "type": ["number", "null"]
+        },
+        "annualPct": {
+          "type": ["number", "null"]
+        },
+        "cashAdvanceMonthlyPct": {
+          "type": ["number", "null"]
+        },
+        "emiAnnualPct": {
+          "type": "object",
+          "properties": {
+            "min": {
+              "type": ["number", "null"]
+            },
+            "max": {
+              "type": ["number", "null"]
+            }
+          }
+        },
+        "lateFeeOnlyOnUnpaidBalance": {
+          "type": ["boolean", "null"],
+          "description": "RBI rule effective 2027-04-01"
+        },
+        "notes": {
+          "type": ["string", "null"]
+        }
+      }
+    },
+    "rewards": {
+      "type": ["object", "null"],
+      "properties": {
+        "program": {
+          "type": ["string", "null"]
+        },
+        "currency": {
+          "enum": ["points", "cashback", "miles", "neucoins", "coins", "none", null]
+        },
+        "baseRate": {
+          "$ref": "#/$defs/earnRate"
+        },
+        "accelerated": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/earnRate"
+          }
+        },
+        "excludedCategories": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "fuel, rent, wallet, govt, insurance, EMI, ..."
+        },
+        "milestones": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "spendInr": {
+                "type": "number"
+              },
+              "period": {
+                "$ref": "#/$defs/period"
+              },
+              "reward": {
+                "type": "string"
+              },
+              "valueInr": {
+                "type": ["number", "null"]
+              }
+            }
+          }
+        },
+        "welcome": {
+          "type": ["object", "null"],
+          "properties": {
+            "reward": {
+              "type": "string"
+            },
+            "valueInr": {
+              "type": ["number", "null"]
+            },
+            "condition": {
+              "type": ["string", "null"]
+            },
+            "withinDays": {
+              "type": ["integer", "null"]
+            }
+          }
+        },
+        "redemption": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "option": {
+                "enum": [
+                  "statement-credit",
+                  "catalogue",
+                  "voucher",
+                  "airmiles",
+                  "hotel-points",
+                  "flights-portal",
+                  "hotels-portal",
+                  "charity",
+                  "other"
+                ]
+              },
+              "partner": {
+                "type": ["string", "null"]
+              },
+              "valuePerUnitInr": {
+                "type": ["number", "null"]
+              },
+              "transferRatio": {
+                "type": ["string", "null"],
+                "description": "for example 2:1"
+              },
+              "minUnits": {
+                "type": ["integer", "null"]
+              },
+              "fee": {
+                "$ref": "#/$defs/money"
+              }
+            }
+          }
+        },
+        "expiryMonths": {
+          "type": ["integer", "null"]
+        },
+        "monthlyCap": {
+          "type": ["string", "null"]
+        }
+      }
+    },
+    "lounge": {
+      "type": ["object", "null"],
+      "properties": {
+        "domestic": {
+          "$ref": "#/$defs/loungeAccess"
+        },
+        "international": {
+          "$ref": "#/$defs/loungeAccess"
+        },
+        "railway": {
+          "$ref": "#/$defs/loungeAccess"
+        }
+      }
+    },
+    "insurance": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "enum": [
+              "personal-accident",
+              "air-accident",
+              "card-liability",
+              "purchase-protection",
+              "lost-baggage",
+              "travel-delay",
+              "credit-shield",
+              "medical-emergency-abroad",
+              "fire-burglary",
+              "other"
+            ]
+          },
+          "coverInr": {
+            "type": ["number", "null"]
+          },
+          "condition": {
+            "type": ["string", "null"],
+            "description": "for example card used in last 90 days"
+          },
+          "insurer": {
+            "type": ["string", "null"]
+          },
+          "source": {
+            "$ref": "#/$defs/source"
+          }
+        }
+      }
+    },
+    "benefits": {
+      "type": "array",
+      "description": "Every benefit, one entry each, from official pages and benefit PDFs",
+      "items": {
+        "type": "object",
+        "required": ["category", "title"],
+        "properties": {
+          "category": {
+            "enum": [
+              "lounge",
+              "travel",
+              "dining",
+              "movies",
+              "ott",
+              "fuel",
+              "golf",
+              "health-checkup",
+              "fitness",
+              "spa-wellness",
+              "shopping",
+              "voucher",
+              "cashback",
+              "concierge",
+              "insurance",
+              "emi",
+              "forex",
+              "railway",
+              "food-delivery",
+              "grocery",
+              "telecom",
+              "education",
+              "membership",
+              "merchant-offers",
+              "other"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": ["string", "null"]
+          },
+          "quantity": {
+            "type": ["number", "null"]
+          },
+          "frequency": {
+            "$ref": "#/$defs/period"
+          },
+          "valueInr": {
+            "type": ["number", "null"]
+          },
+          "partners": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "spendCondition": {
+            "type": ["string", "null"]
+          },
+          "howToClaim": {
+            "type": ["string", "null"]
+          },
+          "providedBy": {
+            "enum": ["issuer", "network", "cobrand-partner", null],
+            "description": "NPCI/Visa/Mastercard benefits can change without the bank"
+          },
+          "validFrom": {
+            "type": ["string", "null"],
+            "format": "date"
+          },
+          "validTo": {
+            "type": ["string", "null"],
+            "format": "date"
+          },
+          "source": {
+            "$ref": "#/$defs/source"
+          }
+        }
+      }
+    },
+    "terms": {
+      "type": "array",
+      "description": "Important clauses quoted or summarised from MITC, KFS and T&C",
+      "items": {
+        "type": "object",
+        "required": ["topic", "text"],
+        "properties": {
+          "topic": {
+            "enum": [
+              "billing",
+              "payment-allocation",
+              "grace-period",
+              "disputes",
+              "liability",
+              "closure",
+              "reward-validity",
+              "offer-disclaimer",
+              "privacy",
+              "grievance",
+              "other"
+            ]
+          },
+          "text": {
+            "type": "string"
+          },
+          "source": {
+            "$ref": "#/$defs/source"
+          }
+        }
+      }
+    },
+    "documents": {
+      "type": "object",
+      "properties": {
+        "productPage": {
+          "type": ["string", "null"],
+          "format": "uri"
+        },
+        "applyUrl": {
+          "type": ["string", "null"],
+          "format": "uri"
+        },
+        "mitc": {
+          "type": ["string", "null"],
+          "format": "uri"
+        },
+        "kfs": {
+          "type": ["string", "null"],
+          "format": "uri"
+        },
+        "termsAndConditions": {
+          "type": ["string", "null"],
+          "format": "uri"
+        },
+        "feeSchedule": {
+          "type": ["string", "null"],
+          "format": "uri"
+        },
+        "benefitsGuide": {
+          "type": ["string", "null"],
+          "format": "uri"
+        },
+        "rewardsTerms": {
+          "type": ["string", "null"],
+          "format": "uri"
+        }
+      }
+    },
+    "support": {
+      "type": "object",
+      "properties": {
+        "customerCarePhone": {
+          "type": ["string", "null"]
+        },
+        "blockCardPhone": {
+          "type": ["string", "null"]
+        },
+        "email": {
+          "type": ["string", "null"]
+        },
+        "grievanceOfficer": {
+          "type": ["string", "null"]
+        },
+        "appName": {
+          "type": ["string", "null"]
+        }
+      }
+    },
+    "custom": {
+      "type": "array",
+      "description": "Anything the fields above cannot hold",
+      "items": {
+        "type": "object",
+        "required": ["key", "label", "value"],
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "value": {},
+          "unit": {
+            "type": ["string", "null"]
+          },
+          "source": {
+            "$ref": "#/$defs/source"
+          }
+        }
+      }
+    },
+    "editorial": {
+      "type": "object",
+      "description": "Written by Oriz, shown with a not-advice note",
+      "properties": {
+        "summary": {
+          "type": ["string", "null"]
+        },
+        "bestFor": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "pros": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "cons": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "compare": {
+      "type": "object",
+      "description": "Flat comparison layer: one key per attribute in attributes.json, derived by the build from the sections above. Every card has every key; null means unknown or not applicable.",
+      "propertyNames": {
+        "pattern": "^[a-z]+(\\.[a-zA-Z0-9-]+)+$"
+      },
+      "additionalProperties": {
+        "type": ["number", "boolean", "string", "array", "null"]
+      }
+    }
+  },
+  "$defs": {
+    "money": {
+      "type": ["object", "null"],
+      "properties": {
+        "inr": {
+          "type": ["number", "null"]
+        },
+        "currency": {
+          "type": "string",
+          "default": "INR"
+        },
+        "amount": {
+          "type": ["number", "null"],
+          "description": "for non-INR fees"
+        }
+      }
+    },
+    "period": {
+      "type": ["object", "null"],
+      "properties": {
+        "per": {
+          "enum": [
+            "transaction",
+            "day",
+            "month",
+            "statement-cycle",
+            "calendar-quarter",
+            "calendar-half-year",
+            "calendar-year",
+            "card-year",
+            "lifetime",
+            "one-time"
+          ]
+        },
+        "count": {
+          "type": ["number", "null"]
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": ["url"],
+      "properties": {
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "title": {
+          "type": ["string", "null"]
+        },
+        "page": {
+          "type": ["integer", "null"]
+        },
+        "kind": {
+          "enum": [
+            "product-page",
+            "mitc",
+            "kfs",
+            "terms",
+            "fee-schedule",
+            "benefits-pdf",
+            "network-page",
+            "press-release",
+            "rbi",
+            "other"
+          ]
+        },
+        "retrievedOn": {
+          "type": ["string", "null"],
+          "format": "date"
+        }
+      }
+    },
+    "earnRate": {
+      "type": ["object", "null"],
+      "properties": {
+        "category": {
+          "type": "string",
+          "description": "all, dining, online, travel, partner-brand, ..."
+        },
+        "merchants": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "mcc": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "units": {
+          "type": ["number", "null"]
+        },
+        "perSpendInr": {
+          "type": ["number", "null"],
+          "description": "units earned per this much spend"
+        },
+        "effectivePct": {
+          "type": ["number", "null"]
+        },
+        "cap": {
+          "type": ["object", "null"],
+          "properties": {
+            "units": {
+              "type": ["number", "null"]
+            },
+            "period": {
+              "$ref": "#/$defs/period"
+            }
+          }
+        },
+        "notes": {
+          "type": ["string", "null"]
+        }
+      }
+    },
+    "loungeAccess": {
+      "type": ["object", "null"],
+      "properties": {
+        "visits": {
+          "type": ["number", "null"],
+          "description": "null with unlimited=true for no cap"
+        },
+        "unlimited": {
+          "type": ["boolean", "null"]
+        },
+        "period": {
+          "$ref": "#/$defs/period"
+        },
+        "program": {
+          "type": ["string", "null"],
+          "description": "Priority Pass, DreamFolks, RuPay lounge program, Visa, Mastercard"
+        },
+        "spendCondition": {
+          "type": ["string", "null"]
+        },
+        "guestVisits": {
+          "type": ["number", "null"]
+        },
+        "addOnShares": {
+          "type": ["boolean", "null"]
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        }
+      }
+    }
+  }
+}

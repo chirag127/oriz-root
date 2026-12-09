@@ -1,0 +1,460 @@
+[
+ {
+  "schemaVersion": "1.1",
+  "id": "tide-expense-card-rupay",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "research-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.tide.co/en-IN/terms/tide-expense-card-terms-and-conditions/",
+     "title": null,
+     "page": null,
+     "kind": "terms",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.tide.co/en-IN/features/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.tide.co/en-IN/features/ncmc/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.tide.co/en-IN/support/features/company-expense-cards/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.tide.co/en-IN/support/features/company-expense-cards/is-there-any-monthly-or-annual-fee-for-the-tide-expense-card/",
+     "title": null,
+     "page": null,
+     "kind": "fee-schedule",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.tide.co/en-IN/support/features/company-expense-cards/what-is-the-issuance-charge-for-tide-expense-card/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.tide.co/en-IN/support/features/company-expense-cards/what-are-the-charges-for-card-replacement/",
+     "title": null,
+     "page": null,
+     "kind": "fee-schedule",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.tide.co/en-IN/support/features/company-expense-cards/what-are-the-features-and-benefits-of-the-tide-expense-card/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.tide.co/en-IN/support/features/company-expense-cards/what-is-the-maximum-balance-limit-and-the-monthly-spend-limit-for-a-tide/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.tide.co/en-IN/support/features/company-expense-cards/does-the-tide-expense-card-support-international-transactions/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.tide.co/en-IN/help-centre/get-more-done-with-a-paid-plan/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.tide.co/en-IN/member-faqs/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.tide.co/blog/tide-update/tide-india-strategic-announcement/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.tide.co/en-IN/support/features/company-expense-cards/what-is-the-tide-expense-card/",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.tide.co/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "Tide Expense Card (RuPay, NCMC-enabled)",
+   "aliases": [],
+   "issuer": {
+    "id": "tide-india",
+    "name": "Transcorp International Ltd (co-branded and distributed by Tide Platform Pvt Ltd)",
+    "kind": "fintech-cobrand",
+    "issuedInPartnershipWith": "transcorp",
+    "website": "https://www.tide.co/"
+   },
+   "coBrand": {
+    "partner": "Tide",
+    "category": "other"
+   },
+   "type": "prepaid",
+   "subtype": [
+    "ncmc"
+   ],
+   "network": [
+    {
+     "scheme": "RuPay",
+     "variant": null
+    }
+   ],
+   "tier": "entry",
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": true,
+   "ncmc": true,
+   "upiLinkable": false,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [
+   {
+    "kind": "joining",
+    "label": "Joining fee",
+    "amount": {
+     "inr": 100,
+     "currency": "INR",
+     "amount": 100
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "one-time",
+     "count": 1
+    },
+    "waiver": null
+   },
+   {
+    "kind": "annual",
+    "label": "Annual fee",
+    "amount": {
+     "inr": 0,
+     "currency": "INR",
+     "amount": 0
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "card-year",
+     "count": 1
+    },
+    "waiver": {
+     "condition": "Card issuance charge INR 100 (incl. GST) is collected as four INR 25 instalments in months 4 to 7 after issuance, and is waived if the holder transacts at least INR 100 within 3 months. Applies to cards issued on or after 15 March 2025 (Expense Card T&Cs).",
+     "spendThresholdInr": 100,
+     "periodMonths": 12
+    }
+   }
+  ],
+  "interest": null,
+  "rewards": null,
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://www.tide.co/en-IN/support/features/company-expense-cards/what-is-the-tide-expense-card/",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": "https://www.tide.co/en-IN/terms/tide-expense-card-terms-and-conditions/",
+   "feeSchedule": "https://www.tide.co/en-IN/support/features/company-expense-cards/is-there-any-monthly-or-annual-fee-for-the-tide-expense-card/",
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "Business prepaid card linked to a full-KYC PPI issued by Transcorp (RBI-authorised PPI issuer). Domestic INR use only: no international or cross-border transactions, so no forex markup applies. Max PPI balance INR 2,00,000; cumulative spend limit INR 50,00,000 per day or month (set by Transcorp). Fees: annual/monthly fee 'currently' INR 0 (FAQ); replacement INR 249 incl. GST; INR 10/month maintenance after 6 continuous months with no transactions; ATM withdrawal and load convenience fees exist but amounts are shown only in-app; acquirers may add surcharges (e.g. fuel), so no fuel surcharge waiver is stated. Fee conflict: an FAQ says 'We don't levy any issuance charges' while the T&Cs set the waivable INR 100 issuance charge; the T&C figure is used. Contactless tap is documented for NCMC transit, toll and parking. Rewards: no card reward rate is published; cashback on eligible spends comes only through paid plans (Rewards Pass INR 99/month, Smart Plan INR 299/month with up to INR 2 lakh eligible spends and a 'Premium Black Card' design), rates not stated, so rewardType is left null. WIND-DOWN: Tide announced on 11 Nov 2026 it will exit its India member-facing business and discontinued new member onboarding effective 11.11.2026; services may be withdrawn in phases. Status 'active' means existing cards still work; new applications are closed.",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ },
+ {
+  "schemaVersion": "1.1",
+  "id": "tide-visa-card",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "research-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.tide.co/en-IN/support/features/tide-visa-card/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.tide.co/en-IN/support/features/tide-visa-card/what-is-the-tide-visa-card/",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.tide.co/en-IN/support/features/tide-visa-card/how-can-i-get-a-tide-visa-card/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.tide.co/en-IN/support/features/tide-visa-card/what-is-the-main-difference-between-the-tide-visa-and-rupay-cards/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.tide.co/en-IN/support/features/tide-visa-card/can-i-use-my-tide-visa-card-for-international-payments/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.tide.co/en-IN/support/features/tide-visa-card/my-visa-card-is-stolen-lost-or-damaged-what-should-i-do/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.tide.co/en-IN/member-faqs/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.tide.co/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "Tide VISA Card",
+   "aliases": [],
+   "issuer": {
+    "id": "tide-india",
+    "name": "Unknown PPI issuer (Tide-branded; Tide pages do not name it, Transcorp likely)",
+    "kind": "fintech-cobrand",
+    "issuedInPartnershipWith": "transcorp",
+    "website": "https://www.tide.co/"
+   },
+   "coBrand": {
+    "partner": "Tide",
+    "category": "other"
+   },
+   "type": "prepaid",
+   "subtype": [],
+   "network": [
+    {
+     "scheme": "Visa",
+     "variant": null
+    }
+   ],
+   "tier": null,
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": null,
+   "ncmc": null,
+   "upiLinkable": false,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [],
+  "interest": null,
+  "rewards": null,
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://www.tide.co/en-IN/support/features/tide-visa-card/what-is-the-tide-visa-card/",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": null,
+   "feeSchedule": null,
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "Prepaid Visa card offered only to eligible members of Tide's Structured Partner and Corporate programs (e.g. high-value B2B payments). Members cannot choose: the program decides whether they get the Visa or the RuPay card. Same core features as the RuPay Expense Card, with wider B2B and corporate-portal acceptance. Domestic use within India only; no international transactions and 'no foreign exchange (FX) fees will be charged', so forexMarkupPct is null. Tide's pages do not name the PPI issuer (Transcorp is likely but unconfirmed) and publish no fees. Subject to the same India wind-down: new member onboarding stopped 11.11.2026.",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ }
+]

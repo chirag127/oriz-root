@@ -1,0 +1,319 @@
+[
+ {
+  "schemaVersion": "1.1",
+  "id": "dreampurse-cred-wallet",
+  "meta": {
+   "status": "active",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "verifier-agent",
+   "confidence": "high",
+   "sources": [
+    {
+     "url": "https://www.dreampurse.in/terms-and-conditions/",
+     "title": null,
+     "page": null,
+     "kind": "terms",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://dreampurse.in/",
+     "title": null,
+     "page": null,
+     "kind": "other",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "CRED Wallet",
+   "aliases": [],
+   "issuer": {
+    "id": "dreampurse",
+    "name": "Dreampurse Technologies Private Limited",
+    "kind": "ppi-issuer",
+    "issuedInPartnershipWith": null
+   },
+   "coBrand": {
+    "partner": "CRED (Dreamplug Technologies Private Limited, parent company and host app)",
+    "category": "fintech"
+   },
+   "type": "prepaid",
+   "subtype": [
+    "lifetime-free"
+   ],
+   "network": [],
+   "tier": null,
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": null,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": 18,
+    "salariedMax": null,
+    "selfEmployedMin": 18,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [
+   {
+    "kind": "joining",
+    "label": "Joining fee",
+    "amount": {
+     "inr": 0,
+     "currency": "INR",
+     "amount": 0
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "one-time",
+     "count": 1
+    },
+    "waiver": null
+   },
+   {
+    "kind": "annual",
+    "label": "Annual fee",
+    "amount": {
+     "inr": 0,
+     "currency": "INR",
+     "amount": 0
+    },
+    "gstExtra": true,
+    "frequency": {
+     "per": "card-year",
+     "count": 1
+    },
+    "waiver": null
+   }
+  ],
+  "interest": null,
+  "rewards": {
+   "program": null,
+   "currency": "cashback",
+   "baseRate": null,
+   "accelerated": [],
+   "excludedCategories": [],
+   "milestones": [],
+   "welcome": null,
+   "redemption": [],
+   "expiryMonths": null,
+   "monthlyCap": null
+  },
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://www.dreampurse.in/terms-and-conditions/",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": "https://www.dreampurse.in/terms-and-conditions/",
+   "feeSchedule": null,
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "Wallet-form PPI inside the CRED app. No physical or virtual card and no card network are described in the terms; include in a cards dataset only as a prepaid instrument, or filter it out. Terms 'Last Updated on 24 November 2026' [VERIFIED]. Issuer is 'Dreampurse Technologies Private Limited (previously Hipbar Private Limited)', a subsidiary of Dreamplug Technologies Private Limited (CRED); CRED states it does not issue the PPI itself [VERIFIED]. Schedule of charges [VERIFIED]: opening NIL, customer-initiated closure NIL, SMS/WhatsApp alerts NIL, statement NIL, load by UPI NIL, load by credit card up to 4%, bill pay and mobile top-up convenience fee NIL, merchant payments NIL, dormancy charge NIL. No annual or maintenance fee appears in the schedule, so annualFeeInr is 0. Loads only via UPI or credit cards in the user's own name [VERIFIED]. Limits [VERIFIED]: Small (minimum) KYC wallet balance up to Rs 10,000, loads up to Rs 10,000 per month and Rs 1,20,000 per financial year, goods and services only, no fund transfers or cash withdrawal, no cash loading; non-face-to-face Aadhaar OTP KYC balance up to Rs 1,00,000 pending Video KYC; full KYC (Video KYC) balance up to Rs 2,00,000 and transfers to a pre-registered beneficiary up to Rs 2,00,000 per month. Full-KYC users can activate a UPI VPA on the wallet; UPI payments from the wallet balance need no UPI PIN [VERIFIED]. Cashbacks or coupons may be credited at Dreampurse's discretion, possibly to merchant-restricted sub-wallets; no fixed reward rate [VERIFIED]. Eligibility: 18 or older, born in India, Indian tax resident and not a taxpayer elsewhere [VERIFIED]. Valid indefinitely; may be treated as inactive after 1 year with no financial transaction [VERIFIED]. Launched around September 2024 [LIKELY: community forum posts only]. RBI certificate number and date not checked (rbi.org.in blocked direct fetch). CRED's separate e-rupee (CBDC) wallet is not issued by Dreampurse and is excluded.",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ },
+ {
+  "schemaVersion": "1.1",
+  "id": "dreampurse-hipbar-wallet",
+  "meta": {
+   "status": "discontinued",
+   "lastVerified": "2026-12-09",
+   "verifiedBy": "verifier-agent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://hipbar.com/hipbar-wallet",
+     "title": null,
+     "page": null,
+     "kind": "product-page",
+     "retrievedOn": "2026-12-09"
+    },
+    {
+     "url": "https://www.dreampurse.in/terms-and-conditions/",
+     "title": null,
+     "page": null,
+     "kind": "terms",
+     "retrievedOn": "2026-12-09"
+    }
+   ],
+   "pendingChanges": [],
+   "changelog": []
+  },
+  "identity": {
+   "name": "HipBar Wallet (Basic and Prime Accounts)",
+   "aliases": [],
+   "issuer": {
+    "id": "dreampurse",
+    "name": "Dreampurse Technologies Private Limited",
+    "kind": "ppi-issuer",
+    "issuedInPartnershipWith": null
+   },
+   "coBrand": null,
+   "type": "prepaid",
+   "subtype": [],
+   "network": [],
+   "tier": null,
+   "formFactor": [],
+   "imageUrl": null,
+   "launchedOn": null,
+   "discontinuedOn": null,
+   "replacedBy": null,
+   "variantOf": null
+  },
+  "features": {
+   "contactless": null,
+   "ncmc": null,
+   "upiLinkable": null,
+   "internationalUsage": null,
+   "tokenization": null,
+   "virtualCardInstant": null,
+   "emiConversion": null,
+   "balanceTransfer": null,
+   "addOnCards": null,
+   "cardControls": []
+  },
+  "eligibility": {
+   "age": {
+    "salariedMin": null,
+    "salariedMax": null,
+    "selfEmployedMin": null,
+    "selfEmployedMax": null,
+    "addOnMin": null
+   },
+   "income": {
+    "salariedPerYearInr": null,
+    "selfEmployedPerYearInr": null,
+    "itrRequired": null
+   },
+   "minCreditScore": null,
+   "residency": [],
+   "employment": [],
+   "relationshipRequired": null,
+   "serviceableCities": null,
+   "documents": [],
+   "notes": null
+  },
+  "limits": {
+   "creditLimitInr": {
+    "min": null,
+    "max": null
+   },
+   "cashLimitPctOfCredit": null,
+   "interestFreeDays": {
+    "min": null,
+    "max": null
+   },
+   "minimumDuePct": null,
+   "dailyAtmInr": null,
+   "dailyPosInr": null,
+   "dailyEcomInr": null,
+   "dailyContactlessPerTxnInr": null,
+   "loadMaxInr": null,
+   "balanceMaxInr": null,
+   "monthlyLoadMaxInr": null,
+   "forexCurrencies": null,
+   "validityYears": null
+  },
+  "fees": [],
+  "interest": null,
+  "rewards": null,
+  "lounge": null,
+  "insurance": [],
+  "benefits": [],
+  "terms": [],
+  "documents": {
+   "productPage": "https://hipbar.com/hipbar-wallet",
+   "applyUrl": null,
+   "mitc": null,
+   "kfs": null,
+   "termsAndConditions": "https://www.dreampurse.in/terms-and-conditions/",
+   "feeSchedule": null,
+   "benefitsGuide": null,
+   "rewardsTerms": null
+  },
+  "support": {
+   "customerCarePhone": null,
+   "blockCardPhone": null,
+   "email": null,
+   "grievanceOfficer": null,
+   "appName": null
+  },
+  "custom": [],
+  "editorial": {
+   "summary": "Legacy PPI of Hip Bar Private Limited, now Dreampurse Technologies Private Limited. Status discontinued is inferred [LIKELY]: the Dreampurse terms (updated 24 November 2026) address 'Existing HipBar Wallet Users', who may convert to CRED Wallet and move the residual balance, or close the wallet and claim a refund through the HipBar app or refund form [VERIFIED]. No dated shutdown notice was found, and hipbar.com is a 2019 age-gate splash page. HipBar terms [VERIFIED]: wallets are reloadable and 'issued in card, in the case of Category 1 alone, or in electronic form'; no card network is named. Basic Account Category 1: load or debit up to Rs 10,000 per month, Rs 1,00,000 loaded per financial year, balance up to Rs 10,000. Basic Account Category 2 (RBI circular DPSS.CO.PD.No.1198/02.14.006/2019-20, 24 December 2019): Rs 10,000 per month, Rs 1,20,000 per financial year, balance up to Rs 10,000. Prime Account (KYC-compliant, semi-closed): Rs 1,00,000 cap; the wording mixes outstanding balance and monthly load or debit. Charges table: loading Nil, merchant purchase Nil, refund to source account Nil; no issuance or annual fee is listed, so fee fields stay null. Accepted only at merchants authorised by HipBar (an alcohol-ordering platform) [LIKELY].",
+   "bestFor": [],
+   "pros": [],
+   "cons": [],
+   "tags": []
+  }
+ }
+]
