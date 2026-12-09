@@ -1,7 +1,68 @@
 ---
 import LegalLayout from '../../layouts/LegalLayout.astro';
+import MailLink from '../../components/MailLink.astro';
 ---
 
-<LegalLayout title="Terms of use" description="Terms for using Oriz tools and content." path="/legal/terms/" updated="2026-12-09">
-  <p>This is a placeholder. Tools give estimates for information only and are not financial, tax or legal advice.</p>
+<LegalLayout
+  title="Terms of use"
+  description="Terms for using Oriz tools, guides, datasets and optional accounts."
+  path="/legal/terms/"
+  updated="2026-12-09"
+>
+  <p>By using Oriz (<code>oriz.in</code>), you agree to these terms. If you do not agree, please do not use the site.</p>
+
+  <h2>1. Information and estimates only</h2>
+  <p>
+    Oriz provides calculators, converters, datasets, guides and card comparisons for general information and learning.
+    Nothing on Oriz is financial, investment, tax, legal or medical advice. Read our
+    <a href="/legal/finance-disclaimer/">finance disclaimer</a> before relying on any money or tax tool. Always verify
+    important numbers against the official source or a qualified professional.
+  </p>
+
+  <h2>2. Accuracy and changes</h2>
+  <p>
+    We cite official sources and dates for tax rates, limits and card terms, and mark unknown values as unknown. Rules,
+    interest rates and bank terms change without notice. We do not guarantee that every page is complete or up to date at
+    the moment you read it.
+  </p>
+
+  <h2>3. Optional accounts and age</h2>
+  <p>
+    You do not need an account to use Oriz. Optional accounts exist only to sync your saved presets, shortlisted cards and
+    favourites across devices. Accounts, newsletter sign-ups and comments are for users aged 18 and over. You are
+    responsible for keeping your sign-in method secure.
+  </p>
+
+  <h2>4. Acceptable use</h2>
+  <p>When using Oriz, including comments and the AI chat, you must not:</p>
+  <ul>
+    <li>Break Indian law or post unlawful, defamatory, infringing or harmful content.</li>
+    <li>Try to disrupt the site, bypass security controls or scrape the site in a way that degrades service for others.</li>
+    <li>Impersonate Oriz or pass off generated outputs as official government or bank documents.</li>
+  </ul>
+
+  <h2>5. Code, content and third-party marks</h2>
+  <p>
+    The Oriz site source code is available under the MIT licence on <a href="https://github.com/oriz-co/oriz-in">GitHub</a>.
+    Bank names, card names and trademarks belong to their respective owners and are used only for factual identification
+    and comparison. Third-party datasets keep their own licences, listed on each data page.
+  </p>
+
+  <h2>6. Third-party services</h2>
+  <p>
+    Oriz links to external sites and uses third-party services for optional sign-in, comments, donations and AI chat. Oriz
+    is not responsible for the availability, accuracy or policies of those third parties.
+  </p>
+
+  <h2>7. No warranty and limit of liability</h2>
+  <p>
+    Oriz is provided as is, without warranty of any kind. To the extent permitted by law, Oriz and its maintainers are not
+    liable for any loss or damage arising from your use of the site, its calculators, its datasets or its AI chat.
+  </p>
+
+  <h2>8. Governing law and contact</h2>
+  <p>
+    These terms are governed by the laws of India. For legal notices or takedown requests, email
+    <MailLink user="legal" domain="oriz.in" />. For grievances, see <a href="/legal/grievance/">grievance redressal</a>.
+  </p>
 </LegalLayout>

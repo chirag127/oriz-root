@@ -1,0 +1,61 @@
+---
+import LegalLayout from '../../layouts/LegalLayout.astro';
+import MailLink from '../../components/MailLink.astro';
+---
+
+<LegalLayout
+  title="Accessibility statement"
+  description="How Oriz meets WCAG 2.2 AAA through the Clear Paper design system, and how to report a barrier."
+  path="/legal/accessibility/"
+  updated="2026-12-09"
+>
+  <p>
+    Oriz is built for easy reading, including for people with low vision. Every page uses the Clear Paper design system
+    and aims to conform to WCAG 2.2 Level AAA.
+  </p>
+
+  <h2>What we do to keep Oriz accessible</h2>
+  <ul>
+    <li>
+      <strong>High contrast on low glare:</strong> dark ink on warm off-white paper, with a contrast ratio of at least 7:1
+      for all text.
+    </li>
+    <li>
+      <strong>Readable type:</strong> Atkinson Hyperlegible at 1.25rem base size, 1.7 line height and comfortable line
+      length, using relative units so browser zoom works properly.
+    </li>
+    <li>
+      <strong>Large targets:</strong> links, buttons and form controls are at least 48 by 48 pixels, with visible labels
+      above every input.
+    </li>
+    <li>
+      <strong>Keyboard and focus:</strong> a skip link on every page, semantic landmarks, one H1 per page and a clear
+      focus ring that is never hidden.
+    </li>
+    <li>
+      <strong>Calm pages:</strong> no animation, no autoplay, no sticky headers, no hover-only menus and no pop-up modals.
+    </li>
+    <li>
+      <strong>Reflow and forced colours:</strong> pages reflow at 400% zoom (320px width) without horizontal scrolling and
+      respect Windows High Contrast (<code>forced-colors</code>).
+    </li>
+  </ul>
+
+  <h2>How we test</h2>
+  <p>
+    Every change runs automated axe-core WCAG 2.2 AAA checks and 320px reflow checks in continuous integration before
+    deploy, alongside CSS linting that blocks raw colours and pixel font sizes.
+  </p>
+
+  <h2>Known limits</h2>
+  <p>
+    Third-party widgets that you choose to open, such as GitHub Discussions comments (Giscus) or external payment pages,
+    are controlled by their own providers and may not meet WCAG 2.2 AAA.
+  </p>
+
+  <h2>Report an accessibility barrier</h2>
+  <p>
+    If any page, tool or chart is hard to read or use with your keyboard or assistive technology, email
+    <MailLink user="support" domain="oriz.in" /> with the page address and what went wrong. We aim to reply within 7 days.
+  </p>
+</LegalLayout>

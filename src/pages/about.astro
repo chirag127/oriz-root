@@ -1,13 +1,32 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageIntro from '../components/PageIntro.astro';
+
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'About', href: '/about/' },
+];
 ---
 
-<BaseLayout title="About" description="What Oriz is and how it is built." path="/about/">
-  <PageIntro title="About Oriz" />
+<BaseLayout title="About" description="What Oriz is, how it is built and how it is paid for." path="/about/" breadcrumbs={crumbs}>
+  <PageIntro title="About Oriz" lead="Free tools, guides, open data and card comparisons for India." />
+  <h2>What we believe</h2>
+  <ul>
+    <li>Pages should be easy to read: large text, high contrast and no clutter.</li>
+    <li>Your numbers are yours. Most tools run in your browser and send nothing to a server.</li>
+    <li>Facts need sources. Tax rates, limits and card terms link to official pages, with dates.</li>
+    <li>Accounts are optional. Signing in only syncs your saved items between devices.</li>
+  </ul>
+  <h2>How it is built</h2>
   <p>
-    Oriz is a free site of tools, guides, open data and credit card comparisons for India. Pages are designed to be easy
-    to read, with large text and high contrast. Most tools run in your browser and send nothing to a server.
+    Oriz is a static site. It is built with Astro and served from Cloudflare. The source code is open on
+    <a href="https://github.com/oriz-co/oriz-in">GitHub</a> under the MIT licence.
   </p>
-  <p>The source code is open on <a href="https://github.com/oriz-co/oriz-in">GitHub</a> under the MIT licence.</p>
+  <h2>How it is paid for</h2>
+  <p>
+    Donations from readers pay for the site. See <a href="/plans/">plans and support</a>. Any ads, affiliate links or
+    sponsors are labelled, as explained in our <a href="/legal/disclosures/">disclosures</a>.
+  </p>
+  <h2>Credits</h2>
+  <p>Patrons who ask to be credited will be listed here.</p>
 </BaseLayout>

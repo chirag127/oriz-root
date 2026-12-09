@@ -3,9 +3,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageIntro from '../components/PageIntro.astro';
 import MailLink from '../components/MailLink.astro';
 import { CONTACT_ADDRESSES } from '../lib/site';
+
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Contact', href: '/contact/' },
+];
 ---
 
-<BaseLayout title="Contact" description="Email addresses for Oriz support, privacy, security and more." path="/contact/">
+<BaseLayout title="Contact" description="Email addresses for Oriz support, privacy, security and more." path="/contact/" breadcrumbs={crumbs}>
   <PageIntro title="Contact" lead="Email is the only way to reach us. Pick the address that fits your message." />
   <dl>
     {
@@ -19,4 +24,10 @@ import { CONTACT_ADDRESSES } from '../lib/site';
       ))
     }
   </dl>
+  <h2>Complaints and data requests</h2>
+  <p>
+    For a complaint, or to access, correct or delete your data, see <a href="/legal/grievance/">grievance redressal</a>
+    and <a href="/legal/data-rights/">your data rights</a>. To report a security issue, see
+    <a href="/legal/security/">security</a>.
+  </p>
 </BaseLayout>

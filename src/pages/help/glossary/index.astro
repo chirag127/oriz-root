@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageIntro from '../../../components/PageIntro.astro';
+import Sidebar from '../../../components/Sidebar.astro';
+
+// General definitions for learning. Exact rules change; each tool and guide cites its official source.
+const TERMS: ReadonlyArray<{ term: string; id: string; def: string }> = [
+  { term: 'AIS', id: 'ais', def: 'Annual Information Statement. A record from the Income Tax Department of income and transactions linked to your PAN.' },
+  { term: 'BYOK', id: 'byok', def: 'Bring your own key. You paste your own AI service key so the AI chat can use your account.' },
+  { term: 'CAGR', id: 'cagr', def: 'Compound annual growth rate. The steady yearly rate that turns a starting value into an ending value.' },
+  { term: 'DPDP Act', id: 'dpdp', def: 'The Digital Personal Data Protection Act, 2023. The Indian law on how personal data is collected and used.' },
+  { term: 'EMI', id: 'emi', def: 'Equated monthly instalment. The fixed monthly payment that repays a loan with interest.' },
+  { term: 'Form 16', id: 'form-16', def: 'A certificate from your employer showing your salary and the tax deducted from it.' },
+  { term: 'GST', id: 'gst', def: 'Goods and Services Tax. The tax charged on most sales of goods and services in India.' },
+  { term: 'GSTIN', id: 'gstin', def: 'The 15-character GST identification number given to a registered business.' },
+  { term: 'HRA', id: 'hra', def: 'House rent allowance. Part of salary paid for rent, which can reduce tax under the old regime.' },
+  { term: 'IFSC', id: 'ifsc', def: 'Indian Financial System Code. The 11-character code that identifies a bank branch.' },
+  { term: 'ITR', id: 'itr', def: 'Income tax return. The form you file each year to report income and tax.' },
+  { term: 'PAN', id: 'pan', def: 'Permanent Account Number. The 10-character tax ID issued by the Income Tax Department.' },
+  { term: 'PWA', id: 'pwa', def: 'Progressive web app. A website you can install and open like an app, and partly use offline.' },
+  { term: 'SIP', id: 'sip', def: 'Systematic investment plan. Investing a fixed amount at regular intervals, usually in a mutual fund.' },
+  { term: 'TDS', id: 'tds', def: 'Tax deducted at source. Tax taken out of a payment by the payer before you receive it.' },
+  { term: 'UPI', id: 'upi', def: 'Unified Payments Interface. The instant bank-to-bank payment system run by NPCI.' },
+];
+
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Help', href: '/help/' },
+  { label: 'Glossary', href: '/help/glossary/' },
+];
+const helpLinks = [
+  { label: 'Frequently asked questions', href: '/help/' },
+  { label: 'Glossary', href: '/help/glossary/' },
+  { label: 'Contact', href: '/contact/' },
+];
+---
+
+<BaseLayout title="Glossary" description="Plain definitions of money, tax and web terms used on Oriz." path="/help/glossary/" breadcrumbs={crumbs}>
+  <PageIntro title="Glossary" lead="Plain definitions of terms used across Oriz." />
+  <dl>
+    {
+      TERMS.map((t) => (
+        <>
+          <dt id={t.id}>{t.term}</dt>
+          <dd>{t.def}</dd>
+        </>
+      ))
+    }
+  </dl>
+  <Sidebar slot="sidebar" title="Help" links={helpLinks} />
+</BaseLayout>

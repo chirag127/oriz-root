@@ -1,14 +1,36 @@
 ---
+// FAQ as plain text. FAQPage markup is not used (user decision 2026-12-09).
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageIntro from '../../components/PageIntro.astro';
+import Sidebar from '../../components/Sidebar.astro';
+import { FAQ_GROUPS } from './_faq';
 
 const crumbs = [
   { label: 'Home', href: '/' },
   { label: 'Help', href: '/help/' },
 ];
+const helpLinks = [
+  { label: 'Frequently asked questions', href: '/help/' },
+  { label: 'Glossary', href: '/help/glossary/' },
+  { label: 'Contact', href: '/contact/' },
+];
 ---
 
-<BaseLayout title="Help" description="Help with Oriz tools, accounts and privacy." path="/help/" breadcrumbs={crumbs}>
-  <PageIntro title="Help" lead="Help with Oriz tools, accounts and privacy." />
-  <p>Help articles are being added. Until then, see the <a href="/contact/">contact page</a>.</p>
+<BaseLayout title="Help" description="Answers to common questions about Oriz tools, accounts and privacy." path="/help/" breadcrumbs={crumbs}>
+  <PageIntro title="Help centre" lead="Answers to common questions. For words you do not know, see the glossary." />
+  {
+    FAQ_GROUPS.map((group) => (
+      <section aria-labelledby={`faq-${group.id}`}>
+        <h2 id={`faq-${group.id}`}>{group.title}</h2>
+        {group.items.map((item) => (
+          <>
+            <h3>{item.q}</h3>
+            <p set:html={item.a} />
+          </>
+        ))}
+      </section>
+    ))
+  }
+  <p>Still stuck? Email us from the <a href="/contact/">contact page</a>.</p>
+  <Sidebar slot="sidebar" title="Help" links={helpLinks} />
 </BaseLayout>

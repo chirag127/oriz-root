@@ -3,7 +3,55 @@ import LegalLayout from '../../layouts/LegalLayout.astro';
 import MailLink from '../../components/MailLink.astro';
 ---
 
-<LegalLayout title="Your data rights" description="Access, correct or delete your data, or raise a grievance." path="/legal/data-rights/" updated="2026-12-09">
-  <p>This is a placeholder. The access, correction, deletion and grievance flows are being built.</p>
-  <p>Until then, email <MailLink user="privacy" domain="oriz.in" />.</p>
+<LegalLayout
+  title="Your data rights"
+  description="How to access, correct or delete your data, withdraw consent, or raise a grievance on Oriz."
+  path="/legal/data-rights/"
+  updated="2026-12-09"
+>
+  <p>
+    Under the Digital Personal Data Protection Act, 2023 (DPDP Act), you control your personal data. Because most Oriz
+    tools run only in your browser, you can clear most data yourself right away.
+  </p>
+
+  <h2>1. Data stored on your device</h2>
+  <p>
+    Presets, shortlisted cards, favourites, quiz scores and consent choices are stored in your browser's
+    <code>localStorage</code>. To delete them, clear site data for <code>oriz.in</code> in your browser settings.
+  </p>
+
+  <h2>2. Change or withdraw analytics and ad consent</h2>
+  <p>
+    Select the <strong>Cookie settings</strong> button at the bottom of any page. You can turn off analytics, behaviour
+    tracking or surveys, or opt out of ads, with one click. Turning a category off clears its cookies on <code>oriz.in</code>.
+  </p>
+
+  <h2>3. Access, correct or delete synced account data</h2>
+  <p>
+    If you signed in with an optional account to sync items across devices, you can request a copy of your stored data,
+    ask us to correct it, or ask us to erase your account and synced items:
+  </p>
+  <ol>
+    <li>Email <MailLink user="privacy" domain="oriz.in" /> from the email address linked to your account.</li>
+    <li>Write "Data access", "Data correction" or "Account deletion" in the subject line.</li>
+    <li>We will verify that the request comes from the account owner and complete it within 30 days.</li>
+  </ol>
+
+  <h2>4. Nominate another person</h2>
+  <p>
+    Under the DPDP Act, you may nominate another person to exercise your rights in the event of death or incapacity. Email
+    <MailLink user="privacy" domain="oriz.in" /> with the details to record a nomination for your account.
+  </p>
+
+  <h2>5. Newsletter and comments</h2>
+  <ul>
+    <li><strong>Newsletter:</strong> use the unsubscribe link at the bottom of any newsletter email.</li>
+    <li><strong>Comments:</strong> edit or delete your comment directly on GitHub Discussions.</li>
+  </ul>
+
+  <h2>6. Grievances</h2>
+  <p>
+    If something goes wrong or you want to file a formal complaint, follow our
+    <a href="/legal/grievance/">grievance redressal</a> process.
+  </p>
 </LegalLayout>

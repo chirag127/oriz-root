@@ -1,0 +1,55 @@
+---
+// Grievance officer and redressal page.
+// Sources:
+// - DPDP Rules, 2025, Rule 9 (business contact information) and Rule 14(3) (grievance response period not exceeding 90 days):
+//   https://cadp.in/resources/official-texts/dpdp-rules-2025/
+// - Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021 (takedown and grievance notices).
+import LegalLayout from '../../layouts/LegalLayout.astro';
+import MailLink from '../../components/MailLink.astro';
+---
+
+<LegalLayout
+  title="Grievance redressal"
+  description="How to contact the Oriz grievance officer for privacy, content or legal complaints."
+  path="/legal/grievance/"
+  updated="2026-12-09"
+>
+  <p>
+    If you have a complaint about how Oriz handles your personal data, or a legal or takedown notice about content on
+    <code>oriz.in</code>, contact our grievance officer by email.
+  </p>
+
+  <h2>Grievance officer contact</h2>
+  <dl>
+    <dt>Privacy and DPDP grievances</dt>
+    <dd><MailLink user="privacy" domain="oriz.in" /></dd>
+    <dt>Legal and content takedown notices</dt>
+    <dd><MailLink user="legal" domain="oriz.in" /></dd>
+    <dt>Security vulnerability reports</dt>
+    <dd><MailLink user="security" domain="oriz.in" /> (see <a href="/legal/security/">security policy</a>)</dd>
+  </dl>
+
+  <h2>What to include in your email</h2>
+  <ul>
+    <li>Your name and an email address we can reply to.</li>
+    <li>The page URL or feature involved.</li>
+    <li>A clear description of the issue and the action you want us to take.</li>
+    <li>For data-rights requests, the email address used for your optional Oriz account, if you have one.</li>
+  </ul>
+
+  <h2>Response times</h2>
+  <ul>
+    <li>We aim to acknowledge your email within 3 working days.</li>
+    <li>
+      We resolve privacy and DPDP grievances within <strong>30 days</strong> of receiving them (well within the 90-day
+      maximum set by Rule 14(3) of the DPDP Rules, 2025).
+    </li>
+    <li>Legal takedown notices are reviewed promptly in line with applicable Indian law.</li>
+  </ul>
+
+  <h2>Escalation</h2>
+  <p>
+    For personal data complaints, if you are not satisfied with our final response, you may approach the Data Protection
+    Board of India under the Digital Personal Data Protection Act, 2023.
+  </p>
+</LegalLayout>

@@ -1,11 +1,24 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageIntro from '../../components/PageIntro.astro';
 import { LEGAL_NAV } from '../../lib/site';
+
+const legalPages = LEGAL_NAV.filter((item) => item.href.startsWith('/legal/'));
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Legal', href: '/legal/' },
+];
 ---
 
-<BaseLayout title="Legal" description="Privacy, terms, disclosures and data rights for Oriz." path="/legal/">
-  <h1>Legal</h1>
+<BaseLayout title="Legal" description="Privacy, terms, cookies, disclaimers, accessibility and grievance policies for Oriz." path="/legal/" breadcrumbs={crumbs}>
+  <PageIntro title="Legal and trust" lead="Plain-language policies for privacy, terms, cookies, finance disclaimers and accessibility." />
   <ul>
-    {LEGAL_NAV.filter((item) => item.href.startsWith('/legal/')).map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+    {
+      legalPages.map((item) => (
+        <li>
+          <a href={item.href}>{item.label}</a>
+        </li>
+      ))
+    }
   </ul>
 </BaseLayout>

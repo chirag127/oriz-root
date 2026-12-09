@@ -36,8 +36,13 @@ export const LEGAL_NAV: readonly NavItem[] = [
   { label: 'Help', href: '/help/' },
   { label: 'Privacy', href: '/legal/privacy/' },
   { label: 'Terms', href: '/legal/terms/' },
+  { label: 'Cookies', href: '/legal/cookies/' },
+  { label: 'Finance disclaimer', href: '/legal/finance-disclaimer/' },
+  { label: 'Accessibility', href: '/legal/accessibility/' },
+  { label: 'Grievance', href: '/legal/grievance/' },
   { label: 'Disclosures', href: '/legal/disclosures/' },
   { label: 'Data rights', href: '/legal/data-rights/' },
+  { label: 'Security', href: '/legal/security/' },
 ] as const;
 
 export const CONTACT_ADDRESSES: readonly ContactAddress[] = [
