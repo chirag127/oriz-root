@@ -1,0 +1,97 @@
+---
+// One static page per finance calculator (folder contract: src/pages/tools/<group>/<tool>/index.astro).
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import PageIntro from '../../../../components/PageIntro.astro';
+import FinanceTool from '../../../../tools/finance/FinanceTool';
+import { FINANCE_TOOLS, type FinanceToolMeta } from '../../../../tools/finance/catalog';
+
+export function getStaticPaths() {
+  return FINANCE_TOOLS.map(tool => ({ params: { tool: tool.slug }, props: { tool } }));
+}
+
+interface Props {
+  tool: FinanceToolMeta;
+}
+
+const { tool } = Astro.props;
+const related = FINANCE_TOOLS.filter(t => t.category === tool.category && t.slug !== tool.slug);
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Tools', href: '/tools/' },
+  { label: 'Finance', href: '/tools/finance/' },
+  { label: tool.name, href: tool.href },
+];
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: tool.name,
+    description: tool.description,
+    applicationCategory: 'FinanceApplication',
+    operatingSystem: 'Any (web browser)',
+    url: new URL(tool.href, Astro.site ?? 'https://oriz.in').href,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
+  },
+];
+---
+
+<BaseLayout title={tool.name} description={tool.description} path={tool.href} breadcrumbs={crumbs} jsonLd={jsonLd}>
+  <PageIntro title={tool.name} lead={tool.description} />
+  <p>Your numbers stay in this browser. Nothing is sent to a server.</p>
+  <noscript>
+    <p>This calculator needs JavaScript. The formula below shows how to work it out by hand.</p>
+  </noscript>
+
+  <FinanceTool client:load slug={tool.slug} />
+
+  <section aria-labelledby="how-heading">
+    <h2 id="how-heading">How it is calculated</h2>
+    <ul>
+      {tool.formula.map(line => <li>{line}</li>)}
+    </ul>
+  </section>
+
+  {
+    tool.sources.length > 0 && (
+      <section aria-labelledby="sources-heading">
+        <h2 id="sources-heading">Official sources</h2>
+        <ul>
+          {tool.sources.map(source => (
+            <li>
+              <a href={source.url} rel="noopener">
+                {source.label}
+              </a>
+              . Checked on {source.checkedOn}
+              {source.validTo ? `, valid to ${source.validTo}` : ''}.
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  <section aria-labelledby="note-heading">
+    <h2 id="note-heading">Please note</h2>
+    <p>
+      Results are estimates for planning. They are not tax, legal or investment advice. Check rates with your bank, fund
+      house or the official source before you decide.
+    </p>
+  </section>
+
+  {
+    related.length > 0 && (
+      <aside slot="sidebar" class="content-sidebar" aria-labelledby="related-heading">
+        <h2 id="related-heading" class="content-sidebar__title">
+          Related calculators
+        </h2>
+        <ul class="content-sidebar__list">
+          {related.map(t => (
+            <li>
+              <a href={t.href}>{t.name}</a>
+            </li>
+          ))}
+        </ul>
+      </aside>
+    )
+  }
+</BaseLayout>
