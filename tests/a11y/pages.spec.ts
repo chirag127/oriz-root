@@ -29,6 +29,23 @@ for (const path of PAGES) {
   });
 }
 
+test('card grids show no list bullets or left indent', async ({ page }) => {
+  for (const path of ['/', '/plans/', '/tools/dev/', '/data/']) {
+    await page.goto(path);
+    const grids = await page.locator('ul.card-grid').evaluateAll(els =>
+      els.map(el => {
+        const style = getComputedStyle(el);
+        return { list: style.listStyleType, padding: style.paddingInlineStart };
+      }),
+    );
+    expect(grids.length, path).toBeGreaterThan(0);
+    for (const grid of grids) {
+      expect(grid.list, path).toBe('none');
+      expect(grid.padding, path).toBe('0px');
+    }
+  }
+});
+
 test('reflows at 320px with no horizontal scroll', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 800 });
   for (const path of ['/', '/plans/', '/contact/']) {
