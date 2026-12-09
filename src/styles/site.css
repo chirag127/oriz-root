@@ -43,6 +43,16 @@
   }
 }
 
+/* Card lists are grids of boxes, not bulleted lists. */
+.card-grid {
+  list-style: none;
+  padding: 0;
+}
+
+.card-grid > li {
+  margin: 0;
+}
+
 .content-sidebar {
   background: var(--color-surface);
   border: var(--border-width) solid var(--color-border);
