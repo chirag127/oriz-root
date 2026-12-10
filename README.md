@@ -1,27 +1,28 @@
 # Oriz
 
-Free tools, guides, data and card comparisons for India, at <https://oriz.in>.
+The root site of <https://oriz.in>: the directory of the 10 Oriz tool apps and 16 guide hubs,
+shared AI and account settings, open datasets, help and legal pages.
 
-- Astro 7 static site with React islands, PWA, Pagefind search.
-- Served by one Cloudflare Worker with static assets (`wrangler.jsonc`).
-- Designed with [Clear Paper](https://github.com/chirag127/clear-paper): large text, high contrast, WCAG 2.2 AAA.
+- Next.js 16 static export with shadcn/ui (Base UI) and the `@chirag127/*` kit.
+- Served by one Cloudflare Worker with static assets only (`wrangler.jsonc`).
+- Tool apps and guide hubs live in their own repos and Workers under `oriz.in/<path>/`.
 
 ## Run locally
 
 ```sh
-npm ci
-cp .env.example .env   # optional; empty values switch features off
-npm run dev            # http://localhost:4321
-npm run build          # dist/ + search index + size check
-npm test               # unit tests
-npm run test:a11y      # axe and reflow checks against the built site
+pnpm install
+cp .env.example .env.local   # optional; empty values switch features off
+pnpm dev                     # http://localhost:3000
+pnpm build                   # out/ + search index + file-count check
+pnpm check:budget            # 220 KB gzip JS per page
+pnpm test
 ```
 
 ## Deploy
 
-Pushes to `main` run `ci`; when it passes, `deploy` runs `wrangler deploy` with the
-`CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repository secrets.
+CI deploys on every push to `main` after checks pass (`.github/workflows/deploy.yml`).
+It needs the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repo secrets.
 
-## Licence
+## License
 
-MIT.
+MIT

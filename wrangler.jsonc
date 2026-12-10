@@ -1,12 +1,12 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "oriz-in",
-  "compatibility_date": "2026-12-09",
+  "compatibility_date": "2026-12-10",
   "assets": {
-    "directory": "./dist",
+    "directory": "./out",
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash"
   },
-  // Preview on workers.dev first; attach oriz.in custom domain after phase 1 verification.
+  // Preview on workers.dev only. Finalize attaches the oriz.in root Custom Domain.
   "workers_dev": true
 }

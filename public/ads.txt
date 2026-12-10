@@ -1,0 +1,3 @@
+# ads.txt placeholder for oriz.in
+# Authorised digital sellers will be listed here once Google AdSense is enabled.
+# Format: google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0

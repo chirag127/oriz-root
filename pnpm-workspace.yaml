@@ -1,0 +1,35 @@
+# @chirag127/ai-settings depends on @chirag127/oz-ai 2.0.0, which is not on npm yet: use the vendored tarball.
+overrides:
+  "@chirag127/oz-ai": "file:./vendor/chirag127-oz-ai-2.0.0.tgz"
+allowBuilds:
+  # Firebase and protobufjs postinstall scripts are not needed for a static export.
+  "@firebase/util": false
+  protobufjs: false
+  esbuild: true
+  workerd: true
+  sharp: true
+  "@swc/core": true
+  "@parcel/watcher": true
+  unrs-resolver: true
+minimumReleaseAgeExclude:
+  - "@cloudflare/workerd-darwin-64@1.20261208.1"
+  - "@cloudflare/workerd-darwin-arm64@1.20261208.1"
+  - "@cloudflare/workerd-linux-64@1.20261208.1"
+  - "@cloudflare/workerd-linux-arm64@1.20261208.1"
+  - "@cloudflare/workerd-windows-64@1.20261208.1"
+  - "@cloudflare/workers-types@5.20261208.1"
+  - "@cloudflare/workers-utils@0.64.0"
+  - "@types/node@26.6.12"
+  - miniflare@5.20261208.0
+  - workerd@1.20261208.1
+  - wrangler@4.173.0
+  - pagefind@1.6.0
+  - lucide-react@1.89.0
+  - next@16.5.1
+  - react@19.3.1
+  - react-dom@19.3.1
+  - tailwindcss@4.3.5
+  - "@tailwindcss/postcss@4.3.5"
+  - "@biomejs/biome@2.6.10"
+  - "@playwright/test@1.65.2"
+  - vitest@5.1.2
