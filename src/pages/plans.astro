@@ -1,9 +1,13 @@
 ---
 // Donation tiers with recognition perks. Every channel stays hidden until its PUBLIC_* env value is set.
 // UPI is offered as a QR code only; the payee address (pa) comes from PUBLIC_UPI_ID.
+import { Check, ExternalLink, Heart, Info, QrCode, Receipt, ShieldCheck } from 'lucide-react';
 import QRCode from 'qrcode';
-import BaseLayout from '../layouts/BaseLayout.astro';
+import { badgeVariants } from '@/components/ui/badge';
+import { buttonVariants } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
 import PageIntro from '../components/PageIntro.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
 import { buildDonationOptions, buildUpiUri } from '../lib/donations';
 import { DONATION_TIERS, SUPPORTERS, formatRupees } from '../lib/storefront';
 
@@ -17,12 +21,11 @@ const options = buildDonationOptions({
 });
 const upiId = env.PUBLIC_UPI_ID?.trim();
 const upiUri = upiId ? buildUpiUri(upiId, env.PUBLIC_UPI_NAME?.trim() || 'Oriz') : undefined;
-// QR colours are Clear Paper text (#1A1713) on white for scanner contrast.
+// High-contrast dark ink on solid white so UPI scanners read the QR reliably in light and dark modes.
 const upiSvg = upiUri
-  ? (await QRCode.toString(upiUri, { type: 'svg', margin: 2, width: 240, color: { dark: '#1A1713', light: '#FFFFFF' } })).replace(
-      '<svg',
-      '<svg role="img" aria-label="UPI QR code to donate to Oriz"',
-    )
+  ? (
+      await QRCode.toString(upiUri, { type: 'svg', margin: 2, width: 240, color: { dark: '#0A0A0A', light: '#FFFFFF' } })
+    ).replace('<svg', '<svg role="img" aria-label="UPI QR code to donate to Oriz"')
   : undefined;
 const hasChannels = options.length > 0 || Boolean(upiSvg);
 const crumbs = [
@@ -31,121 +34,226 @@ const crumbs = [
 ];
 ---
 
-<BaseLayout title="Plans" description="Support Oriz with a donation and get recognition perks." path="/plans/" breadcrumbs={crumbs}>
-  <PageIntro title="Plans and support" lead="Oriz is free for everyone. Donations pay for data checks, hosting and new tools." />
+<BaseLayout
+  title="Plans"
+  description="Support Oriz with a donation and get recognition perks."
+  path="/plans/"
+  breadcrumbs={crumbs}
+>
+  <PageIntro
+    title="Plans and support"
+    lead="Oriz is free for everyone. Donations pay for data checks, hosting and new tools."
+  >
+    <div class="flex flex-wrap gap-2 pt-2">
+      <span class={badgeVariants({ variant: 'secondary' })}>100% voluntary</span>
+      <span class={badgeVariants({ variant: 'outline' })}>No paywall</span>
+      <span class={badgeVariants({ variant: 'outline' })}>Recognition-only perks</span>
+    </div>
+  </PageIntro>
 
-  <section aria-labelledby="plans-tiers">
-    <h2 id="plans-tiers">Supporter tiers</h2>
-    <p>Perks are recognition only. You get no goods or services in return, and every tool stays free for everyone.</p>
-    <ul class="card-grid" role="list">
-      {
-        DONATION_TIERS.map((tier) => (
-          <li class="card">
-            <h3>{tier.name}</h3>
-            <p>
-              <strong>{tier.cadence}</strong>
-              {tier.suggestedRupees === null ? ', any amount' : `, suggested ${formatRupees(tier.suggestedRupees)} a month`}
-            </p>
-            <ul>
-              {tier.perks.map((perk) => (
-                <li>{perk}</li>
-              ))}
-            </ul>
-          </li>
-        ))
-      }
-    </ul>
-    <p>Any amount on any channel counts. Tell us your name and tier by email if you want to be listed.</p>
-  </section>
+  <div class="space-y-12">
+    <section aria-labelledby="plans-tiers" class="space-y-4">
+      <div class="space-y-1">
+        <h2 id="plans-tiers" class="text-2xl font-bold tracking-tight">Supporter tiers</h2>
+        <p class="max-w-3xl text-sm text-muted-foreground">
+          Perks are recognition only. You get no goods or services in return, and every tool stays free for everyone.
+        </p>
+      </div>
 
-  <section aria-labelledby="plans-give">
-    <h2 id="plans-give">Ways to give</h2>
-    {
-      !hasChannels ? (
-        <div class="alert alert--info" role="status">
-          <div class="alert__body">
-            <p class="alert__label">Coming soon</p>
-            <p>Donation channels are being set up. They will appear here once each one is ready.</p>
-          </div>
-        </div>
-      ) : (
-        <ul class="card-grid" role="list">
-          {options.map((option) => (
-            <li class="card">
-              <h3>{option.label}</h3>
-              <p>{option.note}</p>
-              <p>
-                <a class="btn" href={option.href} rel="noopener">
-                  Give with {option.label}
-                </a>
+      <ul class="card-grid md:grid-cols-3" role="list">
+        {
+          DONATION_TIERS.map((tier) => (
+            <li
+              class:list={[
+                'flex flex-col rounded-xl border bg-card p-6 text-card-foreground shadow-xs',
+                tier.id === 'supporter' && 'border-foreground/30 ring-1 ring-foreground/10',
+              ]}
+            >
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-lg font-semibold tracking-tight">{tier.name}</h3>
+                <span class={badgeVariants({ variant: tier.id === 'supporter' ? 'default' : 'secondary' })}>
+                  {tier.cadence}
+                </span>
+              </div>
+
+              <p class="mt-3 text-2xl font-bold tracking-tight">
+                {tier.suggestedRupees === null ? (
+                  'Any amount'
+                ) : (
+                  <>
+                    {formatRupees(tier.suggestedRupees)}
+                    <span class="text-sm font-normal text-muted-foreground"> / month suggested</span>
+                  </>
+                )}
               </p>
+
+              <hr class="my-4 border-border" />
+
+              <ul class="space-y-2.5 text-sm text-muted-foreground">
+                {tier.perks.map((perk) => (
+                  <li class="flex items-start gap-2.5">
+                    <Check className="mt-0.5 size-4 shrink-0 text-foreground" aria-hidden="true" />
+                    <span>{perk}</span>
+                  </li>
+                ))}
+              </ul>
             </li>
-          ))}
-          {upiSvg && (
-            <li class="card">
-              <h3>UPI (India)</h3>
-              <p>Scan this code with any UPI app. You choose the amount in your app.</p>
-              <figure>
-                <Fragment set:html={upiSvg} />
-                <figcaption>UPI QR code for Oriz</figcaption>
-              </figure>
-            </li>
-          )}
+          ))
+        }
+      </ul>
+
+      <p class="text-sm text-muted-foreground">
+        Any amount on any channel counts. Tell us your name and tier by email via the
+        <a href="/contact/" class="font-medium text-foreground underline underline-offset-4 hover:text-primary">contact page</a>
+        if you want to be listed.
+      </p>
+    </section>
+
+    <section aria-labelledby="plans-give" class="space-y-4">
+      <h2 id="plans-give" class="text-2xl font-bold tracking-tight">Ways to give</h2>
+      {
+        !hasChannels ? (
+          <div
+            role="status"
+            class="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 rounded-xl border bg-card px-4 py-4 text-sm text-card-foreground shadow-xs"
+          >
+            <Info className="mt-0.5 size-4 shrink-0 text-foreground" aria-hidden="true" />
+            <div class="space-y-1">
+              <p class="font-medium">Coming soon</p>
+              <p class="text-muted-foreground">
+                Donation channels are being set up. They will appear here once each one is ready.
+              </p>
+            </div>
+          </div>
+        ) : (
+          <ul class="card-grid sm:grid-cols-2 lg:grid-cols-3" role="list">
+            {options.map((option) => (
+              <li class="flex flex-col justify-between gap-4 rounded-xl border bg-card p-6 text-card-foreground shadow-xs">
+                <div class="space-y-1.5">
+                  <h3 class="text-base font-semibold tracking-tight">{option.label}</h3>
+                  <p class="text-sm text-muted-foreground">{option.note}</p>
+                </div>
+                <div>
+                  <a class={cn(buttonVariants(), 'h-auto min-h-9 py-2 whitespace-normal text-left')} href={option.href} rel="noopener">
+                    Give with {option.label}
+                    <ExternalLink className="size-4" aria-hidden="true" />
+                  </a>
+                </div>
+              </li>
+            ))}
+            {upiSvg && (
+              <li class="flex flex-col justify-between gap-4 rounded-xl border bg-card p-6 text-card-foreground shadow-xs">
+                <div class="space-y-1.5">
+                  <div class="flex items-center gap-2">
+                    <QrCode className="size-4 text-foreground" aria-hidden="true" />
+                    <h3 class="text-base font-semibold tracking-tight">UPI (India)</h3>
+                  </div>
+                  <p class="text-sm text-muted-foreground">
+                    Scan this code with any UPI app. You choose the amount in your app.
+                  </p>
+                </div>
+                <figure class="space-y-2">
+                  <div class="inline-block max-w-full rounded-lg border bg-white p-2.5 [&_svg]:block [&_svg]:h-auto [&_svg]:max-w-full">
+                    <Fragment set:html={upiSvg} />
+                  </div>
+                  <figcaption class="text-xs text-muted-foreground">UPI QR code for Oriz</figcaption>
+                </figure>
+              </li>
+            )}
+          </ul>
+        )
+      }
+    </section>
+
+    <section aria-labelledby="plans-wall" class="space-y-4">
+      <h2 id="plans-wall" class="text-2xl font-bold tracking-tight">Supporters wall</h2>
+      {
+        SUPPORTERS.length === 0 ? (
+          <div class="flex flex-col items-center justify-center gap-2 rounded-xl border border-dashed bg-card p-8 text-center text-card-foreground">
+            <span class="flex size-10 items-center justify-center rounded-lg bg-muted text-foreground">
+              <Heart className="size-5" aria-hidden="true" />
+            </span>
+            <p class="text-sm font-medium">No supporters listed yet</p>
+            <p class="max-w-md text-sm text-muted-foreground">
+              Supporters who ask to be named will appear here.
+            </p>
+          </div>
+        ) : (
+          <ul class="flex flex-wrap gap-2">
+            {SUPPORTERS.map((name) => (
+              <li class={badgeVariants({ variant: 'secondary' })}>{name}</li>
+            ))}
+          </ul>
+        )
+      }
+    </section>
+
+    <div class="grid gap-6 lg:grid-cols-2">
+      <section
+        aria-labelledby="plans-transparency"
+        class="space-y-4 rounded-xl border bg-card p-6 text-card-foreground shadow-xs"
+      >
+        <div class="flex items-center gap-2">
+          <ShieldCheck className="size-5 text-foreground" aria-hidden="true" />
+          <h2 id="plans-transparency" class="text-lg font-semibold tracking-tight">Where the money goes</h2>
+        </div>
+        <ul class="space-y-2.5 text-sm text-muted-foreground">
+          <li class="flex items-start gap-2.5">
+            <Check className="mt-0.5 size-4 shrink-0 text-foreground" aria-hidden="true" />
+            <span>Domain, email and any paid service the site needs. Hosting runs on free plans today.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <Check className="mt-0.5 size-4 shrink-0 text-foreground" aria-hidden="true" />
+            <span>Checking data against official sources, such as tax rates and card terms.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <Check className="mt-0.5 size-4 shrink-0 text-foreground" aria-hidden="true" />
+            <span>Time to build and maintain new tools and guides.</span>
+          </li>
         </ul>
-      )
-    }
-  </section>
+        <p class="text-sm text-muted-foreground">
+          We publish a short yearly summary of money received and spent. Oriz has no investors and sells no personal
+          data.
+        </p>
+      </section>
 
-  <section aria-labelledby="plans-wall">
-    <h2 id="plans-wall">Supporters wall</h2>
-    {
-      SUPPORTERS.length === 0 ? (
-        <p>No supporters are listed yet. Supporters who ask to be named will appear here.</p>
-      ) : (
-        <ul>
-          {SUPPORTERS.map((name) => (
-            <li>{name}</li>
-          ))}
+      <section
+        aria-labelledby="plans-tax"
+        class="space-y-4 rounded-xl border bg-card p-6 text-card-foreground shadow-xs"
+      >
+        <div class="flex items-center gap-2">
+          <Receipt className="size-5 text-foreground" aria-hidden="true" />
+          <h2 id="plans-tax" class="text-lg font-semibold tracking-tight">Tax notes</h2>
+        </div>
+        {/*
+          Sources:
+          - Gifts: Income-tax Act, 1961, section 56(2)(x): money received without consideration from
+            non-relatives is taxable as the recipient's income when the total for the year exceeds Rs 50,000.
+            https://incometaxindia.gov.in/Pages/acts/income-tax-act.aspx
+            [LIKELY] The Income-tax Act, 2025 (in force from 1 April 2026) keeps this rule; section number not verified here.
+          - Paid perks: receipts for goods or services are profits and gains of business or profession (1961 Act, section 28).
+          - No section 80G registration exists for Oriz, so donations are not deductible for the giver.
+        */}
+        <ul class="list-disc space-y-2 pl-5 text-sm text-muted-foreground">
+          <li>Donations to Oriz are not tax-deductible. Oriz is not a charity and has no section 80G registration.</li>
+          <li>
+            Under the Income-tax Act, gifts received from people who are not relatives are taxable income for the
+            receiver when they add up to more than Rs 50,000 in a financial year. Oriz reports such donations as income.
+          </li>
+          <li>
+            Anything sold for a price, such as a paid PDF guide or a sponsor slot, is business income, not a gift. That
+            is why supporter perks stay recognition only.
+          </li>
         </ul>
-      )
-    }
-  </section>
-
-  <section aria-labelledby="plans-transparency">
-    <h2 id="plans-transparency">Where the money goes</h2>
-    <ul>
-      <li>Domain, email and any paid service the site needs. Hosting runs on free plans today.</li>
-      <li>Checking data against official sources, such as tax rates and card terms.</li>
-      <li>Time to build and maintain new tools and guides.</li>
-    </ul>
-    <p>We publish a short yearly summary of money received and spent. Oriz has no investors and sells no personal data.</p>
-  </section>
-
-  <section aria-labelledby="plans-tax">
-    <h2 id="plans-tax">Tax notes</h2>
-    {/*
-      Sources:
-      - Gifts: Income-tax Act, 1961, section 56(2)(x): money received without consideration from
-        non-relatives is taxable as the recipient's income when the total for the year exceeds Rs 50,000.
-        https://incometaxindia.gov.in/Pages/acts/income-tax-act.aspx
-        [LIKELY] The Income-tax Act, 2025 (in force from 1 April 2026) keeps this rule; section number not verified here.
-      - Paid perks: receipts for goods or services are profits and gains of business or profession (1961 Act, section 28).
-      - No section 80G registration exists for Oriz, so donations are not deductible for the giver.
-    */}
-    <ul>
-      <li>Donations to Oriz are not tax-deductible. Oriz is not a charity and has no section 80G registration.</li>
-      <li>
-        Under the Income-tax Act, gifts received from people who are not relatives are taxable income for the receiver when
-        they add up to more than Rs 50,000 in a financial year. Oriz reports such donations as income.
-      </li>
-      <li>
-        Anything sold for a price, such as a paid PDF guide or a sponsor slot, is business income, not a gift. That is why
-        supporter perks stay recognition only.
-      </li>
-    </ul>
-    <p>
-      Source: <a href="https://incometaxindia.gov.in/Pages/acts/income-tax-act.aspx">Income Tax Department, Income-tax Act</a>.
-      This is general information, not tax advice.
-    </p>
-  </section>
+        <p class="text-sm text-muted-foreground">
+          Source:
+          <a
+            href="https://incometaxindia.gov.in/Pages/acts/income-tax-act.aspx"
+            class="font-medium text-foreground underline underline-offset-4 hover:text-primary"
+            >Income Tax Department, Income-tax Act</a
+          >. This is general information, not tax advice.
+        </p>
+      </section>
+    </div>
+  </div>
 </BaseLayout>

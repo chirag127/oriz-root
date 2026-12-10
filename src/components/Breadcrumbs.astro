@@ -1,5 +1,7 @@
 ---
+// shadcn Breadcrumb, rendered to static HTML (no client directive, no JavaScript shipped).
 import type { NavItem } from '../lib/site';
+import { SiteBreadcrumbs } from './SiteBreadcrumbs';
 
 export interface Props {
   items: readonly NavItem[];
@@ -8,23 +10,6 @@ export interface Props {
 const { items } = Astro.props;
 ---
 
-<nav class="breadcrumb-nav" aria-label="Breadcrumb">
-  <ol>
-    {
-      items.map((item, index) => (
-        <li>
-          {index === items.length - 1 ? (
-            <a href={item.href} aria-current="page">
-              {item.label}
-            </a>
-          ) : (
-            <>
-              <a href={item.href}>{item.label}</a>
-              <span aria-hidden="true">/</span>
-            </>
-          )}
-        </li>
-      ))
-    }
-  </ol>
-</nav>
+<div class="mb-4">
+  <SiteBreadcrumbs items={items} />
+</div>

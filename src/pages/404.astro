@@ -1,13 +1,33 @@
 ---
+import { House, Search, SearchX, Wrench } from 'lucide-react';
+import { badgeVariants } from '@/components/ui/badge';
+import { buttonVariants } from '@/components/ui/button';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout title="Page not found" description="This page does not exist." path="/404/" noindex>
-  <h1>Page not found</h1>
-  <p>We could not find that page. It may have moved.</p>
-  <ul>
-    <li><a href="/">Home</a></li>
-    <li><a href="/search/">Search</a></li>
-    <li><a href="/tools/">Tools</a></li>
-  </ul>
+  <section class="mx-auto my-8 max-w-lg rounded-xl border border-dashed bg-card px-6 py-12 text-center text-card-foreground shadow-xs sm:my-16">
+    <div class="mx-auto mb-4 flex size-12 items-center justify-center rounded-lg bg-muted text-foreground">
+      <SearchX className="size-6" aria-hidden="true" />
+    </div>
+    <span class={badgeVariants({ variant: 'secondary' })}>Error 404</span>
+    <h1 class="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">Page not found</h1>
+    <p class="mt-2 text-sm text-muted-foreground">
+      We could not find that page. It may have moved or the link may be out of date.
+    </p>
+    <div class="mt-6 flex flex-wrap items-center justify-center gap-2.5">
+      <a href="/" class={buttonVariants()}>
+        <House className="size-4" aria-hidden="true" />
+        Home
+      </a>
+      <a href="/search/" class={buttonVariants({ variant: 'outline' })}>
+        <Search className="size-4" aria-hidden="true" />
+        Search
+      </a>
+      <a href="/tools/" class={buttonVariants({ variant: 'outline' })}>
+        <Wrench className="size-4" aria-hidden="true" />
+        Tools
+      </a>
+    </div>
+  </section>
 </BaseLayout>

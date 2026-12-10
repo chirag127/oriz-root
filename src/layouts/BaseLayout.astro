@@ -1,10 +1,7 @@
 ---
-import '@fontsource/atkinson-hyperlegible/400.css';
-import '@fontsource/atkinson-hyperlegible/700.css';
-import '@fontsource/atkinson-hyperlegible-mono/400.css';
-import '../../vendor/clear-paper/clear-paper.css';
-import '../styles/site.css';
+import '../styles/globals.css';
 import { pwaInfo } from 'virtual:pwa-info';
+import { Toaster } from '@/components/ui/sonner';
 import Seo from '../components/Seo.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
@@ -51,8 +48,24 @@ const breadcrumbLd =
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light" />
-    <meta name="theme-color" content="#FAF7F0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)" />
+    <script is:inline>
+      // shadcn/ui Astro dark mode: set .dark on <html> before paint. localStorage "theme" is "light" or
+      // "dark"; when it is absent the system setting decides. ModeToggle writes or clears the key.
+      (() => {
+        let stored = null;
+        try {
+          stored = localStorage.getItem('theme');
+        } catch {
+          // Storage blocked: fall back to the system setting.
+        }
+        const dark =
+          stored === 'dark' || (stored !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.classList.toggle('dark', dark);
+      })();
+    </script>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/pwa-192.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
@@ -68,20 +81,24 @@ const breadcrumbLd =
     {pwaInfo && <Fragment set:html={pwaInfo.webManifest.linkTag} />}
     <AnalyticsHead />
   </head>
-  <body>
-    <a class="skip-link" href="#main">Skip to main content</a>
+  <body class="min-h-svh antialiased">
+    <a
+      class="skip-link sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-primary-foreground"
+      href="#main">Skip to main content</a
+    >
     <SiteHeader />
-    <main id="main" tabindex="-1" class="container">
-      <ConsentBanner />
+    <main id="main" tabindex="-1" class="mx-auto w-full max-w-7xl px-4 py-6 outline-none sm:px-6 lg:px-8">
       {breadcrumbs && breadcrumbs.length > 0 && <Breadcrumbs items={breadcrumbs} />}
-      <div class:list={['content-shell', { 'content-shell--with-sidebar': hasSidebar }]}>
-        <div class="content-main" data-pagefind-body>
+      <div class:list={['grid gap-8', { 'lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-start': hasSidebar }]}>
+        <div class="min-w-0" data-pagefind-body>
           <slot />
         </div>
         {hasSidebar && <slot name="sidebar" />}
       </div>
     </main>
     <SiteFooter />
+    <ConsentBanner />
+    <Toaster client:idle />
     <AdsLoader />
     <AuthSync />
     <script>

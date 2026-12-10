@@ -1,7 +1,9 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import PageIntro from '../components/PageIntro.astro';
+import { ArrowRight, Mail, ShieldCheck } from 'lucide-react';
+import { buttonVariants } from '@/components/ui/button';
 import MailLink from '../components/MailLink.astro';
+import PageIntro from '../components/PageIntro.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
 import { CONTACT_ADDRESSES } from '../lib/site';
 
 const crumbs = [
@@ -10,24 +12,74 @@ const crumbs = [
 ];
 ---
 
-<BaseLayout title="Contact" description="Email addresses for Oriz support, privacy, security and more." path="/contact/" breadcrumbs={crumbs}>
+<BaseLayout
+  title="Contact"
+  description="Email addresses for Oriz support, privacy, security and more."
+  path="/contact/"
+  breadcrumbs={crumbs}
+>
   <PageIntro title="Contact" lead="Email is the only way to reach us. Pick the address that fits your message." />
-  <dl>
-    {
-      CONTACT_ADDRESSES.map((c) => (
-        <>
-          <dt>{c.role}</dt>
-          <dd>
-            <MailLink user={c.user} domain={c.domain} />. {c.note}
-          </dd>
-        </>
-      ))
-    }
-  </dl>
-  <h2>Complaints and data requests</h2>
-  <p>
-    For a complaint, or to access, correct or delete your data, see <a href="/legal/grievance/">grievance redressal</a>
-    and <a href="/legal/data-rights/">your data rights</a>. To report a security issue, see
-    <a href="/legal/security/">security</a>.
-  </p>
+
+  <div class="space-y-12">
+    <section aria-labelledby="contact-addresses" class="space-y-4">
+      <h2 id="contact-addresses" class="text-2xl font-bold tracking-tight">Email addresses</h2>
+      <ul class="card-grid sm:grid-cols-2 lg:grid-cols-4" role="list">
+        {
+          CONTACT_ADDRESSES.map((c) => (
+            <li class="flex min-w-0 flex-col justify-between gap-3 rounded-xl border bg-card p-5 text-card-foreground shadow-xs">
+              <div class="min-w-0 space-y-2">
+                <div class="flex items-center gap-2">
+                  <span class="flex size-8 shrink-0 items-center justify-center rounded-md bg-muted text-foreground">
+                    <Mail className="size-4" aria-hidden="true" />
+                  </span>
+                  <h3 class="text-base font-semibold tracking-tight">{c.role}</h3>
+                </div>
+                <p class="text-sm text-muted-foreground">{c.note}</p>
+              </div>
+              <p class="min-w-0 text-sm break-words">
+                <MailLink user={c.user} domain={c.domain} class="break-words text-foreground hover:text-primary" />
+              </p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section
+      aria-labelledby="contact-formal"
+      class="space-y-4 rounded-xl border bg-card p-6 text-card-foreground shadow-xs"
+    >
+      <div class="flex items-center gap-2">
+        <ShieldCheck className="size-5 text-foreground" aria-hidden="true" />
+        <h2 id="contact-formal" class="text-lg font-semibold tracking-tight">Complaints and data requests</h2>
+      </div>
+      <p class="max-w-3xl text-sm text-muted-foreground">
+        For a complaint, or to access, correct or delete your data, see
+        <a href="/legal/grievance/" class="font-medium text-foreground underline underline-offset-4 hover:text-primary"
+          >grievance redressal</a
+        >
+        and
+        <a href="/legal/data-rights/" class="font-medium text-foreground underline underline-offset-4 hover:text-primary"
+          >your data rights</a
+        >. To report a security issue, see
+        <a href="/legal/security/" class="font-medium text-foreground underline underline-offset-4 hover:text-primary"
+          >security</a
+        >.
+      </p>
+      <div class="flex flex-wrap gap-2">
+        <a href="/legal/grievance/" class={buttonVariants({ variant: 'outline', size: 'sm' })}>
+          Grievance redressal
+          <ArrowRight className="size-3.5" aria-hidden="true" />
+        </a>
+        <a href="/legal/data-rights/" class={buttonVariants({ variant: 'outline', size: 'sm' })}>
+          Your data rights
+          <ArrowRight className="size-3.5" aria-hidden="true" />
+        </a>
+        <a href="/legal/security/" class={buttonVariants({ variant: 'outline', size: 'sm' })}>
+          Security policy
+          <ArrowRight className="size-3.5" aria-hidden="true" />
+        </a>
+      </div>
+    </section>
+  </div>
 </BaseLayout>

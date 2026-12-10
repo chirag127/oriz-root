@@ -1,32 +1,143 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import { ArrowRight, BookOpen, Code, ExternalLink, Heart, Lock, ShieldCheck, Users } from 'lucide-react';
+import { badgeVariants } from '@/components/ui/badge';
+import { buttonVariants } from '@/components/ui/button';
 import PageIntro from '../components/PageIntro.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
 
 const crumbs = [
   { label: 'Home', href: '/' },
   { label: 'About', href: '/about/' },
 ];
+
+const beliefs = [
+  {
+    id: 'readable',
+    title: 'Clear and uncluttered',
+    description: 'Pages should be easy to read: clean typography, strong contrast and no clutter.',
+  },
+  {
+    id: 'local',
+    title: 'Your numbers stay yours',
+    description: 'Most tools run in your browser and send nothing to a server.',
+  },
+  {
+    id: 'sourced',
+    title: 'Facts cite their sources',
+    description: 'Tax rates, limits and card terms link to official pages, with check dates.',
+  },
+  {
+    id: 'optional',
+    title: 'Accounts stay optional',
+    description: 'Signing in only syncs your saved items between devices. Nothing requires an account.',
+  },
+] as const;
 ---
 
-<BaseLayout title="About" description="What Oriz is, how it is built and how it is paid for." path="/about/" breadcrumbs={crumbs}>
-  <PageIntro title="About Oriz" lead="Free tools, guides, open data and card comparisons for India." />
-  <h2>What we believe</h2>
-  <ul>
-    <li>Pages should be easy to read: large text, high contrast and no clutter.</li>
-    <li>Your numbers are yours. Most tools run in your browser and send nothing to a server.</li>
-    <li>Facts need sources. Tax rates, limits and card terms link to official pages, with dates.</li>
-    <li>Accounts are optional. Signing in only syncs your saved items between devices.</li>
-  </ul>
-  <h2>How it is built</h2>
-  <p>
-    Oriz is a static site. It is built with Astro and served from Cloudflare. The source code is open on
-    <a href="https://github.com/oriz-co/oriz-in">GitHub</a> under the MIT licence.
-  </p>
-  <h2>How it is paid for</h2>
-  <p>
-    Donations from readers pay for the site. See <a href="/plans/">plans and support</a>. Any ads, affiliate links or
-    sponsors are labelled, as explained in our <a href="/legal/disclosures/">disclosures</a>.
-  </p>
-  <h2>Credits</h2>
-  <p>Patrons who ask to be credited will be listed here.</p>
+<BaseLayout
+  title="About"
+  description="What Oriz is, how it is built and how it is paid for."
+  path="/about/"
+  breadcrumbs={crumbs}
+>
+  <PageIntro title="About Oriz" lead="Free tools, guides, open data and card comparisons for India.">
+    <div class="flex flex-wrap gap-2 pt-2">
+      <span class={badgeVariants({ variant: 'secondary' })}>MIT open source</span>
+      <span class={badgeVariants({ variant: 'outline' })}>Static site on Cloudflare</span>
+      <span class={badgeVariants({ variant: 'outline' })}>Reader supported</span>
+    </div>
+  </PageIntro>
+
+  <div class="space-y-12">
+    <section aria-labelledby="about-beliefs" class="space-y-4">
+      <h2 id="about-beliefs" class="text-2xl font-bold tracking-tight">What we believe</h2>
+      <ul class="card-grid sm:grid-cols-2" role="list">
+        {
+          beliefs.map((belief) => (
+            <li class="flex items-start gap-3.5 rounded-xl border bg-card p-5 text-card-foreground shadow-xs">
+              <span class="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-lg bg-muted text-foreground">
+                {belief.id === 'readable' && <BookOpen className="size-4" aria-hidden="true" />}
+                {belief.id === 'local' && <Lock className="size-4" aria-hidden="true" />}
+                {belief.id === 'sourced' && <ShieldCheck className="size-4" aria-hidden="true" />}
+                {belief.id === 'optional' && <Users className="size-4" aria-hidden="true" />}
+              </span>
+              <div class="space-y-1">
+                <h3 class="text-base font-semibold tracking-tight">{belief.title}</h3>
+                <p class="text-sm text-muted-foreground">{belief.description}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <div class="grid gap-6 md:grid-cols-2">
+      <section
+        aria-labelledby="about-built"
+        class="flex flex-col justify-between gap-4 rounded-xl border bg-card p-6 text-card-foreground shadow-xs"
+      >
+        <div class="space-y-2.5">
+          <div class="flex items-center gap-2">
+            <Code className="size-5 text-foreground" aria-hidden="true" />
+            <h2 id="about-built" class="text-lg font-semibold tracking-tight">How it is built</h2>
+          </div>
+          <p class="text-sm text-muted-foreground">
+            Oriz is a static site. It is built with Astro and served from Cloudflare. The source code is open on
+            <a
+              href="https://github.com/oriz-co/oriz-in"
+              class="font-medium text-foreground underline underline-offset-4 hover:text-primary">GitHub</a
+            >
+            under the MIT licence.
+          </p>
+        </div>
+        <div>
+          <a href="https://github.com/oriz-co/oriz-in" class={buttonVariants({ variant: 'outline', size: 'sm' })}>
+            View source on GitHub
+            <ExternalLink className="size-3.5" aria-hidden="true" />
+          </a>
+        </div>
+      </section>
+
+      <section
+        aria-labelledby="about-funded"
+        class="flex flex-col justify-between gap-4 rounded-xl border bg-card p-6 text-card-foreground shadow-xs"
+      >
+        <div class="space-y-2.5">
+          <div class="flex items-center gap-2">
+            <Heart className="size-5 text-foreground" aria-hidden="true" />
+            <h2 id="about-funded" class="text-lg font-semibold tracking-tight">How it is paid for</h2>
+          </div>
+          <p class="text-sm text-muted-foreground">
+            Donations from readers pay for the site. See
+            <a href="/plans/" class="font-medium text-foreground underline underline-offset-4 hover:text-primary"
+              >plans and support</a
+            >. Any ads, affiliate links or sponsors are labelled, as explained in our
+            <a
+              href="/legal/disclosures/"
+              class="font-medium text-foreground underline underline-offset-4 hover:text-primary">disclosures</a
+            >.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <a href="/plans/" class={buttonVariants({ size: 'sm' })}>
+            Plans and support
+            <ArrowRight className="size-3.5" aria-hidden="true" />
+          </a>
+          <a href="/legal/disclosures/" class={buttonVariants({ variant: 'outline', size: 'sm' })}>Disclosures</a>
+        </div>
+      </section>
+    </div>
+
+    <section aria-labelledby="about-credits" class="space-y-3">
+      <h2 id="about-credits" class="text-2xl font-bold tracking-tight">Credits</h2>
+      <div class="rounded-xl border border-dashed bg-card p-6 text-card-foreground">
+        <p class="text-sm text-muted-foreground">
+          Patrons who ask to be credited will be listed here.
+          <a href="/plans/" class="font-medium text-foreground underline underline-offset-4 hover:text-primary"
+            >Learn about supporter tiers</a
+          >.
+        </p>
+      </div>
+    </section>
+  </div>
 </BaseLayout>

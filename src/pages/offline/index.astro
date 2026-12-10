@@ -1,9 +1,36 @@
 ---
+import { House, RefreshCw, WifiOff } from 'lucide-react';
+import { badgeVariants } from '@/components/ui/badge';
+import { buttonVariants } from '@/components/ui/button';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout title="Offline" description="You are offline." path="/offline/" noindex>
-  <h1>You are offline</h1>
-  <p>This page is not saved on your device. Connect to the internet and try again.</p>
-  <p><a href="/">Go to the home page</a></p>
+  <section class="mx-auto my-8 max-w-lg rounded-xl border border-dashed bg-card px-6 py-12 text-center text-card-foreground shadow-xs sm:my-16">
+    <div class="mx-auto mb-4 flex size-12 items-center justify-center rounded-lg bg-muted text-foreground">
+      <WifiOff className="size-6" aria-hidden="true" />
+    </div>
+    <span class={badgeVariants({ variant: 'secondary' })}>No connection</span>
+    <h1 class="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">You are offline</h1>
+    <p class="mt-2 text-sm text-muted-foreground">
+      This page is not saved on your device. Connect to the internet and try again.
+    </p>
+    <div class="mt-6 flex flex-wrap items-center justify-center gap-2.5">
+      <button type="button" data-reload-page class={buttonVariants()}>
+        <RefreshCw className="size-4" aria-hidden="true" />
+        Try again
+      </button>
+      <a href="/" class={buttonVariants({ variant: 'outline' })}>
+        <House className="size-4" aria-hidden="true" />
+        Go to the home page
+      </a>
+    </div>
+  </section>
+
+  <script>
+    const button = document.querySelector<HTMLButtonElement>('button[data-reload-page]');
+    button?.addEventListener('click', () => {
+      window.location.reload();
+    });
+  </script>
 </BaseLayout>

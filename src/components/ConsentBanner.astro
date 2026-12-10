@@ -1,43 +1,53 @@
 ---
-// Small own consent banner: normal flow at the top of <main>, never fixed, never a modal.
+// Own consent banner, shown as a card at the bottom of the screen (no modal, page stays usable).
 // Shown only when at least one consent-gated service (GA4, Clarity, PostHog, AdSense) is configured.
+import { buttonVariants } from '@/components/ui/button';
+
+const checkboxClass = 'size-4 shrink-0 accent-primary';
+const choices = [
+  { id: 'consent-analytics', name: 'analytics', label: 'Analytics (Google Analytics 4)' },
+  { id: 'consent-behaviour', name: 'behaviour', label: 'Behaviour (Microsoft Clarity)' },
+  { id: 'consent-surveys', name: 'surveys', label: 'Surveys and product analytics (PostHog)' },
+  { id: 'consent-ads-optout', name: 'adsOptOut', label: 'Do not show me ads' },
+];
 ---
 
-<section id="consent-banner" class="consent-banner" aria-labelledby="consent-title" hidden>
-  <h2 class="consent-banner__title" id="consent-title">Your privacy choices</h2>
-  <p>
+<section
+  id="consent-banner"
+  aria-labelledby="consent-title"
+  class="fixed inset-x-4 bottom-4 z-50 mx-auto max-h-[calc(100svh-2rem)] max-w-xl overflow-y-auto rounded-xl border bg-card p-5 text-card-foreground shadow-lg sm:right-6 sm:left-auto sm:mx-0"
+  hidden
+>
+  <h2 class="text-base font-semibold" id="consent-title">Your privacy choices</h2>
+  <p class="mt-2 text-sm text-muted-foreground">
     Cloudflare Web Analytics counts visits without cookies, and error reports are sent without personal data. With your
     permission we also use Google Analytics, Microsoft Clarity and PostHog surveys to learn which pages help. Read the
-    <a href="/legal/privacy/">privacy notice</a>.
+    <a href="/legal/privacy/" class="font-medium text-foreground underline underline-offset-4">privacy notice</a>.
   </p>
-  <div class="cluster consent-banner__actions">
-    <button type="button" class="btn" data-consent-accept>Accept analytics</button>
-    <button type="button" class="btn" data-consent-reject>Reject</button>
+  <div class="mt-4 flex flex-wrap gap-2">
+    <button type="button" class={buttonVariants()} data-consent-accept>Accept analytics</button>
+    <button type="button" class={buttonVariants({ variant: 'outline' })} data-consent-reject>Reject</button>
   </div>
-  <details class="consent-banner__details">
-    <summary>Choose what to allow</summary>
-    <fieldset class="field">
-      <legend>Optional services</legend>
-      <div class="choice">
-        <input type="checkbox" id="consent-analytics" name="analytics" />
-        <label for="consent-analytics">Analytics (Google Analytics 4)</label>
-      </div>
-      <div class="choice">
-        <input type="checkbox" id="consent-behaviour" name="behaviour" />
-        <label for="consent-behaviour">Behaviour (Microsoft Clarity)</label>
-      </div>
-      <div class="choice">
-        <input type="checkbox" id="consent-surveys" name="surveys" />
-        <label for="consent-surveys">Surveys and product analytics (PostHog)</label>
-      </div>
-      <div class="choice">
-        <input type="checkbox" id="consent-ads-optout" name="adsOptOut" />
-        <label for="consent-ads-optout">Do not show me ads</label>
-      </div>
+  <details class="mt-4">
+    <summary class="cursor-pointer text-sm font-medium">Choose what to allow</summary>
+    <fieldset class="mt-3 space-y-3">
+      <legend class="mb-2 text-sm font-medium">Optional services</legend>
+      {
+        choices.map((choice) => (
+          <div class="flex items-center gap-2">
+            <input type="checkbox" class={checkboxClass} id={choice.id} name={choice.name} />
+            <label for={choice.id} class="text-sm">
+              {choice.label}
+            </label>
+          </div>
+        ))
+      }
     </fieldset>
-    <button type="button" class="btn btn--secondary" data-consent-save>Save choices</button>
+    <button type="button" class:list={[buttonVariants({ variant: 'secondary' }), 'mt-4']} data-consent-save>
+      Save choices
+    </button>
   </details>
-  <p class="visually-hidden" role="status" id="consent-status"></p>
+  <p class="sr-only" role="status" id="consent-status"></p>
 </section>
 
 <script>

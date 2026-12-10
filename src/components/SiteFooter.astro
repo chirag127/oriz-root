@@ -1,48 +1,61 @@
 ---
-import { CONTACT_ADDRESSES, LEGAL_NAV, SITE } from '../lib/site';
+import { buttonVariants } from '@/components/ui/button';
+import { FOOTER_COLUMNS } from '../lib/nav';
+import { CONTACT_ADDRESSES, SITE } from '../lib/site';
 import MailLink from './MailLink.astro';
 import NewsletterForm from './NewsletterForm.astro';
 
 const year = new Date().getFullYear();
 const footerContacts = CONTACT_ADDRESSES.filter((c) => ['hello', 'support', 'privacy', 'security'].includes(c.user));
+const linkClass = 'text-muted-foreground transition-colors hover:text-foreground hover:underline underline-offset-4';
 ---
 
-<footer class="site-footer">
-  <div class="container">
-    <div class="site-footer__grid">
-      <section aria-labelledby="footer-contact">
-        <h2 id="footer-contact">Contact</h2>
-        <ul class="site-footer__list">
+<footer class="mt-16 border-t">
+  <div class="mx-auto grid max-w-7xl gap-10 px-4 py-10 sm:px-6 md:grid-cols-2 lg:grid-cols-5 lg:px-8">
+    <div class="space-y-6 lg:col-span-2">
+      <div class="space-y-2">
+        <a href="/" class="text-base font-bold tracking-tight">{SITE.name}</a>
+        <p class="max-w-sm text-sm text-muted-foreground">{SITE.tagline}</p>
+      </div>
+      <section aria-labelledby="footer-contact" class="space-y-3">
+        <h2 id="footer-contact" class="text-sm font-semibold">Contact</h2>
+        <ul class="space-y-2 text-sm">
           {
             footerContacts.map((c) => (
               <li>
-                {c.role}: <MailLink user={c.user} domain={c.domain} />
+                <span class="text-muted-foreground">{c.role}:</span> <MailLink user={c.user} domain={c.domain} />
               </li>
             ))
           }
-          <li><a href="/contact/">All contact addresses</a></li>
+          <li><a href="/contact/" class={linkClass}>All contact addresses</a></li>
         </ul>
       </section>
-      <nav aria-labelledby="footer-legal">
-        <h2 id="footer-legal">About and legal</h2>
-        <ul class="site-footer__list">
-          {
-            LEGAL_NAV.map((item) => (
-              <li>
-                <a href={item.href}>{item.label}</a>
-              </li>
-            ))
-          }
-        </ul>
-      </nav>
-      <div>
-        <NewsletterForm />
-        <p>
-          <button type="button" class="btn btn--secondary site-footer__action" data-consent-open>Cookie settings</button>
-        </p>
-      </div>
+      <NewsletterForm />
+      <button type="button" class={buttonVariants({ variant: 'outline', size: 'sm' })} data-consent-open>
+        Cookie settings
+      </button>
     </div>
-    <p class="site-footer__meta">
+    {
+      FOOTER_COLUMNS.map((column) => (
+        <nav aria-labelledby={column.id} class="space-y-3">
+          <h2 id={column.id} class="text-sm font-semibold">
+            {column.heading}
+          </h2>
+          <ul class="space-y-2 text-sm">
+            {column.links.map((link) => (
+              <li>
+                <a href={link.href} class={linkClass}>
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ))
+    }
+  </div>
+  <div class="border-t">
+    <p class="mx-auto max-w-7xl px-4 py-4 text-sm text-muted-foreground sm:px-6 lg:px-8">
       © {year} {SITE.name}. Free tools and guides for India. Code under the MIT licence.
     </p>
   </div>

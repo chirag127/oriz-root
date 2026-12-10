@@ -1,11 +1,60 @@
 ---
-// Home is a storefront: supporter plans first, then a directory of every section and tool.
+// Home page: feature-rich shadcn/ui landing page with search + Ctrl+K trigger, tool groups,
+// open datasets and card highlights, guide hubs placeholder, AI teaser and supporter plans.
+import {
+  ArrowRight,
+  BookOpen,
+  Bot,
+  Braces,
+  Briefcase,
+  Calculator,
+  Check,
+  CreditCard,
+  Database,
+  FileText,
+  GraduationCap,
+  Heart,
+  HeartPulse,
+  Landmark,
+  Laptop,
+  Leaf,
+  LifeBuoy,
+  Plane,
+  Scale,
+  Search,
+  Sparkles,
+  Users,
+  Wallet,
+  Wrench,
+} from 'lucide-react';
+import { badgeVariants } from '@/components/ui/badge';
+import { buttonVariants } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
+import { formatNumber } from '../cards/format';
+import { getIssuers, loadAllCards } from '../cards/loader';
+import { issuerPath } from '../cards/paths';
+import { DATASETS } from '../data/registry';
+import { datasetPath, formatCheckedDate } from '../data/schema';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { BLOG_HUBS, TOOLS_NAV_ITEMS } from '../lib/nav';
 import { SITE } from '../lib/site';
 import { DONATION_TIERS, formatRupees, groupTools, loadToolDirectory, sectionDirectory } from '../lib/storefront';
 
 const sections = sectionDirectory();
-const toolGroups = groupTools(loadToolDirectory());
+const allTools = loadToolDirectory();
+const toolGroups = groupTools(allTools);
+const cards = loadAllCards();
+const issuers = getIssuers();
+const verifiedCards = cards.filter((card) => card.meta.confidence !== 'low').length;
+const topIssuers = issuers.slice(0, 6);
+
+const toolCountsByHref: Record<string, string> = {
+  '/tools/finance/': `${allTools.filter((t) => t.href.startsWith('/tools/finance/')).length} tools`,
+  '/tools/dev/': `${allTools.filter((t) => t.href.startsWith('/tools/dev/')).length} tools`,
+  '/tools/files/': `${allTools.filter((t) => t.href.startsWith('/tools/files/')).length} tools`,
+  '/tools/finance/#cat-tax': 'Tax & savings',
+};
+
 const jsonLd = [
   {
     '@context': 'https://schema.org',
@@ -18,65 +67,504 @@ const jsonLd = [
 ---
 
 <BaseLayout title={SITE.name} description={SITE.tagline} path="/" jsonLd={jsonLd}>
-  <h1>Free tools, guides and data for India</h1>
-  <p>
-    {SITE.tagline} Everything is free and easy to read. Most tools run in your browser and send nothing to a server.
-  </p>
+  <div class="space-y-16 pb-4">
+    {/* Hero block */}
+    <section aria-labelledby="home-hero" class="space-y-8 border-b pb-12 pt-2 sm:pt-6">
+      <div class="mx-auto max-w-3xl space-y-5 text-center">
+        <div class="flex flex-wrap items-center justify-center gap-2">
+          <span class={badgeVariants({ variant: 'secondary' })}>Free forever</span>
+          <span class={badgeVariants({ variant: 'outline' })}>Runs in your browser</span>
+          <span class={badgeVariants({ variant: 'outline' })}>Built for India</span>
+        </div>
 
-  <section aria-labelledby="home-plans" class="stack">
-    <h2 id="home-plans">Keep Oriz free</h2>
-    <p>Oriz has no paywall. Readers who can afford it pay for data checks and new tools.</p>
-    <ul class="card-grid" role="list">
+        <h1 id="home-hero" class="text-3xl font-bold tracking-tight text-balance sm:text-5xl">
+          Free tools, guides and data for India
+        </h1>
+
+        <p class="mx-auto max-w-2xl text-base text-muted-foreground sm:text-lg">
+          {SITE.tagline} Everything is free, fast and open source. Most calculators and file tools run locally in your
+          browser and send nothing to a server.
+        </p>
+
+        {/* Hero search trigger with Ctrl+K hint + full-text search fallback */}
+        <div class="mx-auto flex w-full max-w-xl flex-col gap-2.5 pt-2 sm:flex-row sm:items-center">
+          <a
+            href="/search/"
+            data-open-command
+            class="flex h-11 min-w-0 items-center justify-between gap-3 rounded-lg border border-input bg-card px-3.5 text-sm text-muted-foreground shadow-xs transition-colors hover:border-foreground/30 hover:text-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none sm:flex-1"
+          >
+            <span class="flex min-w-0 items-center gap-2.5">
+              <Search className="size-4 shrink-0" aria-hidden="true" />
+              <span class="truncate">Search tools, datasets, cards or guides...</span>
+            </span>
+            <kbd
+              class="hidden shrink-0 items-center gap-1 rounded-sm border bg-muted px-1.5 py-0.5 font-sans text-xs font-medium text-foreground sm:inline-flex"
+            >
+              Ctrl K
+            </kbd>
+          </a>
+          <a href="/search/" class={cn(buttonVariants({ size: 'lg' }), 'h-11 shrink-0')}>
+            Search site
+            <ArrowRight className="size-4" aria-hidden="true" />
+          </a>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
+          <a href="/tools/" class={buttonVariants({ variant: 'outline', size: 'sm' })}>Browse all tools</a>
+          <a href="/cards/compare/" class={buttonVariants({ variant: 'outline', size: 'sm' })}>Compare cards</a>
+          <a href="/data/" class={buttonVariants({ variant: 'outline', size: 'sm' })}>Open datasets</a>
+          <a href="/ai/" class={buttonVariants({ variant: 'outline', size: 'sm' })}>Try AI chat</a>
+        </div>
+      </div>
+
+      {/* Compact key figures strip */}
+      <div class="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <a
+          href="/tools/"
+          class="group min-w-0 rounded-xl border bg-card p-4 text-card-foreground shadow-xs transition-colors hover:border-foreground/30"
+        >
+          <p class="text-xl font-bold tracking-tight tabular-nums sm:text-2xl">{allTools.length}</p>
+          <p class="mt-0.5 text-sm text-muted-foreground group-hover:text-foreground">In-browser tools</p>
+        </a>
+        <a
+          href="/cards/"
+          class="group min-w-0 rounded-xl border bg-card p-4 text-card-foreground shadow-xs transition-colors hover:border-foreground/30"
+        >
+          <p class="text-xl font-bold tracking-tight tabular-nums sm:text-2xl">{formatNumber(cards.length)}</p>
+          <p class="mt-0.5 text-sm text-muted-foreground group-hover:text-foreground">
+            Cards across {formatNumber(issuers.length)} issuers
+          </p>
+        </a>
+        <a
+          href="/data/"
+          class="group min-w-0 rounded-xl border bg-card p-4 text-card-foreground shadow-xs transition-colors hover:border-foreground/30"
+        >
+          <p class="text-xl font-bold tracking-tight tabular-nums sm:text-2xl">{DATASETS.length}</p>
+          <p class="mt-0.5 text-sm text-muted-foreground group-hover:text-foreground">Official open datasets</p>
+        </a>
+        <a
+          href="/about/"
+          class="group min-w-0 rounded-xl border bg-card p-4 text-card-foreground shadow-xs transition-colors hover:border-foreground/30"
+        >
+          <p class="text-xl font-bold tracking-tight sm:text-2xl">No paywall</p>
+          <p class="mt-0.5 text-sm text-muted-foreground group-hover:text-foreground">
+            No sign-up needed, MIT source
+          </p>
+        </a>
+      </div>
+    </section>
+
+    {/* Tool groups + full directory */}
+    <section aria-labelledby="home-tools" class="space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div class="space-y-1">
+          <h2 id="home-tools" class="text-2xl font-bold tracking-tight">Tools that run on your device</h2>
+          <p class="max-w-2xl text-sm text-muted-foreground">
+            Calculators, developer utilities and file tools. Your numbers and files stay in your browser.
+          </p>
+        </div>
+        <a href="/tools/" class={buttonVariants({ variant: 'outline', size: 'sm' })}>
+          All tools
+          <ArrowRight className="size-4" aria-hidden="true" />
+        </a>
+      </div>
+
+      <ul class="card-grid sm:grid-cols-2 lg:grid-cols-4" role="list">
+        {
+          TOOLS_NAV_ITEMS.map((item) => (
+            <li class="flex">
+              <a
+                href={item.href}
+                class="group flex w-full flex-col justify-between gap-4 rounded-xl border bg-card p-5 text-card-foreground shadow-xs transition-colors hover:border-foreground/30"
+              >
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="flex size-9 items-center justify-center rounded-lg bg-muted text-foreground">
+                      {item.label === 'Finance' && <Calculator className="size-4" aria-hidden="true" />}
+                      {item.label === 'Developer' && <Braces className="size-4" aria-hidden="true" />}
+                      {item.label === 'PDF and files' && <FileText className="size-4" aria-hidden="true" />}
+                      {item.label === 'India' && <Landmark className="size-4" aria-hidden="true" />}
+                    </span>
+                    {toolCountsByHref[item.href] && (
+                      <span class={badgeVariants({ variant: 'secondary' })}>{toolCountsByHref[item.href]}</span>
+                    )}
+                  </div>
+                  <div class="space-y-1">
+                    <h3 class="font-semibold tracking-tight group-hover:underline underline-offset-4">{item.label}</h3>
+                    <p class="text-sm text-muted-foreground">{item.description}</p>
+                  </div>
+                </div>
+                <span class="inline-flex items-center gap-1 text-sm font-medium text-foreground">
+                  Open {item.label.toLowerCase()}
+                  <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+
       {
-        DONATION_TIERS.map((tier) => (
-          <li class="card">
-            <h3>{tier.name}</h3>
-            <p>
-              <strong>{tier.cadence}</strong>
-              {tier.suggestedRupees === null ? ', any amount' : `, suggested ${formatRupees(tier.suggestedRupees)}`}
+        toolGroups.length > 0 && (
+          <div class="space-y-5 pt-2">
+            {toolGroups.map((group) => (
+              <div class="rounded-xl border bg-card p-5 text-card-foreground shadow-xs">
+                <div class="mb-3 flex flex-wrap items-center justify-between gap-2 border-b pb-3">
+                  <h3 class="text-base font-semibold tracking-tight">{group.group}</h3>
+                  <span class={badgeVariants({ variant: 'outline' })}>{group.tools.length} tools</span>
+                </div>
+                <ul class="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                  {group.tools.map((tool) => (
+                    <li>
+                      <a
+                        href={tool.href}
+                        class="block rounded-lg p-2.5 transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                      >
+                        <span class="block text-sm font-medium text-foreground">{tool.title}</span>
+                        {tool.description && (
+                          <span class="mt-0.5 line-clamp-2 block text-xs text-muted-foreground">
+                            {tool.description}
+                          </span>
+                        )}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        )
+      }
+    </section>
+
+    {/* Open Data & Cards highlights */}
+    <section aria-labelledby="home-data-cards" class="space-y-6">
+      <div class="space-y-1">
+        <h2 id="home-data-cards" class="text-2xl font-bold tracking-tight">Verified reference data and cards</h2>
+        <p class="max-w-2xl text-sm text-muted-foreground">
+          Structured datasets with official sources and check dates, plus independent Indian card comparisons with zero
+          affiliate links.
+        </p>
+      </div>
+
+      <div class="grid gap-6 lg:grid-cols-2">
+        {/* Data highlight card */}
+        <article class="flex min-w-0 flex-col justify-between gap-6 rounded-xl border bg-card p-5 text-card-foreground shadow-xs sm:p-6">
+          <div class="min-w-0 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="inline-flex items-center gap-2 text-base font-semibold tracking-tight">
+                <Database className="size-4 shrink-0" aria-hidden="true" />
+                Open reference datasets
+              </h3>
+              <span class={badgeVariants({ variant: 'secondary' })}>JSON & CSV</span>
+            </div>
+            <p class="text-sm text-muted-foreground">
+              Official tax slabs, RBI policy rates, Indian bank codes and developer tables. Each one links to its
+              primary source.
             </p>
-            <p>{tier.perks[tier.perks.length - 1]}</p>
-          </li>
-        ))
-      }
-    </ul>
-    <p><a class="btn" href="/plans/">See plans and ways to give</a></p>
-  </section>
-
-  <section aria-labelledby="home-sections">
-    <h2 id="home-sections">Everything on Oriz</h2>
-    <ul class="card-grid" role="list">
-      {
-        sections.map((item) => (
-          <li class="card">
-            <h3>
-              <a href={item.href}>{item.label}</a>
-            </h3>
-            <p>{item.summary}</p>
-          </li>
-        ))
-      }
-    </ul>
-  </section>
-
-  {
-    toolGroups.length > 0 && (
-      <section aria-labelledby="home-tools">
-        <h2 id="home-tools">All tools</h2>
-        {toolGroups.map((group) => (
-          <>
-            <h3>{group.group}</h3>
-            <ul>
-              {group.tools.map((tool) => (
-                <li>
-                  <a href={tool.href}>{tool.title}</a>
-                  {tool.description && <>: {tool.description}</>}
-                </li>
-              ))}
+            <ul class="divide-y rounded-lg border">
+              {
+                DATASETS.map((dataset) => (
+                  <li>
+                    <a
+                      href={datasetPath(dataset.slug)}
+                      class="flex items-center justify-between gap-3 px-3.5 py-2.5 text-sm transition-colors hover:bg-muted"
+                    >
+                      <span class="min-w-0">
+                        <span class="block truncate font-medium text-foreground">{dataset.title}</span>
+                        <span class="block text-xs text-muted-foreground">
+                          {dataset.category} · Checked {formatCheckedDate(dataset.checked)}
+                        </span>
+                      </span>
+                      <span class="shrink-0 text-xs font-medium text-foreground tabular-nums">
+                        {formatNumber(dataset.rows.length)} rows
+                      </span>
+                    </a>
+                  </li>
+                ))
+              }
             </ul>
-          </>
-        ))}
-      </section>
-    )
-  }
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <a href="/data/" class={buttonVariants({ size: 'sm' })}>
+              Explore all datasets
+              <ArrowRight className="size-4" aria-hidden="true" />
+            </a>
+          </div>
+        </article>
+
+        {/* Cards highlight card */}
+        <article class="flex min-w-0 flex-col justify-between gap-6 rounded-xl border bg-card p-5 text-card-foreground shadow-xs sm:p-6">
+          <div class="min-w-0 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="inline-flex items-center gap-2 text-base font-semibold tracking-tight">
+                <CreditCard className="size-4 shrink-0" aria-hidden="true" />
+                Indian cards directory
+              </h3>
+              <span class={badgeVariants({ variant: 'secondary' })}>No affiliate links</span>
+            </div>
+            <p class="text-sm text-muted-foreground">
+              Compare credit, debit, prepaid and forex cards on fees, rewards, lounge access and devaluation history.
+              Oriz earns nothing from card applications.
+            </p>
+
+            <div class="grid grid-cols-3 gap-2">
+              <div class="min-w-0 rounded-lg border p-2.5 sm:p-3">
+                <p class="text-base font-bold tabular-nums sm:text-lg">{formatNumber(cards.length)}</p>
+                <p class="text-xs text-muted-foreground">Total cards</p>
+              </div>
+              <div class="min-w-0 rounded-lg border p-2.5 sm:p-3">
+                <p class="text-base font-bold tabular-nums sm:text-lg">{formatNumber(issuers.length)}</p>
+                <p class="text-xs text-muted-foreground">Issuers</p>
+              </div>
+              <div class="min-w-0 rounded-lg border p-2.5 sm:p-3">
+                <p class="text-base font-bold tabular-nums sm:text-lg">{formatNumber(verifiedCards)}</p>
+                <p class="text-xs text-muted-foreground">Verified</p>
+              </div>
+            </div>
+
+            {
+              topIssuers.length > 0 && (
+                <div class="min-w-0 space-y-2">
+                  <p class="text-xs font-medium text-muted-foreground">Top issuers in the catalogue</p>
+                  <div class="flex flex-wrap gap-1.5">
+                    {topIssuers.map((issuer) => (
+                      <a
+                        href={issuerPath(issuer.id)}
+                        class={cn(
+                          badgeVariants({ variant: 'outline' }),
+                          'h-auto max-w-full whitespace-normal py-1 text-left',
+                        )}
+                      >
+                        {issuer.name} ({issuer.totalCards})
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              )
+            }
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <a href="/cards/" class={buttonVariants({ size: 'sm' })}>
+              Browse cards
+              <ArrowRight className="size-4" aria-hidden="true" />
+            </a>
+            <a href="/cards/compare/" class={buttonVariants({ variant: 'outline', size: 'sm' })}>Compare side by side</a>
+            <a href="/cards/issuers/" class={buttonVariants({ variant: 'outline', size: 'sm' })}>By issuer</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    {/* Latest guides placeholder + 9 hubs */}
+    <section aria-labelledby="home-guides" class="space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div class="space-y-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <h2 id="home-guides" class="text-2xl font-bold tracking-tight">Latest guides</h2>
+            <span class={badgeVariants({ variant: 'secondary' })}>Coming soon</span>
+          </div>
+          <p class="max-w-2xl text-sm text-muted-foreground">
+            Plain-language explainers across nine everyday topics are being written. Browse the upcoming hubs below.
+          </p>
+        </div>
+        <a href="/blog/" class={buttonVariants({ variant: 'outline', size: 'sm' })}>
+          Guides hub
+          <ArrowRight className="size-4" aria-hidden="true" />
+        </a>
+      </div>
+
+      <ul class="card-grid sm:grid-cols-2 lg:grid-cols-3" role="list">
+        {
+          BLOG_HUBS.map((hub) => (
+            <li class="flex">
+              <a
+                href={hub.href}
+                class="group flex w-full items-start gap-3.5 rounded-xl border bg-card p-4 text-card-foreground shadow-xs transition-colors hover:border-foreground/30"
+              >
+                <span class="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg bg-muted text-foreground">
+                  {hub.label === 'Money' && <Wallet className="size-4" aria-hidden="true" />}
+                  {hub.label === 'Work and business' && <Briefcase className="size-4" aria-hidden="true" />}
+                  {hub.label === 'Tech' && <Laptop className="size-4" aria-hidden="true" />}
+                  {hub.label === 'Government and law' && <Scale className="size-4" aria-hidden="true" />}
+                  {hub.label === 'Learning' && <GraduationCap className="size-4" aria-hidden="true" />}
+                  {hub.label === 'Health' && <HeartPulse className="size-4" aria-hidden="true" />}
+                  {hub.label === 'Family' && <Users className="size-4" aria-hidden="true" />}
+                  {hub.label === 'Home, land and planet' && <Leaf className="size-4" aria-hidden="true" />}
+                  {hub.label === 'Lifestyle and leisure' && <Plane className="size-4" aria-hidden="true" />}
+                </span>
+                <span class="min-w-0 space-y-1">
+                  <span class="block text-sm font-semibold group-hover:underline underline-offset-4">{hub.label}</span>
+                  <span class="block text-xs text-muted-foreground">{hub.description}</span>
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    {/* AI chat teaser */}
+    <section aria-labelledby="home-ai">
+      <div
+        class="grid gap-6 rounded-xl border bg-card p-6 text-card-foreground shadow-xs sm:p-8 lg:grid-cols-[1fr_auto] lg:items-center"
+      >
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class={badgeVariants({ variant: 'secondary' })}>
+              <Sparkles className="size-3" aria-hidden="true" />
+              Browser-side AI chat
+            </span>
+            <span class={badgeVariants({ variant: 'outline' })}>No account needed</span>
+          </div>
+          <h2 id="home-ai" class="text-2xl font-bold tracking-tight">Ask AI about any Oriz page</h2>
+          <p class="max-w-2xl text-sm text-muted-foreground">
+            Your browser connects directly to the AI provider. Oriz runs no AI server and stores none of your messages.
+            Starts free and anonymous, with Puter and bring-your-own-key options when you need higher limits.
+          </p>
+          <ul class="flex flex-wrap gap-x-5 gap-y-1.5 pt-1 text-xs text-muted-foreground">
+            <li class="inline-flex items-center gap-1.5">
+              <Check className="size-3.5 text-foreground" aria-hidden="true" />
+              Free first tier via gpt4free
+            </li>
+            <li class="inline-flex items-center gap-1.5">
+              <Check className="size-3.5 text-foreground" aria-hidden="true" />
+              Optional Puter or own API key
+            </li>
+            <li class="inline-flex items-center gap-1.5">
+              <Check className="size-3.5 text-foreground" aria-hidden="true" />
+              Keys stay in your browser only
+            </li>
+          </ul>
+        </div>
+        <div class="flex flex-wrap gap-2.5 lg:flex-col">
+          <a href="/ai/" class={buttonVariants({ size: 'lg' })}>
+            <Bot className="size-4" aria-hidden="true" />
+            Open AI chat
+          </a>
+          <a href="/ai/#ai-how" class={buttonVariants({ variant: 'outline', size: 'lg' })}>How it works</a>
+        </div>
+      </div>
+    </section>
+
+    {/* Complete section directory */}
+    <section aria-labelledby="home-sections" class="space-y-6">
+      <div class="space-y-1">
+        <h2 id="home-sections" class="text-2xl font-bold tracking-tight">Everything on Oriz</h2>
+        <p class="max-w-2xl text-sm text-muted-foreground">
+          Jump straight into any major section of the site, including help articles and the plain-language glossary.
+        </p>
+      </div>
+      <ul class="card-grid sm:grid-cols-2 lg:grid-cols-3" role="list">
+        {
+          sections.map((item) => (
+            <li class="flex">
+              <a
+                href={item.href}
+                class="group flex w-full flex-col justify-between gap-3 rounded-xl border bg-card p-5 text-card-foreground shadow-xs transition-colors hover:border-foreground/30"
+              >
+                <div class="space-y-2">
+                  <div class="flex items-center gap-2">
+                    <span class="flex size-8 items-center justify-center rounded-md bg-muted text-foreground">
+                      {item.label === 'Tools' && <Wrench className="size-4" aria-hidden="true" />}
+                      {item.label === 'Guides' && <BookOpen className="size-4" aria-hidden="true" />}
+                      {item.label === 'Data' && <Database className="size-4" aria-hidden="true" />}
+                      {item.label === 'Cards' && <CreditCard className="size-4" aria-hidden="true" />}
+                      {item.label === 'AI' && <Bot className="size-4" aria-hidden="true" />}
+                      {item.label === 'Help' && <LifeBuoy className="size-4" aria-hidden="true" />}
+                    </span>
+                    <h3 class="font-semibold tracking-tight group-hover:underline underline-offset-4">{item.label}</h3>
+                  </div>
+                  <p class="text-sm text-muted-foreground">{item.summary}</p>
+                </div>
+                <span class="inline-flex items-center gap-1 text-xs font-medium text-foreground">
+                  Go to {item.label.toLowerCase()}
+                  <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    {/* Support Oriz section */}
+    <section aria-labelledby="home-plans" class="space-y-6 border-t pt-12">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div class="space-y-1">
+          <div class="flex items-center gap-2">
+            <h2 id="home-plans" class="text-2xl font-bold tracking-tight">Keep Oriz free</h2>
+            <span class={badgeVariants({ variant: 'secondary' })}>Reader funded</span>
+          </div>
+          <p class="max-w-2xl text-sm text-muted-foreground">
+            Oriz has no paywall and no investors. Readers who can afford it help pay for data checks, hosting and new
+            tools.
+          </p>
+        </div>
+        <a href="/plans/" class={buttonVariants({ variant: 'outline', size: 'sm' })}>
+          Full supporter details
+          <ArrowRight className="size-4" aria-hidden="true" />
+        </a>
+      </div>
+
+      <ul class="card-grid md:grid-cols-3" role="list">
+        {
+          DONATION_TIERS.map((tier) => (
+            <li
+              class:list={[
+                'flex flex-col justify-between gap-4 rounded-xl border bg-card p-6 text-card-foreground shadow-xs',
+                tier.id === 'supporter' && 'border-foreground/30 ring-1 ring-foreground/10',
+              ]}
+            >
+              <div class="space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="text-base font-semibold tracking-tight">{tier.name}</h3>
+                  <span class={badgeVariants({ variant: tier.id === 'supporter' ? 'default' : 'secondary' })}>
+                    {tier.cadence}
+                  </span>
+                </div>
+                <p class="text-2xl font-bold tracking-tight">
+                  {tier.suggestedRupees === null ? (
+                    'Any amount'
+                  ) : (
+                    <>
+                      {formatRupees(tier.suggestedRupees)}
+                      <span class="text-sm font-normal text-muted-foreground"> / month suggested</span>
+                    </>
+                  )}
+                </p>
+                <p class="text-sm text-muted-foreground">{tier.perks[tier.perks.length - 1]}</p>
+              </div>
+              <a
+                href="/plans/"
+                class={buttonVariants({ variant: tier.id === 'supporter' ? 'default' : 'outline', size: 'sm' })}
+              >
+                Support as {tier.name}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <a href="/plans/" class={buttonVariants()}>
+          <Heart className="size-4" aria-hidden="true" />
+          See plans and ways to give
+        </a>
+        <a href="/about/" class={buttonVariants({ variant: 'outline' })}>How Oriz is built and funded</a>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const trigger = document.querySelector<HTMLAnchorElement>('a[data-open-command]');
+    trigger?.addEventListener('click', (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      const opened = !window.dispatchEvent(
+        new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true, cancelable: true }),
+      );
+      if (opened) event.preventDefault();
+    });
+  </script>
 </BaseLayout>

@@ -2,24 +2,34 @@
 // Kit (ConvertKit) form. Hidden until PUBLIC_KIT_FORM_ID is set.
 // Endpoint shape https://app.kit.com/forms/<id>/subscriptions with field email_address [LIKELY: Kit embed markup];
 // confirm against the form's own embed code before launch.
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+
 const formId = import.meta.env.PUBLIC_KIT_FORM_ID;
 ---
 
 {
   formId && (
-    <section class="newsletter-box" aria-labelledby="newsletter-title">
-      <h2 class="newsletter-box__title" id="newsletter-title">
-        Get new guides by email
-      </h2>
-      <p>One short email when new guides or tools go live. Unsubscribe at any time.</p>
-      <form action={`https://app.kit.com/forms/${encodeURIComponent(formId)}/subscriptions`} method="post">
-        <div class="field">
-          <label for="newsletter-email">Email address</label>
-          <input class="input" id="newsletter-email" name="email_address" type="email" autocomplete="email" required />
+    <section aria-labelledby="newsletter-title" class="space-y-3 rounded-xl border bg-card p-4 text-card-foreground">
+      <div class="space-y-1">
+        <h2 class="text-sm font-semibold" id="newsletter-title">
+          Get new guides by email
+        </h2>
+        <p class="text-sm text-muted-foreground">
+          One short email when new guides or tools go live. Unsubscribe at any time.
+        </p>
+      </div>
+      <form
+        action={`https://app.kit.com/forms/${encodeURIComponent(formId)}/subscriptions`}
+        method="post"
+        class="flex flex-col gap-2 sm:flex-row sm:items-end"
+      >
+        <div class="grid flex-1 gap-1.5">
+          <Label htmlFor="newsletter-email">Email address</Label>
+          <Input id="newsletter-email" name="email_address" type="email" autoComplete="email" required />
         </div>
-        <button class="btn" type="submit">
-          Subscribe
-        </button>
+        <Button type="submit">Subscribe</Button>
       </form>
     </section>
   )

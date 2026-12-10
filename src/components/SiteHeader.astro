@@ -1,39 +1,11 @@
 ---
-import { PRIMARY_NAV, SITE, isNavItemActive } from '../lib/site';
+// Site header: one React island (shadcn NavigationMenu mega menu, Ctrl+K CommandDialog, Sheet menu on
+// small screens, mode toggle). Links come from src/lib/nav.ts.
+import { SiteHeaderBar } from './SiteHeaderBar';
 import { isAuthConfigured } from '../features/auth/config';
 
-const pathname = Astro.url.pathname;
 // Sign-in link only when every required PUBLIC_FIREBASE_* value is set.
 const authOn = isAuthConfigured(import.meta.env);
 ---
 
-<header class="site-header">
-  <div class="container site-header__inner">
-    <a class="site-brand" href="/">{SITE.domain}</a>
-    <nav class="site-nav" aria-label="Main">
-      <ul>
-        {
-          PRIMARY_NAV.map((item) => (
-            <li>
-              <a href={item.href} aria-current={isNavItemActive(pathname, item.href) ? 'page' : undefined}>
-                {item.label}
-              </a>
-            </li>
-          ))
-        }
-        <li>
-          <a href="/search/" aria-current={isNavItemActive(pathname, '/search/') ? 'page' : undefined}>Search</a>
-        </li>
-        {
-          authOn && (
-            <li>
-              <a href="/account/" data-auth-link aria-current={isNavItemActive(pathname, '/account/') ? 'page' : undefined}>
-                Sign in
-              </a>
-            </li>
-          )
-        }
-      </ul>
-    </nav>
-  </div>
-</header>
+<SiteHeaderBar client:load pathname={Astro.url.pathname} authOn={authOn} />

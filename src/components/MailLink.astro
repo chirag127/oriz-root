@@ -1,17 +1,24 @@
 ---
 // Lightly obfuscated mailto link: the address is not in the HTML as one string.
 // A small script builds the real mailto href; without JS the link goes to /contact/.
+import { cn } from '@/lib/utils';
 import { buildMailtoDisplay } from '../lib/site';
 
 export interface Props {
   user: string;
   domain: string;
+  class?: string;
 }
 
-const { user, domain } = Astro.props;
+const { user, domain, class: className } = Astro.props;
 ---
 
-<a href="/contact/" data-mail-user={user} data-mail-domain={domain}>{buildMailtoDisplay(user, domain)}</a>
+<a
+  href="/contact/"
+  class={cn('font-medium underline underline-offset-4', className)}
+  data-mail-user={user}
+  data-mail-domain={domain}>{buildMailtoDisplay(user, domain)}</a
+>
 
 <script>
   import { buildMailtoHref } from '../lib/site';

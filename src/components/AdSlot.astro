@@ -1,6 +1,7 @@
 ---
 // Reserved, labelled ad area. Renders nothing unless PUBLIC_ADS_ENABLED=true and an AdSense client is set.
 // AdSense Auto ads load from BaseLayout only after the visitor has not opted out (consent choice adsOptOut).
+// The min height reserves the space so the page does not jump when an ad fills it.
 import { isAdsEnabled } from '../lib/site';
 
 const enabled = isAdsEnabled(import.meta.env.PUBLIC_ADS_ENABLED) && Boolean(import.meta.env.PUBLIC_ADSENSE_CLIENT);
@@ -8,8 +9,13 @@ const enabled = isAdsEnabled(import.meta.env.PUBLIC_ADS_ENABLED) && Boolean(impo
 
 {
   enabled && (
-    <aside class="ad-slot" aria-label="Advertisement" data-ad-slot data-pagefind-ignore="all">
-      <p class="ad-slot__label">Advertisement</p>
+    <aside
+      class="my-6 min-h-72 rounded-xl border border-dashed p-4"
+      aria-label="Advertisement"
+      data-ad-slot
+      data-pagefind-ignore="all"
+    >
+      <p class="text-xs font-medium tracking-wide text-muted-foreground uppercase">Advertisement</p>
     </aside>
   )
 }

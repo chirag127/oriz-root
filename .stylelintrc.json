@@ -1,3 +1,23 @@
 {
-  "extends": ["./vendor/clear-paper/stylelint.json"]
+  "rules": {
+    "at-rule-no-unknown": [
+      true,
+      {
+        "ignoreAtRules": [
+          "theme",
+          "custom-variant",
+          "apply",
+          "utility",
+          "variant",
+          "plugin",
+          "source",
+          "config",
+          "reference",
+          "tailwind",
+          "layer"
+        ]
+      }
+    ],
+    "no-invalid-double-slash-comments": true
+  }
 }

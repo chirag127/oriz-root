@@ -1,6 +1,29 @@
 import { useCallback, useEffect, useId, useState } from 'react';
+import {
+  CircleCheckIcon,
+  CircleXIcon,
+  DownloadIcon,
+  InfoIcon,
+  Loader2Icon,
+  LogOutIcon,
+  MailIcon,
+  RefreshCwIcon,
+  Trash2Icon,
+  TriangleAlertIcon,
+} from 'lucide-react';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { Checkbox } from '@/components/ui/checkbox';
+import { Field, FieldDescription, FieldError, FieldLabel } from '@/components/ui/field';
+import { Input } from '@/components/ui/input';
+import { Separator } from '@/components/ui/separator';
+import type { SyncEvent } from './background-sync';
 import type { FirebaseWebConfig } from './config';
 import { describeAuthError } from './errors';
+import type { ProviderId, SignedInUser } from './firebase-client';
 import {
   clearLocalState,
   deletePreset,
@@ -14,8 +37,6 @@ import {
 } from './local-store';
 import { isPendingDelete } from './session-flags';
 import type { PresetValue } from './sync-model';
-import type { ProviderId, SignedInUser } from './firebase-client';
-import type { SyncEvent } from './background-sync';
 
 export interface AccountPanelProps {
   readonly config: FirebaseWebConfig | null;
@@ -44,25 +65,21 @@ function readSnapshot(): DeviceSnapshot {
 }
 
 function StatusIcon({ tone }: { readonly tone: BannerTone }) {
-  const symbol = tone === 'success' ? '✓' : tone === 'error' ? '✕' : tone === 'warning' ? '!' : 'i';
-  return (
-    <span className="alert__icon" aria-hidden="true">
-      {symbol}
-    </span>
-  );
+  if (tone === 'success') return <CircleCheckIcon aria-hidden="true" />;
+  if (tone === 'error') return <CircleXIcon aria-hidden="true" />;
+  if (tone === 'warning') return <TriangleAlertIcon aria-hidden="true" />;
+  return <InfoIcon aria-hidden="true" />;
 }
 
 function AlertBox({ banner }: { readonly banner: Banner | null }) {
   if (!banner) return null;
   const role = banner.tone === 'error' ? 'alert' : 'status';
   return (
-    <div className={`alert alert--${banner.tone}`} role={role}>
+    <Alert variant={banner.tone === 'error' ? 'destructive' : 'default'} role={role}>
       <StatusIcon tone={banner.tone} />
-      <div className="alert__body">
-        <p className="alert__label">{banner.label}</p>
-        <p>{banner.text}</p>
-      </div>
-    </div>
+      <AlertTitle>{banner.label}</AlertTitle>
+      <AlertDescription>{banner.text}</AlertDescription>
+    </Alert>
   );
 }
 
@@ -327,241 +344,328 @@ export default function AccountPanel({ config }: AccountPanelProps) {
   const totalCount = snapshot.presets.length + snapshot.shortlist.length + snapshot.favourites.length;
 
   return (
-    <div className="stack-lg">
+    <div className="space-y-6">
       <AlertBox banner={banner} />
 
       {config && (
-        <section className="card stack" aria-labelledby="sync-heading">
-          <h2 id="sync-heading">Sign in and sync</h2>
-          {!authReady ? (
-            <p className="text-muted">Checking sign-in status…</p>
-          ) : user ? (
-            <div className="stack">
-              <p>
-                Signed in as <strong>{user.label}</strong> via {user.method}.
-              </p>
-              <p className="text-muted" role="status">
-                {syncText}
-              </p>
-              <div className="cluster">
-                <button type="button" className="btn" onClick={() => void handleSyncNow()} disabled={busy !== null}>
-                  {busy === 'sync' ? 'Syncing…' : 'Sync now'}
-                </button>
-                <button
-                  type="button"
-                  className="btn btn--secondary"
-                  onClick={() => void handleSignOut()}
-                  disabled={busy !== null}
-                >
-                  {busy === 'signout' ? 'Signing out…' : 'Sign out'}
-                </button>
-              </div>
-            </div>
-          ) : (
-            <div className="stack">
-              <p>
-                Everything on Oriz works without an account. Sign in only if you want to sync your tool presets,
-                shortlisted cards and favourites across devices. Signing in merges items already saved on this device.
-              </p>
-              <div className="cluster">
-                <button
-                  type="button"
-                  className="btn"
-                  onClick={() => void handleProviderSignIn('google')}
-                  disabled={busy !== null}
-                >
-                  {busy === 'google' ? 'Opening Google…' : 'Sign in with Google'}
-                </button>
-                <button
-                  type="button"
-                  className="btn btn--secondary"
-                  onClick={() => void handleProviderSignIn('github')}
-                  disabled={busy !== null}
-                >
-                  {busy === 'github' ? 'Opening GitHub…' : 'Sign in with GitHub'}
-                </button>
-                <button
-                  type="button"
-                  className="btn btn--secondary"
-                  onClick={() => void handleProviderSignIn('microsoft')}
-                  disabled={busy !== null}
-                >
-                  {busy === 'microsoft' ? 'Opening Microsoft…' : 'Sign in with Microsoft'}
-                </button>
-              </div>
+        <section aria-labelledby="sync-heading">
+          <Card>
+            <CardHeader>
+              <CardTitle>
+                <h2 id="sync-heading" className="text-lg font-semibold">
+                  Sign in and sync
+                </h2>
+              </CardTitle>
+              {authReady && !user && (
+                <CardDescription>
+                  Everything on Oriz works without an account. Sign in only if you want to sync your tool presets,
+                  shortlisted cards and favourites across devices. Signing in merges items already saved on this device.
+                </CardDescription>
+              )}
+              {authReady && user && (
+                <CardAction>
+                  <Badge variant="secondary">{user.method}</Badge>
+                </CardAction>
+              )}
+            </CardHeader>
 
-              <form onSubmit={e => void handleEmailSubmit(e)} noValidate>
-                <div className={`field${emailError ? ' field--error' : ''}`}>
-                  <label htmlFor={emailInputId}>
-                    {needsLinkEmail ? 'Confirm your email address' : 'Or sign in with an email link'}
-                  </label>
-                  <p className="hint" id={emailHintId}>
-                    We send a one-time link with no password. Daily email links are limited, so Google, GitHub or
-                    Microsoft is faster.
-                  </p>
-                  <input
-                    id={emailInputId}
-                    className="input"
-                    type="email"
-                    autoComplete="email"
-                    value={email}
-                    onChange={e => {
-                      setEmail(e.target.value);
-                      if (emailError) setEmailError(null);
-                    }}
-                    aria-describedby={emailError ? `${emailHintId} ${emailErrId}` : emailHintId}
-                    aria-invalid={emailError ? 'true' : undefined}
-                    required
-                  />
-                  {emailError && (
-                    <p className="error-text" id={emailErrId}>
-                      {emailError}
+            <CardContent className="space-y-4">
+              {!authReady ? (
+                <p className="flex items-center gap-2 text-sm text-muted-foreground">
+                  <Loader2Icon className="size-4 motion-safe:animate-spin" aria-hidden="true" />
+                  Checking sign-in status…
+                </p>
+              ) : user ? (
+                <div className="space-y-4">
+                  <div className="space-y-1">
+                    <p className="text-sm">
+                      Signed in as <strong className="font-semibold">{user.label}</strong> via {user.method}.
                     </p>
-                  )}
+                    <p className="text-sm text-muted-foreground" role="status">
+                      {syncText}
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Button type="button" onClick={() => void handleSyncNow()} disabled={busy !== null}>
+                      <RefreshCwIcon className={busy === 'sync' ? 'motion-safe:animate-spin' : undefined} aria-hidden="true" />
+                      {busy === 'sync' ? 'Syncing…' : 'Sync now'}
+                    </Button>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      onClick={() => void handleSignOut()}
+                      disabled={busy !== null}
+                    >
+                      <LogOutIcon aria-hidden="true" />
+                      {busy === 'signout' ? 'Signing out…' : 'Sign out'}
+                    </Button>
+                  </div>
                 </div>
-                <button type="submit" className="btn btn--secondary" disabled={busy !== null}>
-                  {busy === 'email' ? 'Working…' : needsLinkEmail ? 'Finish email sign-in' : 'Send sign-in link'}
-                </button>
-              </form>
-            </div>
-          )}
+              ) : (
+                <div className="space-y-5">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Button
+                      type="button"
+                      onClick={() => void handleProviderSignIn('google')}
+                      disabled={busy !== null}
+                    >
+                      {busy === 'google' ? 'Opening Google…' : 'Sign in with Google'}
+                    </Button>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      onClick={() => void handleProviderSignIn('github')}
+                      disabled={busy !== null}
+                    >
+                      {busy === 'github' ? 'Opening GitHub…' : 'Sign in with GitHub'}
+                    </Button>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      onClick={() => void handleProviderSignIn('microsoft')}
+                      disabled={busy !== null}
+                    >
+                      {busy === 'microsoft' ? 'Opening Microsoft…' : 'Sign in with Microsoft'}
+                    </Button>
+                  </div>
+
+                  <Separator />
+
+                  <form className="space-y-4" onSubmit={e => void handleEmailSubmit(e)} noValidate>
+                    <Field data-invalid={emailError ? 'true' : undefined}>
+                      <FieldLabel htmlFor={emailInputId}>
+                        {needsLinkEmail ? 'Confirm your email address' : 'Or sign in with an email link'}
+                      </FieldLabel>
+                      <FieldDescription id={emailHintId}>
+                        We send a one-time link with no password. Daily email links are limited, so Google, GitHub or
+                        Microsoft is faster.
+                      </FieldDescription>
+                      <Input
+                        id={emailInputId}
+                        type="email"
+                        autoComplete="email"
+                        placeholder="name@example.com"
+                        value={email}
+                        onChange={e => {
+                          setEmail(e.target.value);
+                          if (emailError) setEmailError(null);
+                        }}
+                        aria-describedby={emailError ? `${emailHintId} ${emailErrId}` : emailHintId}
+                        aria-invalid={emailError ? 'true' : undefined}
+                        required
+                      />
+                      {emailError && <FieldError id={emailErrId}>{emailError}</FieldError>}
+                    </Field>
+                    <div>
+                      <Button type="submit" variant="secondary" disabled={busy !== null}>
+                        <MailIcon aria-hidden="true" />
+                        {busy === 'email'
+                          ? 'Working…'
+                          : needsLinkEmail
+                            ? 'Finish email sign-in'
+                            : 'Send sign-in link'}
+                      </Button>
+                    </div>
+                  </form>
+                </div>
+              )}
+            </CardContent>
+          </Card>
         </section>
       )}
 
-      <section className="card stack" aria-labelledby="saved-heading">
-        <h2 id="saved-heading">Saved on this device</h2>
-        <p className="text-muted">
-          {totalCount === 0
-            ? 'No presets, shortlisted cards or favourites saved yet.'
-            : `${snapshot.presets.length} presets, ${snapshot.shortlist.length} shortlisted cards, and ${snapshot.favourites.length} favourites.`}
-        </p>
+      <section aria-labelledby="saved-heading">
+        <Card>
+          <CardHeader>
+            <CardTitle>
+              <h2 id="saved-heading" className="text-lg font-semibold">
+                Saved on this device
+              </h2>
+            </CardTitle>
+            <CardDescription>
+              {totalCount === 0
+                ? 'No presets, shortlisted cards or favourites saved yet.'
+                : `${snapshot.presets.length} presets, ${snapshot.shortlist.length} shortlisted cards, and ${snapshot.favourites.length} favourites.`}
+            </CardDescription>
+            <CardAction>
+              <Badge variant="secondary">
+                {totalCount} {totalCount === 1 ? 'item' : 'items'}
+              </Badge>
+            </CardAction>
+          </CardHeader>
 
-        {snapshot.presets.length > 0 && (
-          <div className="stack">
-            <h3>Tool presets</h3>
-            <ul className="stack">
-              {snapshot.presets.map(preset => (
-                <li key={`${preset.tool}:${preset.name}`} className="cluster">
-                  <span>
-                    <strong>{preset.name}</strong> <span className="text-muted">({preset.tool})</span>
-                  </span>
-                  <button
-                    type="button"
-                    className="btn btn--secondary"
-                    onClick={() => {
-                      deletePreset(preset.tool, preset.name);
-                      refreshLocal();
-                    }}
-                  >
-                    Remove preset {preset.name}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
+          {totalCount > 0 && (
+            <CardContent className="space-y-5">
+              {snapshot.presets.length > 0 && (
+                <div className="space-y-2">
+                  <h3 className="text-sm font-semibold">Tool presets</h3>
+                  <ul className="space-y-2">
+                    {snapshot.presets.map(preset => (
+                      <li
+                        key={`${preset.tool}:${preset.name}`}
+                        className="flex flex-wrap items-center justify-between gap-2 rounded-lg border px-3 py-2 text-sm"
+                      >
+                        <span className="wrap-anywhere">
+                          <strong className="font-medium">{preset.name}</strong>{' '}
+                          <span className="text-muted-foreground">({preset.tool})</span>
+                        </span>
+                        <Button
+                          type="button"
+                          variant="outline"
+                          size="sm"
+                          onClick={() => {
+                            deletePreset(preset.tool, preset.name);
+                            refreshLocal();
+                          }}
+                        >
+                          <Trash2Icon aria-hidden="true" />
+                          Remove preset {preset.name}
+                        </Button>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
 
-        {snapshot.shortlist.length > 0 && (
-          <div className="stack">
-            <h3>Shortlisted cards</h3>
-            <ul className="stack">
-              {snapshot.shortlist.map(cardId => (
-                <li key={cardId} className="cluster">
-                  <span>{cardId}</span>
-                  <button
-                    type="button"
-                    className="btn btn--secondary"
-                    onClick={() => {
-                      setShortlisted(cardId, false);
-                      refreshLocal();
-                    }}
-                  >
-                    Remove {cardId}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
+              {snapshot.shortlist.length > 0 && (
+                <div className="space-y-2">
+                  <h3 className="text-sm font-semibold">Shortlisted cards</h3>
+                  <ul className="space-y-2">
+                    {snapshot.shortlist.map(cardId => (
+                      <li
+                        key={cardId}
+                        className="flex flex-wrap items-center justify-between gap-2 rounded-lg border px-3 py-2 text-sm"
+                      >
+                        <span className="wrap-anywhere">{cardId}</span>
+                        <Button
+                          type="button"
+                          variant="outline"
+                          size="sm"
+                          onClick={() => {
+                            setShortlisted(cardId, false);
+                            refreshLocal();
+                          }}
+                        >
+                          <Trash2Icon aria-hidden="true" />
+                          Remove {cardId}
+                        </Button>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
 
-        {snapshot.favourites.length > 0 && (
-          <div className="stack">
-            <h3>Favourites</h3>
-            <ul className="stack">
-              {snapshot.favourites.map(favId => (
-                <li key={favId} className="cluster">
-                  <span>{favId}</span>
-                  <button
-                    type="button"
-                    className="btn btn--secondary"
-                    onClick={() => {
-                      setFavourite(favId, false);
-                      refreshLocal();
-                    }}
-                  >
-                    Remove {favId}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
+              {snapshot.favourites.length > 0 && (
+                <div className="space-y-2">
+                  <h3 className="text-sm font-semibold">Favourites</h3>
+                  <ul className="space-y-2">
+                    {snapshot.favourites.map(favId => (
+                      <li
+                        key={favId}
+                        className="flex flex-wrap items-center justify-between gap-2 rounded-lg border px-3 py-2 text-sm"
+                      >
+                        <span className="wrap-anywhere">{favId}</span>
+                        <Button
+                          type="button"
+                          variant="outline"
+                          size="sm"
+                          onClick={() => {
+                            setFavourite(favId, false);
+                            refreshLocal();
+                          }}
+                        >
+                          <Trash2Icon aria-hidden="true" />
+                          Remove {favId}
+                        </Button>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </CardContent>
+          )}
 
-        <div className="cluster">
-          <button type="button" className="btn btn--secondary" onClick={handleExport}>
-            Download my data (JSON)
-          </button>
-        </div>
+          <CardFooter className="border-t">
+            <Button type="button" variant="outline" onClick={handleExport}>
+              <DownloadIcon aria-hidden="true" />
+              Download my data (JSON)
+            </Button>
+          </CardFooter>
+        </Card>
       </section>
 
-      <section className="card stack" aria-labelledby="delete-heading">
-        <h2 id="delete-heading">Delete my data</h2>
-        <p>
-          You can clear data stored in this browser at any time.
-          {config && ' If you are signed in, you can also delete your synced Firestore document and login account.'}
-        </p>
+      <section aria-labelledby="delete-heading">
+        <Card>
+          <CardHeader>
+            <CardTitle>
+              <h2 id="delete-heading" className="text-lg font-semibold">
+                Delete my data
+              </h2>
+            </CardTitle>
+            <CardDescription>
+              You can clear data stored in this browser at any time.
+              {config &&
+                ' If you are signed in, you can also delete your synced Firestore document and login account.'}
+            </CardDescription>
+          </CardHeader>
 
-        <details>
-          <summary>Clear data on this device</summary>
-          <div className="stack">
-            <p>This removes all presets, shortlisted cards and favourites from this browser. It cannot be undone.</p>
-            <div className="cluster">
-              <button type="button" className="btn btn--danger" onClick={handleClearDevice} disabled={busy !== null}>
-                Delete device data
-              </button>
-            </div>
-          </div>
-        </details>
+          <CardContent>
+            <Accordion type="multiple" className="rounded-lg border px-4">
+              <AccordionItem value="device">
+                <AccordionTrigger>Clear data on this device</AccordionTrigger>
+                <AccordionContent className="space-y-3">
+                  <p className="text-muted-foreground">
+                    This removes all presets, shortlisted cards and favourites from this browser. It cannot be undone.
+                  </p>
+                  <div>
+                    <Button
+                      type="button"
+                      variant="destructive"
+                      onClick={handleClearDevice}
+                      disabled={busy !== null}
+                    >
+                      <Trash2Icon aria-hidden="true" />
+                      Delete device data
+                    </Button>
+                  </div>
+                </AccordionContent>
+              </AccordionItem>
 
-        {config && user && (
-          <details>
-            <summary>Delete synced cloud data and account</summary>
-            <div className="stack">
-              <p>
-                This permanently deletes your synced document in Firestore and removes your sign-in account from Oriz.
-              </p>
-              <div className="choice">
-                <input
-                  type="checkbox"
-                  id={deleteCheckId}
-                  checked={clearDeviceWithCloud}
-                  onChange={e => setClearDeviceWithCloud(e.target.checked)}
-                />
-                <label htmlFor={deleteCheckId}>Also delete saved items on this device</label>
-              </div>
-              <div className="cluster">
-                <button
-                  type="button"
-                  className="btn btn--danger"
-                  onClick={() => void handleDeleteCloud()}
-                  disabled={busy !== null}
-                >
-                  {busy === 'delete-cloud' ? 'Deleting…' : 'Delete cloud data and account'}
-                </button>
-              </div>
-            </div>
-          </details>
-        )}
+              {config && user && (
+                <AccordionItem value="cloud">
+                  <AccordionTrigger>Delete synced cloud data and account</AccordionTrigger>
+                  <AccordionContent className="space-y-4">
+                    <p className="text-muted-foreground">
+                      This permanently deletes your synced document in Firestore and removes your sign-in account from
+                      Oriz.
+                    </p>
+                    <Field orientation="horizontal">
+                      <Checkbox
+                        id={deleteCheckId}
+                        checked={clearDeviceWithCloud}
+                        onCheckedChange={checked => setClearDeviceWithCloud(checked === true)}
+                      />
+                      <FieldLabel htmlFor={deleteCheckId} className="font-normal">
+                        Also delete saved items on this device
+                      </FieldLabel>
+                    </Field>
+                    <div>
+                      <Button
+                        type="button"
+                        variant="destructive"
+                        onClick={() => void handleDeleteCloud()}
+                        disabled={busy !== null}
+                      >
+                        <Trash2Icon aria-hidden="true" />
+                        {busy === 'delete-cloud' ? 'Deleting…' : 'Delete cloud data and account'}
+                      </Button>
+                    </div>
+                  </AccordionContent>
+                </AccordionItem>
+              )}
+            </Accordion>
+          </CardContent>
+        </Card>
       </section>
     </div>
   );

@@ -3,6 +3,7 @@ import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
 import { AstroPWAIntegration } from '@vite-pwa/astro';
 import { sentryVitePlugin } from '@sentry/vite-plugin';
+import tailwindcss from '@tailwindcss/vite';
 
 const hasSentryUpload = Boolean(process.env.SENTRY_AUTH_TOKEN && process.env.SENTRY_ORG && process.env.SENTRY_PROJECT);
 
@@ -26,8 +27,8 @@ export default defineConfig({
         description: 'Free tools, guides, data and card comparisons for India.',
         start_url: '/',
         display: 'standalone',
-        background_color: '#FAF7F0',
-        theme_color: '#FAF7F0',
+        background_color: '#ffffff',
+        theme_color: '#ffffff',
         icons: [
           { src: '/pwa-192.png', sizes: '192x192', type: 'image/png' },
           { src: '/pwa-512.png', sizes: '512x512', type: 'image/png' },
@@ -80,17 +81,20 @@ export default defineConfig({
     build: {
       sourcemap: hasSentryUpload ? 'hidden' : false,
     },
-    plugins: hasSentryUpload
-      ? [
-          sentryVitePlugin({
-            org: process.env.SENTRY_ORG,
-            project: process.env.SENTRY_PROJECT,
-            authToken: process.env.SENTRY_AUTH_TOKEN,
-            sourcemaps: {
-              filesToDeleteAfterUpload: ['./dist/**/*.map'],
-            },
-          }),
-        ]
-      : [],
+    plugins: [
+      tailwindcss(),
+      ...(hasSentryUpload
+        ? [
+            sentryVitePlugin({
+              org: process.env.SENTRY_ORG,
+              project: process.env.SENTRY_PROJECT,
+              authToken: process.env.SENTRY_AUTH_TOKEN,
+              sourcemaps: {
+                filesToDeleteAfterUpload: ['./dist/**/*.map'],
+              },
+            }),
+          ]
+        : []),
+    ],
   },
 });
