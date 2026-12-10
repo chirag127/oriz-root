@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button';
 import QRCode from 'qrcode';
 import { useEffect, useId, useState } from 'react';
 import { buildWifiPayload, type WifiSecurity } from '../lib/qr';
@@ -70,7 +71,7 @@ export default function QrGenerator() {
   }
 
   return (
-    <div className="dev-tool">
+    <div className="flex flex-col gap-6">
       <SelectField
         id={`${id}-kind`}
         label="QR code for"
@@ -121,25 +122,25 @@ export default function QrGenerator() {
         </Alert>
       )}
       {svg && (
-        <section className="dev-tool__qr-box" aria-labelledby={`${id}-qr`}>
-          <h2 id={`${id}-qr`}>Your QR code</h2>
+        <section className="flex flex-col items-start gap-3 rounded-xl border bg-card p-4 text-card-foreground" aria-labelledby={`${id}-qr`}>
+          <h2 className="text-lg font-semibold tracking-tight" id={`${id}-qr`}>Your QR code</h2>
           <img
             src={`data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`}
             alt={kind === 'wifi' ? `QR code to join the Wi-Fi network ${ssid}` : `QR code for: ${text.slice(0, 120)}`}
             width={256}
             height={256}
           />
-          <div className="cluster">
-            <button
+          <div className="flex flex-wrap items-center gap-2">
+            <Button
               type="button"
-              className="btn"
+             
               onClick={() => downloadBlob('qr-code.svg', new Blob([svg], { type: 'image/svg+xml' }))}
             >
               Download SVG
-            </button>
-            <button type="button" className="btn btn--secondary" onClick={downloadPng}>
+            </Button>
+            <Button type="button" variant="outline" onClick={downloadPng}>
               Download PNG
-            </button>
+            </Button>
           </div>
         </section>
       )}

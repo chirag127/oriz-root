@@ -45,8 +45,8 @@ system.
 
 ## Accessibility
 
-Kit defaults only, no custom low-vision layer. Tests target WCAG 2.2 AA with axe, in light mode on 13
-pages and in dark mode on `/` and `/tools/`, plus H1, skip link, card grid and 320px reflow checks.
+Kit defaults only, no custom low-vision layer. Tests target WCAG 2.2 AA with axe, in light mode on 18
+pages and in dark mode on 11 pages (one per area), plus H1, skip link, card grid and 320px reflow checks.
 
 [^shadcn-astro]: <https://ui.shadcn.com/docs/installation/astro>
 [^shadcn-dark-astro]: <https://ui.shadcn.com/docs/dark-mode/astro>

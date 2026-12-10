@@ -1,3 +1,5 @@
+import { Button } from '@/components/ui/button';
+import { tableClass, tableWrapClass } from '@/lib/ui-classes';
 import { useId, useState, type ReactNode } from 'react';
 import { runRegexTest, type RegexTestResult } from '../lib/regex';
 import { Alert, Checkbox, OutputBlock, TextArea, TextInput } from './ui';
@@ -19,7 +21,7 @@ function highlight(text: string, result: RegexTestResult): ReactNode[] {
     if (m.match.length === 0 || m.index < last) return;
     parts.push(text.slice(last, m.index));
     parts.push(
-      <mark key={idx} className="dev-tool__mark">
+      <mark key={idx} className="rounded-sm bg-yellow-200 px-0.5 text-neutral-950 dark:bg-yellow-300">
         {m.match}
       </mark>,
     );
@@ -49,15 +51,15 @@ export default function RegexTester() {
 
   return (
     <form
-      className="dev-tool"
+      className="flex flex-col gap-6"
       onSubmit={e => {
         e.preventDefault();
         run();
       }}
     >
       <TextInput id={`${id}-pattern`} label="Pattern (without slashes)" value={pattern} onChange={setPattern} mono />
-      <fieldset className="field dev-tool__field">
-        <legend>Flags</legend>
+      <fieldset className="grid min-w-0 gap-2">
+        <legend className="mb-2 text-sm font-medium">Flags</legend>
         {FLAGS.map(f => (
           <Checkbox
             key={f.flag}
@@ -80,10 +82,10 @@ export default function RegexTester() {
           mono
         />
       )}
-      <div className="cluster">
-        <button type="submit" className="btn">
+      <div className="flex flex-wrap items-center gap-2">
+        <Button type="submit">
           Test pattern
-        </button>
+        </Button>
       </div>
       {result && !result.ok && (
         <Alert kind="error" label="Pattern error.">
@@ -98,12 +100,13 @@ export default function RegexTester() {
           >
             {result.matches.length === 500 ? 'Only the first 500 matches are shown.' : ''}
           </Alert>
-          <section className="stack" aria-labelledby={`${id}-hl`}>
-            <h2 id={`${id}-hl`}>Matches in the text</h2>
-            <p className="dev-tool__output">{highlight(tested, result)}</p>
+          <section className="flex flex-col gap-4" aria-labelledby={`${id}-hl`}>
+            <h2 className="text-lg font-semibold tracking-tight" id={`${id}-hl`}>Matches in the text</h2>
+            <p className="max-w-full overflow-auto rounded-lg border bg-muted/50 p-3 font-mono text-sm whitespace-pre-wrap wrap-anywhere">{highlight(tested, result)}</p>
           </section>
           {result.matches.length > 0 && (
-            <table className="table">
+            <div className={tableWrapClass}>
+<table className={tableClass}>
               <caption>Match details</caption>
               <thead>
                 <tr>
@@ -123,10 +126,10 @@ export default function RegexTester() {
                     <tr key={idx}>
                       <td data-label="Number">{idx + 1}</td>
                       <td data-label="Position">{m.index}</td>
-                      <td data-label="Match" className="dev-tool__mono">
+                      <td data-label="Match" className="font-mono wrap-anywhere">
                         {m.match === '' ? '(empty)' : m.match}
                       </td>
-                      <td data-label="Groups" className="dev-tool__mono">
+                      <td data-label="Groups" className="font-mono wrap-anywhere">
                         {groups.length ? groups.join(', ') : 'None'}
                       </td>
                     </tr>
@@ -134,6 +137,7 @@ export default function RegexTester() {
                 })}
               </tbody>
             </table>
+</div>
           )}
           {result.replaced !== null && (
             <OutputBlock id={`${id}-replaced`} label="Text after replacement" value={result.replaced} />

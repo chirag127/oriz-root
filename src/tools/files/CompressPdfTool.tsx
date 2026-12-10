@@ -1,3 +1,7 @@
+import { Button } from '@/components/ui/button';
+import { Label } from '@/components/ui/label';
+import { Input } from '@/components/ui/input';
+import { StatusAlert } from '@/components/StatusAlert';
 import { useId, useState, type ChangeEvent } from 'react';
 import { downloadBytes } from './browser';
 import { compressPdfLiteBytes } from './pdf-ops';
@@ -40,55 +44,46 @@ export default function CompressPdfTool() {
   const diff = result ? sizeChange(result.before, result.bytes.byteLength) : null;
 
   return (
-    <div className="stack">
+    <div className="flex flex-col gap-4">
       <p>
         Lite compression copies every page into a fresh PDF with object streams enabled and optionally removes title,
         author and creator fields. It does not re-encode photos inside the PDF, so scanned PDFs may shrink only a
         little.
       </p>
 
-      <div className="field">
-        <label htmlFor={fileId}>Choose a PDF file</label>
-        <input
+      <div className="grid gap-2">
+        <Label htmlFor={fileId}>Choose a PDF file</Label>
+        <Input
           id={fileId}
-          type="file"
-          className="file-input"
+          type="file" className="cursor-pointer"
           accept="application/pdf,.pdf"
           onChange={handleFileChange}
         />
       </div>
 
-      <div className="choice">
+      <div className="flex items-center gap-2">
         <input
           id={stripId}
-          type="checkbox"
+          type="checkbox" className="size-4 shrink-0 accent-primary"
           checked={stripMetadata}
           onChange={e => setStripMetadata(e.target.checked)}
         />
-        <label htmlFor={stripId}>Remove document info (title, author, subject, keywords, creator)</label>
+        <Label htmlFor={stripId}>Remove document info (title, author, subject, keywords, creator)</Label>
       </div>
 
-      <div className="cluster">
-        <button type="button" className="btn" disabled={!file || busy} onClick={handleCompress}>
+      <div className="flex flex-wrap items-center gap-2">
+        <Button type="button" disabled={!file || busy} onClick={handleCompress}>
           {busy ? 'Compressing...' : 'Compress PDF'}
-        </button>
+        </Button>
       </div>
 
       {error && (
-        <div className="alert alert--error" role="alert">
-          <span className="alert__icon" aria-hidden="true">
-            !
-          </span>
-          <div className="alert__body">
-            <span className="alert__label">Could not compress. </span>
-            {error}
-          </div>
-        </div>
+        <StatusAlert kind="error" title="Could not compress.">{error}</StatusAlert>
       )}
 
       {result && diff && (
-        <div className="card stack" role="status" aria-live="polite">
-          <h2>Result</h2>
+        <div className="flex flex-col gap-4 rounded-xl border bg-card p-6 text-card-foreground shadow-xs" role="status" aria-live="polite">
+          <h2 className="text-lg font-semibold tracking-tight">Result</h2>
           <p>
             Before: <strong>{formatBytes(result.before)}</strong> · After:{' '}
             <strong>{formatBytes(result.bytes.byteLength)}</strong>
@@ -97,14 +92,14 @@ export default function CompressPdfTool() {
                 ? ` (${diff.percent}% smaller, saved ${formatBytes(diff.savedBytes)})`
                 : ` (${Math.abs(diff.percent)}% larger; the original was already tightly packed)`)}
           </p>
-          <div className="cluster">
-            <button
+          <div className="flex flex-wrap items-center gap-2">
+            <Button
               type="button"
-              className="btn"
+             
               onClick={() => downloadBytes(result.bytes, result.name, 'application/pdf')}
             >
               Download {result.name}
-            </button>
+            </Button>
           </div>
         </div>
       )}

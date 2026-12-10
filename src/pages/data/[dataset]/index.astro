@@ -1,4 +1,8 @@
 ---
+import { Download } from 'lucide-react';
+import { badgeVariants } from '@/components/ui/badge';
+import { buttonVariants } from '@/components/ui/button';
+import { cardClass, linkClass } from '@/lib/ui-classes';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PageIntro from '../../../components/PageIntro.astro';
 import DataTable from '../../../data/DataTable.astro';
@@ -32,66 +36,83 @@ const sources = [dataset.source, ...dataset.extraSources];
   breadcrumbs={crumbs}
   jsonLd={[datasetJsonLd(dataset, site)]}
 >
-  <PageIntro title={dataset.title} lead={dataset.description} />
+  <PageIntro title={dataset.title} lead={dataset.description}>
+    <div class="flex flex-wrap gap-2 pt-2">
+      <span class={badgeVariants({ variant: 'secondary' })}>{dataset.rows.length.toLocaleString('en-IN')} rows</span>
+      <span class={badgeVariants({ variant: 'outline' })}>
+        Checked <time datetime={dataset.checked}>{formatCheckedDate(dataset.checked)}</time>
+      </span>
+      <span class={badgeVariants({ variant: 'outline' })}>{dataset.category}</span>
+    </div>
+  </PageIntro>
 
-  <h2>Source and date</h2>
-  <ul>
-    {
-      sources.map(s => (
+  <div class="mb-8 grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+    <section class={`${cardClass} p-6`} aria-labelledby="source-heading">
+      <h2 id="source-heading" class="mb-3 text-lg font-semibold tracking-tight">Source and date</h2>
+      <ul class="list-disc space-y-1.5 pl-5 text-sm">
+        {
+          sources.map(s => (
+            <li>
+              Source: <a href={s.url} class={linkClass}>{s.name}</a>.{' '}
+              {s.licence ? (
+                <>
+                  Licence:{' '}
+                  {s.licenceUrl ? <a href={s.licenceUrl} class={linkClass}>{s.licence}</a> : s.licence}.
+                </>
+              ) : (
+                'The source site terms apply.'
+              )}
+            </li>
+          ))
+        }
+        {dataset.period && <li>Applies to: {dataset.period}.</li>}
         <li>
-          Source: <a href={s.url}>{s.name}</a>.{' '}
-          {s.licence ? (
-            <>
-              Licence:{' '}
-              {s.licenceUrl ? <a href={s.licenceUrl}>{s.licence}</a> : s.licence}.
-            </>
-          ) : (
-            'The source site terms apply.'
-          )}
+          Last checked: <time datetime={dataset.checked}>{formatCheckedDate(dataset.checked)}</time>.
         </li>
-      ))
-    }
-    {dataset.period && <li>Applies to: {dataset.period}.</li>}
-    <li>
-      Last checked: <time datetime={dataset.checked}>{formatCheckedDate(dataset.checked)}</time>.
-    </li>
-    <li>
-      {
-        dataset.method === 'script'
-          ? 'Built automatically from the source by our fetch script.'
-          : 'Copied by hand from the source page and checked against it.'
-      }
-    </li>
-  </ul>
-  <p>Always confirm important values with the source before you rely on them.</p>
+        <li>
+          {
+            dataset.method === 'script'
+              ? 'Built automatically from the source by our fetch script.'
+              : 'Copied by hand from the source page and checked against it.'
+          }
+        </li>
+      </ul>
+      <p class="mt-3 text-sm text-muted-foreground">Always confirm important values with the source before you rely on them.</p>
+    </section>
 
-  <h2>Download</h2>
-  <ul class="cluster data-downloads">
-    <li><a class="btn btn--secondary" href={`${path}data.json`} download={`${dataset.slug}.json`}>Download JSON</a></li>
-    <li><a class="btn btn--secondary" href={`${path}data.csv`} download={`${dataset.slug}.csv`}>Download CSV</a></li>
-  </ul>
+    <section class={`${cardClass} p-6`} aria-labelledby="download-heading">
+      <h2 id="download-heading" class="mb-3 text-lg font-semibold tracking-tight">Download</h2>
+      <ul class="flex flex-wrap gap-2">
+        <li>
+          <a class={buttonVariants({ variant: 'outline' })} href={`${path}data.json`} download={`${dataset.slug}.json`}>
+            <Download className="size-4" aria-hidden="true" /> Download JSON
+          </a>
+        </li>
+        <li>
+          <a class={buttonVariants({ variant: 'outline' })} href={`${path}data.csv`} download={`${dataset.slug}.csv`}>
+            <Download className="size-4" aria-hidden="true" /> Download CSV
+          </a>
+        </li>
+      </ul>
+    </section>
+  </div>
 
   {
     dataset.notes.length > 0 && (
-      <>
-        <h2>Notes</h2>
-        <ul>
+      <section class="mb-8" aria-labelledby="notes-heading">
+        <h2 id="notes-heading" class="mb-3 text-lg font-semibold tracking-tight">Notes</h2>
+        <ul class="list-disc space-y-1.5 pl-5 text-sm">
           {dataset.notes.map(note => (
             <li>{note}</li>
           ))}
         </ul>
-      </>
+      </section>
     )
   }
 
-  <h2>Table</h2>
-  <DataTable dataset={dataset} />
-  <p><a href="/data/">Back to all datasets</a></p>
+  <section aria-labelledby="table-heading">
+    <h2 id="table-heading" class="mb-3 text-xl font-semibold tracking-tight">Table</h2>
+    <DataTable dataset={dataset} />
+  </section>
+  <p class="mt-6"><a href="/data/" class={linkClass}>Back to all datasets</a></p>
 </BaseLayout>
-
-<style>
-  .data-downloads {
-    list-style: none;
-    padding: 0;
-  }
-</style>

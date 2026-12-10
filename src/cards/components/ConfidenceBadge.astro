@@ -1,4 +1,5 @@
 ---
+import { badgeVariants } from '@/components/ui/badge';
 import { CONFIDENCE_HELP, CONFIDENCE_LABEL } from '../format';
 import type { CardConfidence } from '../types';
 
@@ -8,9 +9,9 @@ export interface Props {
 }
 
 const { level, withHelp = false } = Astro.props;
-const cls = level === 'high' ? 'status status--success' : level === 'low' ? 'status status--warning' : 'status';
+const variant = level === 'high' ? 'default' : level === 'medium' ? 'secondary' : 'outline';
 const icon = level === 'high' ? '✓' : level === 'low' ? '!' : '•';
 ---
 
-<span class={cls}><span aria-hidden="true">{icon}</span> {CONFIDENCE_LABEL[level]}</span>
-{withHelp && <span class="text-muted"> {CONFIDENCE_HELP[level]}</span>}
+<span class={badgeVariants({ variant })}><span aria-hidden="true">{icon}</span> {CONFIDENCE_LABEL[level]}</span>
+{withHelp && <span class="text-sm text-muted-foreground"> {CONFIDENCE_HELP[level]}</span>}

@@ -1,3 +1,5 @@
+import { Button } from '@/components/ui/button';
+import { tableClass, tableWrapClass } from '@/lib/ui-classes';
 import { useId, useState } from 'react';
 import {
   describeTimestamp,
@@ -11,7 +13,8 @@ import { Alert, CopyButton, SelectField, TextInput } from './ui';
 
 function RowsTable({ caption, rows }: { caption: string; rows: readonly TimestampRow[] }) {
   return (
-    <table className="table">
+    <div className={tableWrapClass}>
+<table className={tableClass}>
       <caption>{caption}</caption>
       <thead>
         <tr>
@@ -26,7 +29,7 @@ function RowsTable({ caption, rows }: { caption: string; rows: readonly Timestam
             <th scope="row" data-label="Format">
               {row.label}
             </th>
-            <td data-label="Value" className="dev-tool__mono">
+            <td data-label="Value" className="font-mono wrap-anywhere">
               {row.value}
             </td>
             <td data-label="Copy">
@@ -36,6 +39,7 @@ function RowsTable({ caption, rows }: { caption: string; rows: readonly Timestam
         ))}
       </tbody>
     </table>
+</div>
   );
 }
 
@@ -75,9 +79,9 @@ export default function TimestampConverter() {
   }
 
   return (
-    <div className="dev-tool">
-      <section className="stack" aria-labelledby={`${id}-a`}>
-        <h2 id={`${id}-a`}>Timestamp to date</h2>
+    <div className="flex flex-col gap-6">
+      <section className="flex flex-col gap-4" aria-labelledby={`${id}-a`}>
+        <h2 className="text-lg font-semibold tracking-tight" id={`${id}-a`}>Timestamp to date</h2>
         <TextInput
           id={`${id}-in`}
           label="Unix timestamp or date"
@@ -97,13 +101,13 @@ export default function TimestampConverter() {
             { value: 'ms', label: 'Milliseconds' },
           ]}
         />
-        <div className="cluster">
-          <button type="button" className="btn" onClick={() => convert()}>
+        <div className="flex flex-wrap items-center gap-2">
+          <Button type="button" onClick={() => convert()}>
             Convert
-          </button>
-          <button
+          </Button>
+          <Button
             type="button"
-            className="btn btn--secondary"
+            variant="outline"
             onClick={() => {
               const now = String(Math.floor(Date.now() / 1000));
               setInput(now);
@@ -111,7 +115,7 @@ export default function TimestampConverter() {
             }}
           >
             Use the current time
-          </button>
+          </Button>
         </div>
         {error && (
           <Alert kind="error" label="Cannot convert.">
@@ -120,8 +124,8 @@ export default function TimestampConverter() {
         )}
         {rows && <RowsTable caption="Converted date and time" rows={rows} />}
       </section>
-      <section className="stack" aria-labelledby={`${id}-b`}>
-        <h2 id={`${id}-b`}>Date to timestamp</h2>
+      <section className="flex flex-col gap-4" aria-labelledby={`${id}-b`}>
+        <h2 className="text-lg font-semibold tracking-tight" id={`${id}-b`}>Date to timestamp</h2>
         <TextInput id={`${id}-wall`} label="Date and time" value={wall} onChange={setWall} type="datetime-local" />
         <SelectField
           id={`${id}-zone`}
@@ -133,12 +137,12 @@ export default function TimestampConverter() {
             { value: 'utc', label: 'UTC' },
           ]}
         />
-        <div className="cluster">
-          <button type="button" className="btn" onClick={convertBack}>
+        <div className="flex flex-wrap items-center gap-2">
+          <Button type="button" onClick={convertBack}>
             Get timestamp
-          </button>
+          </Button>
         </div>
-        {back === null && wall !== '' && <p className="hint">Pick a full date and time, then press Get timestamp.</p>}
+        {back === null && wall !== '' && <p className="text-sm text-muted-foreground">Pick a full date and time, then press Get timestamp.</p>}
         {back && <RowsTable caption="Timestamp" rows={back} />}
       </section>
     </div>

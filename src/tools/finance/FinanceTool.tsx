@@ -1,6 +1,15 @@
 // One React island renders every finance calculator from its config in ./calculators.ts.
 // Inputs stay on the device; they are mirrored into the URL hash so a result can be shared.
 import { useEffect, useMemo, useState } from 'react';
+import { RotateCcw } from 'lucide-react';
+import { StatusAlert } from '@/components/StatusAlert';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select';
+import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Textarea } from '@/components/ui/textarea';
 import { defaultRaw, getCalculator, parseValues, type CalculatorConfig, type Field } from './calculators';
 import { readHashParams, writeHashParams } from './format';
 
@@ -11,17 +20,7 @@ interface Props {
 export default function FinanceTool({ slug }: Props) {
   const config = getCalculator(slug);
   if (!config) {
-    return (
-      <div className="alert alert--error">
-        <span className="alert__icon" aria-hidden="true">
-          !
-        </span>
-        <div className="alert__body">
-          <p className="alert__label">Error</p>
-          <p>This calculator could not be loaded.</p>
-        </div>
-      </div>
-    );
+    return <StatusAlert kind="error" title="Error">This calculator could not be loaded.</StatusAlert>;
   }
   return <Calculator config={config} />;
 }
@@ -54,32 +53,53 @@ function Calculator({ config }: { readonly config: CalculatorConfig }) {
   const update = (name: string, value: string): void => setRaw(prev => ({ ...prev, [name]: value }));
 
   return (
-    <div className="stack">
-      <form noValidate onSubmit={e => e.preventDefault()} aria-labelledby={`${config.slug}-inputs`}>
-        <h2 id={`${config.slug}-inputs`}>Your numbers</h2>
-        {config.fields.map(field => (
-          <FieldControl
-            key={field.name}
-            field={field}
-            id={idFor(field.name)}
-            value={raw[field.name] ?? ''}
-            error={errorFor.get(field.name)}
-            onChange={value => update(field.name, value)}
-          />
-        ))}
-        <div className="cluster">
-          <button type="button" className="btn btn--secondary" onClick={() => setRaw(defaultRaw(config))}>
-            Reset to example values
-          </button>
-        </div>
-      </form>
+    <div className="grid items-start gap-6 xl:grid-cols-2">
+      <Card>
+        <CardHeader>
+          <CardTitle>
+            <h2 id={`${config.slug}-inputs`} className="text-lg font-semibold tracking-tight">
+              Your numbers
+            </h2>
+          </CardTitle>
+          <CardDescription>Results update as you type.</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <form
+            noValidate
+            onSubmit={e => e.preventDefault()}
+            aria-labelledby={`${config.slug}-inputs`}
+            className="flex flex-col gap-5"
+          >
+            {config.fields.map(field => (
+              <FieldControl
+                key={field.name}
+                field={field}
+                id={idFor(field.name)}
+                value={raw[field.name] ?? ''}
+                error={errorFor.get(field.name)}
+                onChange={value => update(field.name, value)}
+              />
+            ))}
+            <div>
+              <Button type="button" variant="outline" onClick={() => setRaw(defaultRaw(config))}>
+                <RotateCcw aria-hidden="true" />
+                Reset to example values
+              </Button>
+            </div>
+          </form>
+        </CardContent>
+      </Card>
 
-      <section aria-labelledby={`${config.slug}-results`}>
-        <h2 id={`${config.slug}-results`}>Results</h2>
+      <section aria-labelledby={`${config.slug}-results`} className="flex min-w-0 flex-col gap-4">
+        <h2 id={`${config.slug}-results`} className="text-lg font-semibold tracking-tight">
+          Results
+        </h2>
         {errors.length > 0 && (
-          <div className="error-summary">
-            <h3>Fix {errors.length === 1 ? 'this entry' : `these ${errors.length} entries`} to see results</h3>
-            <ul>
+          <StatusAlert
+            kind="error"
+            title={`Fix ${errors.length === 1 ? 'this entry' : `these ${errors.length} entries`} to see results`}
+          >
+            <ul className="mt-1 list-disc pl-5">
               {errors.map(e => (
                 <li key={e.name}>
                   <a href={`#${idFor(e.name)}`}>
@@ -88,68 +108,75 @@ function Calculator({ config }: { readonly config: CalculatorConfig }) {
                 </li>
               ))}
             </ul>
-          </div>
+          </StatusAlert>
         )}
         {output?.error && (
-          <div className="alert alert--error">
-            <span className="alert__icon" aria-hidden="true">
-              !
-            </span>
-            <div className="alert__body">
-              <p className="alert__label">Check your entries</p>
-              <p>{output.error}</p>
-            </div>
-          </div>
+          <StatusAlert kind="error" title="Check your entries">
+            {output.error}
+          </StatusAlert>
         )}
         {output && !output.error && (
           <>
-            <dl className="card" aria-live="polite">
-              {output.summary.map(item => (
-                <div key={item.label}>
-                  <dt>{item.label}</dt>
-                  <dd>{item.value}</dd>
+            <dl className="grid gap-3 sm:grid-cols-2" aria-live="polite">
+              {output.summary.map((item, i) => (
+                <div
+                  key={item.label}
+                  className={
+                    i === 0
+                      ? 'rounded-xl border bg-primary p-4 text-primary-foreground shadow-xs sm:col-span-2'
+                      : 'rounded-xl border bg-card p-4 text-card-foreground shadow-xs'
+                  }
+                >
+                  <dt className={i === 0 ? 'text-sm' : 'text-sm text-muted-foreground'}>{item.label}</dt>
+                  <dd className={i === 0 ? 'mt-1 text-3xl font-bold tracking-tight' : 'mt-1 text-xl font-semibold'}>
+                    {item.value}
+                  </dd>
                 </div>
               ))}
             </dl>
             {output.notes && output.notes.length > 0 && (
-              <ul>
+              <ul className="list-disc space-y-1 pl-5 text-sm">
                 {output.notes.map(note => (
                   <li key={note}>{note}</li>
                 ))}
               </ul>
             )}
             {output.tables?.map(table => (
-              <details key={table.caption}>
-                <summary>{table.caption}</summary>
-                <table className="table">
-                  <caption>{table.caption}</caption>
-                  <thead>
-                    <tr>
-                      {table.columns.map(col => (
-                        <th key={col} scope="col">
-                          {col}
-                        </th>
+              <details key={table.caption} className="group rounded-xl border bg-card text-card-foreground shadow-xs">
+                <summary className="cursor-pointer rounded-xl px-4 py-3 text-sm font-medium outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
+                  {table.caption}
+                </summary>
+                <div className="border-t px-2 pb-2">
+                  <Table>
+                    <TableCaption>{table.caption}</TableCaption>
+                    <TableHeader>
+                      <TableRow>
+                        {table.columns.map(col => (
+                          <TableHead key={col} scope="col">
+                            {col}
+                          </TableHead>
+                        ))}
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                      {table.rows.map((row, i) => (
+                        <TableRow key={i}>
+                          {row.map((cell, j) =>
+                            j === 0 ? (
+                              <TableHead key={j} scope="row" data-label={table.columns[j]}>
+                                {cell}
+                              </TableHead>
+                            ) : (
+                              <TableCell key={j} data-label={table.columns[j]}>
+                                {cell}
+                              </TableCell>
+                            ),
+                          )}
+                        </TableRow>
                       ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {table.rows.map((row, i) => (
-                      <tr key={i}>
-                        {row.map((cell, j) =>
-                          j === 0 ? (
-                            <th key={j} scope="row" data-label={table.columns[j]}>
-                              {cell}
-                            </th>
-                          ) : (
-                            <td key={j} data-label={table.columns[j]}>
-                              {cell}
-                            </td>
-                          ),
-                        )}
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+                    </TableBody>
+                  </Table>
+                </div>
               </details>
             ))}
           </>
@@ -172,31 +199,31 @@ function FieldControl({ field, id, value, error, onChange }: FieldControlProps) 
   const errorId = error ? `${id}-error` : undefined;
   const describedBy = [hintId, errorId].filter(Boolean).join(' ') || undefined;
   const hint = field.hint ? (
-    <p className="hint" id={hintId}>
+    <p className="text-sm text-muted-foreground" id={hintId}>
       {field.hint}
     </p>
   ) : null;
   const errorText = error ? (
-    <p className="error-text" id={errorId}>
-      <span className="icon" aria-hidden="true">
-        !
-      </span>
-      <span>Error: {error}</span>
+    <p className="text-sm font-medium text-destructive" id={errorId}>
+      Error: {error}
     </p>
   ) : null;
 
   if (field.kind === 'checkbox') {
     return (
-      <div className="field">
-        <div className="choice">
+      <div className="grid gap-1.5">
+        <div className="flex items-center gap-2">
           <input
             type="checkbox"
+            className="size-4 shrink-0 accent-primary"
             id={id}
             checked={value === '1'}
             aria-describedby={describedBy}
             onChange={e => onChange(e.target.checked ? '1' : '0')}
           />
-          <label htmlFor={id}>{field.label}</label>
+          <Label htmlFor={id} className="font-normal">
+            {field.label}
+          </Label>
         </div>
         {hint}
       </div>
@@ -204,27 +231,27 @@ function FieldControl({ field, id, value, error, onChange }: FieldControlProps) 
   }
 
   return (
-    <div className={error ? 'field field--error' : 'field'}>
-      <label htmlFor={id}>{field.label}</label>
+    <div className="grid gap-2">
+      <Label htmlFor={id}>{field.label}</Label>
       {hint}
       {errorText}
       {field.kind === 'select' ? (
-        <select
-          className="select"
+        <NativeSelect
+          className="w-full"
           id={id}
           value={value}
           aria-describedby={describedBy}
           onChange={e => onChange(e.target.value)}
         >
           {field.options.map(o => (
-            <option key={o.value} value={o.value}>
+            <NativeSelectOption key={o.value} value={o.value}>
               {o.label}
-            </option>
+            </NativeSelectOption>
           ))}
-        </select>
+        </NativeSelect>
       ) : field.kind === 'textarea' ? (
-        <textarea
-          className="textarea"
+        <Textarea
+          className="field-sizing-fixed font-mono"
           id={id}
           value={value}
           rows={6}
@@ -234,8 +261,7 @@ function FieldControl({ field, id, value, error, onChange }: FieldControlProps) 
           onChange={e => onChange(e.target.value)}
         />
       ) : (
-        <input
-          className="input"
+        <Input
           id={id}
           type="text"
           inputMode="decimal"

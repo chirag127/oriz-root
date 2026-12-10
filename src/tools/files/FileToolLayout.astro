@@ -5,7 +5,6 @@ import Sidebar from '../../components/Sidebar.astro';
 import FilePrivacyNote from './FilePrivacyNote.astro';
 import { FILE_TOOLS, type FileToolInfo } from './tools';
 import { SITE } from '../../lib/site';
-import './files.css';
 
 export interface Props {
   tool: FileToolInfo;
@@ -49,10 +48,12 @@ const appJsonLd = {
   breadcrumbs={crumbs}
   jsonLd={[appJsonLd]}
 >
-  <div class="stack">
-    <PageIntro title={tool.title} lead={tool.description} />
+  <PageIntro title={tool.title} lead={tool.description} />
+  <div class="flex flex-col gap-6">
     <FilePrivacyNote privacy={tool.privacy} />
-    <slot />
+    <div class="rounded-xl border bg-card p-4 text-card-foreground shadow-xs sm:p-6">
+      <slot />
+    </div>
   </div>
   <Sidebar slot="sidebar" title="File & reading tools" links={sidebarLinks} />
 </BaseLayout>

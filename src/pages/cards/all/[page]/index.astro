@@ -1,4 +1,6 @@
 ---
+import { buttonVariants } from '@/components/ui/button';
+import { linkClass, tableClass, tableWrapClass } from '@/lib/ui-classes';
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import PageIntro from '../../../../components/PageIntro.astro';
 import NotAdvice from '../../../../cards/components/NotAdvice.astro';
@@ -7,7 +9,6 @@ import { loadAllCards } from '../../../../cards/loader';
 import { formatInr, TYPE_LABEL } from '../../../../cards/format';
 import { cardPath, issuerPath, LISTING_PAGE_SIZE, listingPath } from '../../../../cards/paths';
 import type { CardRecord } from '../../../../cards/types';
-import '../../../../cards/cards.css';
 
 export function getStaticPaths() {
   const cards = loadAllCards();
@@ -43,34 +44,36 @@ const last = first + cards.length - 1;
 >
   <PageIntro title={`All cards: page ${page} of ${pages}`} lead={`Cards ${first} to ${last} of ${total}, sorted by issuer and name.`} />
   <NotAdvice />
-  <table class="table cards-table-wrap">
-    <caption>Cards {first} to {last}</caption>
-    <thead>
-      <tr>
-        <th scope="col">Card</th>
-        <th scope="col">Issuer</th>
-        <th scope="col">Type</th>
-        <th scope="col">Annual fee</th>
-        <th scope="col">Data</th>
-      </tr>
-    </thead>
-    <tbody>
-      {
-        cards.map(c => (
-          <tr>
-            <td data-label="Card"><a href={cardPath(c.id)}>{c.identity.name}</a></td>
-            <td data-label="Issuer"><a href={issuerPath(c.identity.issuer.id)}>{c.identity.issuer.name}</a></td>
-            <td data-label="Type">{TYPE_LABEL[c.identity.type]}</td>
-            <td data-label="Annual fee">{formatInr(c.compare['fees.annual.inr'] as number | null)}</td>
-            <td data-label="Data"><ConfidenceBadge level={c.meta.confidence} /></td>
-          </tr>
-        ))
-      }
-    </tbody>
-  </table>
-  <nav class="cards-pager" aria-label="Card list pages">
-    {page > 1 && <a class="btn btn--secondary" href={listingPath(page - 1)}>Previous page</a>}
-    <p>Page {page} of {pages}</p>
-    {page < pages && <a class="btn btn--secondary" href={listingPath(page + 1)}>Next page</a>}
+  <div class={`${tableWrapClass} rounded-xl border`}>
+    <table class={tableClass}>
+      <caption class="pb-3">Cards {first} to {last}</caption>
+      <thead>
+        <tr>
+          <th scope="col">Card</th>
+          <th scope="col">Issuer</th>
+          <th scope="col">Type</th>
+          <th scope="col">Annual fee</th>
+          <th scope="col">Data</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          cards.map(c => (
+            <tr>
+              <td data-label="Card"><a href={cardPath(c.id)} class={linkClass}>{c.identity.name}</a></td>
+              <td data-label="Issuer"><a href={issuerPath(c.identity.issuer.id)} class={linkClass}>{c.identity.issuer.name}</a></td>
+              <td data-label="Type">{TYPE_LABEL[c.identity.type]}</td>
+              <td data-label="Annual fee">{formatInr(c.compare['fees.annual.inr'] as number | null)}</td>
+              <td data-label="Data"><ConfidenceBadge level={c.meta.confidence} /></td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <nav class="mt-6 flex flex-wrap items-center justify-center gap-3" aria-label="Card list pages">
+    {page > 1 && <a class={buttonVariants({ variant: 'outline' })} href={listingPath(page - 1)}>Previous page</a>}
+    <p class="text-sm">Page {page} of {pages}</p>
+    {page < pages && <a class={buttonVariants({ variant: 'outline' })} href={listingPath(page + 1)}>Next page</a>}
   </nav>
 </BaseLayout>

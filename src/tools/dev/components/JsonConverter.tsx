@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button';
 import { useId, useState } from 'react';
 import { csvToJson, jsonToCsv, jsonToYaml, yamlToJson } from '../lib/json';
 import { Alert, OutputBlock, SelectField, TextArea } from './ui';
@@ -40,7 +41,7 @@ export default function JsonConverter() {
   }
 
   return (
-    <div className="dev-tool">
+    <div className="flex flex-col gap-6">
       <SelectField
         id={`${id}-mode`}
         label="Conversion"
@@ -53,14 +54,14 @@ export default function JsonConverter() {
         options={MODES}
       />
       <TextArea id={`${id}-in`} label={`${meta.from} input`} value={input} onChange={setInput} rows={12} />
-      <div className="cluster">
-        <button type="button" className="btn" onClick={convert}>
+      <div className="flex flex-wrap items-center gap-2">
+        <Button type="button" onClick={convert}>
           Convert
-        </button>
+        </Button>
         {output && (
-          <button
+          <Button
             type="button"
-            className="btn btn--secondary"
+            variant="outline"
             onClick={() => {
               const reverse: Record<Mode, Mode> = {
                 'json-csv': 'csv-json',
@@ -74,7 +75,7 @@ export default function JsonConverter() {
             }}
           >
             Use result as input
-          </button>
+          </Button>
         )}
       </div>
       {error && (

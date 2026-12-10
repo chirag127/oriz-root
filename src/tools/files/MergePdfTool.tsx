@@ -1,3 +1,7 @@
+import { Button } from '@/components/ui/button';
+import { Label } from '@/components/ui/label';
+import { Input } from '@/components/ui/input';
+import { StatusAlert } from '@/components/StatusAlert';
 import { useId, useState, type ChangeEvent } from 'react';
 import { downloadBytes } from './browser';
 import { mergePdfBytes } from './pdf-ops';
@@ -65,88 +69,71 @@ export default function MergePdfTool() {
   }
 
   return (
-    <div className="stack">
-      <div className="field">
-        <label htmlFor={inputId}>Choose PDF files</label>
-        <input
+    <div className="flex flex-col gap-4">
+      <div className="grid gap-2">
+        <Label htmlFor={inputId}>Choose PDF files</Label>
+        <Input
           id={inputId}
-          type="file"
-          className="file-input"
+          type="file" className="cursor-pointer"
           accept="application/pdf,.pdf"
           multiple
           onChange={handleAdd}
         />
-        <p className="hint">You can pick several files at once, or add more in steps.</p>
+        <p className="text-sm text-muted-foreground">You can pick several files at once, or add more in steps.</p>
       </div>
 
       {error && (
-        <div className="alert alert--error" role="alert">
-          <span className="alert__icon" aria-hidden="true">
-            !
-          </span>
-          <div className="alert__body">
-            <span className="alert__label">Could not merge. </span>
-            {error}
-          </div>
-        </div>
+        <StatusAlert kind="error" title="Could not merge.">{error}</StatusAlert>
       )}
 
       {status && (
-        <div className="alert alert--success" role="status" aria-live="polite">
-          <span className="alert__icon" aria-hidden="true">
-            ✓
-          </span>
-          <div className="alert__body">
-            <span className="alert__label">Status. </span>
-            {status}
-          </div>
-        </div>
+        <StatusAlert kind="success" title="Status.">{status}</StatusAlert>
       )}
 
       {items.length > 0 && (
-        <div className="stack">
-          <h2>Order of files ({items.length})</h2>
-          <ol className="file-list">
+        <div className="flex flex-col gap-4">
+          <h2 className="text-lg font-semibold tracking-tight">Order of files ({items.length})</h2>
+          <ol className="grid gap-2">
             {items.map((item, index) => (
-              <li key={item.id} className="file-list__item">
-                <div className="file-list__meta">
-                  <div className="file-list__name">
+              <li key={item.id} className="flex flex-wrap items-center justify-between gap-3 rounded-lg border bg-card p-3 text-card-foreground">
+                <div className="min-w-0 flex-1 basis-48">
+                  <div className="font-medium wrap-anywhere">
                     {index + 1}. {item.file.name}
                   </div>
-                  <div className="file-list__detail">{formatBytes(item.file.size)}</div>
+                  <div className="text-sm text-muted-foreground">{formatBytes(item.file.size)}</div>
                 </div>
-                <div className="cluster">
-                  <button
+                <div className="flex flex-wrap items-center gap-2">
+                  <Button
                     type="button"
-                    className="btn btn--secondary"
+                    variant="outline"
                     disabled={index === 0 || busy}
                     onClick={() => handleMove(index, index - 1)}
                   >
                     Move up
-                  </button>
-                  <button
+                  </Button>
+                  <Button
                     type="button"
-                    className="btn btn--secondary"
+                    variant="outline"
                     disabled={index === items.length - 1 || busy}
                     onClick={() => handleMove(index, index + 1)}
                   >
                     Move down
-                  </button>
-                  <button type="button" className="btn btn--danger" disabled={busy} onClick={() => handleRemove(index)}>
+                  </Button>
+                  <Button type="button" variant="destructive" disabled={busy} onClick={() => handleRemove(index)}>
                     Remove
-                  </button>
+                  </Button>
                 </div>
               </li>
             ))}
           </ol>
 
-          <div className="cluster">
-            <button type="button" className="btn" disabled={busy || items.length < 2} onClick={handleMerge}>
+          <div className="flex flex-wrap items-center gap-2">
+            <Button type="button" disabled={busy || items.length < 2} onClick={handleMerge}>
               {busy ? 'Merging...' : `Merge ${items.length} PDFs`}
-            </button>
-            <button
+            </Button>
+            <Button
               type="button"
-              className="btn btn--secondary"
+              variant="outline"
               disabled={busy}
               onClick={() => {
                 setItems([]);
@@ -155,7 +142,7 @@ export default function MergePdfTool() {
               }}
             >
               Clear list
-            </button>
+            </Button>
           </div>
         </div>
       )}

@@ -11,3 +11,8 @@ blob-report/
 *.log
 .DS_Store
 Thumbs.db
+
+# Local agent state
+.claude/agent-memory/
+.claude/memory/
+.claude/settings.local.json

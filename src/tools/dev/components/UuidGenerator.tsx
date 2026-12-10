@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button';
 import { useId, useMemo, useState } from 'react';
 import { inspectUuid, uuidV4, uuidV7 } from '../lib/uuid';
 import { Alert, Checkbox, OutputBlock, SelectField, TextInput } from './ui';
@@ -28,9 +29,9 @@ export default function UuidGenerator() {
   const output = list.map(u => (upper ? u.toUpperCase() : u)).join('\n');
 
   return (
-    <div className="dev-tool">
-      <section className="stack" aria-labelledby={`${id}-gen`}>
-        <h2 id={`${id}-gen`}>Generate</h2>
+    <div className="flex flex-col gap-6">
+      <section className="flex flex-col gap-4" aria-labelledby={`${id}-gen`}>
+        <h2 className="text-lg font-semibold tracking-tight" id={`${id}-gen`}>Generate</h2>
         <SelectField
           id={`${id}-version`}
           label="Version"
@@ -41,7 +42,7 @@ export default function UuidGenerator() {
             { value: 'v7', label: 'Version 7 (sorted by time)' },
           ]}
         />
-        <div className={countError ? 'field--error' : undefined}>
+        <div className="grid gap-2">
           <TextInput
             id={`${id}-count`}
             label="How many (1 to 1000)"
@@ -53,21 +54,21 @@ export default function UuidGenerator() {
             max={1000}
           />
           {countError && (
-            <p className="error-text" role="alert">
+            <p className="text-sm font-medium text-destructive" role="alert">
               <span aria-hidden="true">!</span> {countError}
             </p>
           )}
         </div>
         <Checkbox id={`${id}-upper`} label="Upper case" checked={upper} onChange={setUpper} />
-        <div className="cluster">
-          <button type="button" className="btn" onClick={generate}>
+        <div className="flex flex-wrap items-center gap-2">
+          <Button type="button" onClick={generate}>
             Generate
-          </button>
+          </Button>
         </div>
         {output && <OutputBlock id={`${id}-out`} label="UUIDs" value={output} filename="uuids.txt" />}
       </section>
-      <section className="stack" aria-labelledby={`${id}-check`}>
-        <h2 id={`${id}-check`}>Check a UUID</h2>
+      <section className="flex flex-col gap-4" aria-labelledby={`${id}-check`}>
+        <h2 className="text-lg font-semibold tracking-tight" id={`${id}-check`}>Check a UUID</h2>
         <TextInput id={`${id}-in`} label="UUID" value={check} onChange={setCheck} mono />
         {info && !info.ok && (
           <Alert kind="error" label="Not valid.">

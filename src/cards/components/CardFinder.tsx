@@ -1,4 +1,12 @@
 import { useEffect, useId, useMemo, useState } from 'react';
+import { ArrowLeft, ArrowRight, Columns3, Search } from 'lucide-react';
+import { StatusAlert } from '@/components/StatusAlert';
+import { buttonVariants, Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Checkbox } from '@/components/ui/checkbox';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select';
 import { MAX_COMPARE } from '../compare.ts';
 import {
   DEFAULT_FILTERS,
@@ -42,6 +50,29 @@ function writeFilters(f: FinderFilters): void {
   if (f.verifiedOnly) p.set('verified', '1');
   const qs = p.toString();
   window.history.replaceState(null, '', qs ? `?${qs}` : window.location.pathname);
+}
+
+function SelectBox({
+  id,
+  label,
+  value,
+  onChange,
+  children,
+}: {
+  id: string;
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="grid min-w-0 gap-2">
+      <Label htmlFor={id}>{label}</Label>
+      <NativeSelect id={id} className="w-full" value={value} onChange={e => onChange(e.target.value)}>
+        {children}
+      </NativeSelect>
+    </div>
+  );
 }
 
 export default function CardFinder() {
@@ -88,240 +119,220 @@ export default function CardFinder() {
 
   if (error) {
     return (
-      <div className="alert alert--error" role="alert">
-        <span className="alert__icon" aria-hidden="true">
-          !
-        </span>
-        <div className="alert__body">
-          <p>
-            <span className="alert__label">Could not load cards.</span> {error}. Use the{' '}
-            <a href="/cards/all/1/">full card list</a> instead.
-          </p>
-        </div>
-      </div>
+      <StatusAlert kind="error" title="Could not load cards.">
+        {error}. Use the <a href="/cards/all/1/">full card list</a> instead.
+      </StatusAlert>
     );
   }
 
   return (
-    <section aria-labelledby={`${id}-h`}>
-      <h2 id={`${id}-h`}>Find a card</h2>
-      <div className="cards-controls">
-        <div className="field">
-          <label htmlFor={`${id}-q`}>Search by name, issuer or partner</label>
-          <input
-            className="input"
-            type="search"
-            id={`${id}-q`}
-            value={filters.q}
-            autoComplete="off"
-            onChange={e => update({ q: e.target.value })}
-          />
-        </div>
-        <div className="field">
-          <label htmlFor={`${id}-type`}>Card type</label>
-          <select
-            className="select"
-            id={`${id}-type`}
-            value={filters.type}
-            onChange={e => update({ type: e.target.value as FinderFilters['type'] })}
-          >
-            <option value="any">Any type</option>
-            {TYPES.map(t => (
-              <option key={t} value={t}>
-                {TYPE_LABEL[t]}
-              </option>
-            ))}
-          </select>
-        </div>
-        <div className="field">
-          <label htmlFor={`${id}-net`}>Network</label>
-          <select
-            className="select"
-            id={`${id}-net`}
-            value={filters.network}
-            onChange={e => update({ network: e.target.value as FinderFilters['network'] })}
-          >
-            <option value="any">Any network</option>
-            {NETWORKS.map(n => (
-              <option key={n} value={n}>
-                {n}
-              </option>
-            ))}
-          </select>
-        </div>
-        <div className="field">
-          <label htmlFor={`${id}-iss`}>Issuer</label>
-          <select
-            className="select"
-            id={`${id}-iss`}
-            value={filters.issuer}
-            onChange={e => update({ issuer: e.target.value })}
-          >
-            <option value="any">Any issuer</option>
-            {issuers.map(([iid, name]) => (
-              <option key={iid} value={iid}>
-                {name}
-              </option>
-            ))}
-          </select>
-        </div>
-        <div className="field">
-          <label htmlFor={`${id}-fee`}>Annual fee</label>
-          <select
-            className="select"
-            id={`${id}-fee`}
-            value={filters.fee}
-            onChange={e => update({ fee: e.target.value as FeeFilter })}
-          >
-            <option value="any">Any fee</option>
-            <option value="free">No annual fee</option>
-            <option value="500">Up to ₹500</option>
-            <option value="1000">Up to ₹1,000</option>
-            <option value="5000">Up to ₹5,000</option>
-            <option value="waivable">Free or waivable</option>
-          </select>
-        </div>
-        <div className="field">
-          <label htmlFor={`${id}-lounge`}>Airport lounge</label>
-          <select
-            className="select"
-            id={`${id}-lounge`}
-            value={filters.lounge}
-            onChange={e => update({ lounge: e.target.value as LoungeFilter })}
-          >
-            <option value="any">Any</option>
-            <option value="domestic">Domestic lounge</option>
-            <option value="international">International lounge</option>
-            <option value="both">Both</option>
-          </select>
-        </div>
-        <div className="field">
-          <label htmlFor={`${id}-rew`}>Rewards</label>
-          <select
-            className="select"
-            id={`${id}-rew`}
-            value={filters.reward}
-            onChange={e => update({ reward: e.target.value })}
-          >
-            <option value="any">Any</option>
-            <option value="cashback">Cashback</option>
-            <option value="points">Points</option>
-            <option value="miles">Miles</option>
-            <option value="none">No rewards</option>
-          </select>
-        </div>
-        <div className="field">
-          <label htmlFor={`${id}-sort`}>Sort by</label>
-          <select
-            className="select"
-            id={`${id}-sort`}
-            value={filters.sort}
-            onChange={e => update({ sort: e.target.value as SortKey })}
-          >
-            <option value="name">Name (A to Z)</option>
-            <option value="annual">Annual fee (lowest first)</option>
-            <option value="joining">Joining fee (lowest first)</option>
-            <option value="forex">Forex markup (lowest first)</option>
-            <option value="lounge">Lounge visits (most first)</option>
-            <option value="verified">Recently checked first</option>
-          </select>
-        </div>
-      </div>
-      <div className="choice">
-        <input
-          type="checkbox"
-          id={`${id}-ver`}
-          checked={filters.verifiedOnly}
-          onChange={e => update({ verifiedOnly: e.target.checked })}
-        />
-        <label htmlFor={`${id}-ver`}>Only verifier-checked cards (high or medium confidence)</label>
-      </div>
-      <p className="hint">Cards with an unknown fee never match a fee limit. Unknown is not the same as free.</p>
+    <section aria-labelledby={`${id}-h`} className="flex flex-col gap-6">
+      <h2 id={`${id}-h`} className="text-2xl font-bold tracking-tight">
+        Find a card
+      </h2>
+      <Card>
+        <CardContent className="flex flex-col gap-4">
+          <div className="grid min-w-0 gap-2">
+            <Label htmlFor={`${id}-q`}>Search by name, issuer or partner</Label>
+            <div className="relative">
+              <Search
+                className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground"
+                aria-hidden="true"
+              />
+              <Input
+                className="pl-8"
+                type="search"
+                id={`${id}-q`}
+                value={filters.q}
+                autoComplete="off"
+                onChange={e => update({ q: e.target.value })}
+              />
+            </div>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <SelectBox
+              id={`${id}-type`}
+              label="Card type"
+              value={filters.type}
+              onChange={v => update({ type: v as FinderFilters['type'] })}
+            >
+              <NativeSelectOption value="any">Any type</NativeSelectOption>
+              {TYPES.map(t => (
+                <NativeSelectOption key={t} value={t}>
+                  {TYPE_LABEL[t]}
+                </NativeSelectOption>
+              ))}
+            </SelectBox>
+            <SelectBox
+              id={`${id}-net`}
+              label="Network"
+              value={filters.network}
+              onChange={v => update({ network: v as FinderFilters['network'] })}
+            >
+              <NativeSelectOption value="any">Any network</NativeSelectOption>
+              {NETWORKS.map(n => (
+                <NativeSelectOption key={n} value={n}>
+                  {n}
+                </NativeSelectOption>
+              ))}
+            </SelectBox>
+            <SelectBox id={`${id}-iss`} label="Issuer" value={filters.issuer} onChange={v => update({ issuer: v })}>
+              <NativeSelectOption value="any">Any issuer</NativeSelectOption>
+              {issuers.map(([iid, name]) => (
+                <NativeSelectOption key={iid} value={iid}>
+                  {name}
+                </NativeSelectOption>
+              ))}
+            </SelectBox>
+            <SelectBox
+              id={`${id}-fee`}
+              label="Annual fee"
+              value={filters.fee}
+              onChange={v => update({ fee: v as FeeFilter })}
+            >
+              <NativeSelectOption value="any">Any fee</NativeSelectOption>
+              <NativeSelectOption value="free">No annual fee</NativeSelectOption>
+              <NativeSelectOption value="500">Up to ₹500</NativeSelectOption>
+              <NativeSelectOption value="1000">Up to ₹1,000</NativeSelectOption>
+              <NativeSelectOption value="5000">Up to ₹5,000</NativeSelectOption>
+              <NativeSelectOption value="waivable">Free or waivable</NativeSelectOption>
+            </SelectBox>
+            <SelectBox
+              id={`${id}-lounge`}
+              label="Airport lounge"
+              value={filters.lounge}
+              onChange={v => update({ lounge: v as LoungeFilter })}
+            >
+              <NativeSelectOption value="any">Any</NativeSelectOption>
+              <NativeSelectOption value="domestic">Domestic lounge</NativeSelectOption>
+              <NativeSelectOption value="international">International lounge</NativeSelectOption>
+              <NativeSelectOption value="both">Both</NativeSelectOption>
+            </SelectBox>
+            <SelectBox id={`${id}-rew`} label="Rewards" value={filters.reward} onChange={v => update({ reward: v })}>
+              <NativeSelectOption value="any">Any</NativeSelectOption>
+              <NativeSelectOption value="cashback">Cashback</NativeSelectOption>
+              <NativeSelectOption value="points">Points</NativeSelectOption>
+              <NativeSelectOption value="miles">Miles</NativeSelectOption>
+              <NativeSelectOption value="none">No rewards</NativeSelectOption>
+            </SelectBox>
+            <SelectBox
+              id={`${id}-sort`}
+              label="Sort by"
+              value={filters.sort}
+              onChange={v => update({ sort: v as SortKey })}
+            >
+              <NativeSelectOption value="name">Name (A to Z)</NativeSelectOption>
+              <NativeSelectOption value="annual">Annual fee (lowest first)</NativeSelectOption>
+              <NativeSelectOption value="joining">Joining fee (lowest first)</NativeSelectOption>
+              <NativeSelectOption value="forex">Forex markup (lowest first)</NativeSelectOption>
+              <NativeSelectOption value="lounge">Lounge visits (most first)</NativeSelectOption>
+              <NativeSelectOption value="verified">Recently checked first</NativeSelectOption>
+            </SelectBox>
+          </div>
+          <div className="flex items-center gap-2">
+            <Checkbox
+              id={`${id}-ver`}
+              checked={filters.verifiedOnly}
+              onCheckedChange={v => update({ verifiedOnly: v === true })}
+            />
+            <Label htmlFor={`${id}-ver`} className="font-normal">
+              Only verifier-checked cards (high or medium confidence)
+            </Label>
+          </div>
+          <p className="text-sm text-muted-foreground">
+            Cards with an unknown fee never match a fee limit. Unknown is not the same as free.
+          </p>
+        </CardContent>
+      </Card>
 
-      <p role="status">
-        {items === null
-          ? 'Loading cards…'
-          : `${formatNumber(results.length)} of ${formatNumber(items.length)} cards match.`}
-        {picked.length > 0 && ` ${picked.length} of ${MAX_COMPARE} picked to compare.`}
-      </p>
-      {picked.length >= 2 && (
-        <p>
-          <a className="btn" href={comparePath(picked)}>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <p role="status" className="text-sm font-medium">
+          {items === null
+            ? 'Loading cards…'
+            : `${formatNumber(results.length)} of ${formatNumber(items.length)} cards match.`}
+          {picked.length > 0 && ` ${picked.length} of ${MAX_COMPARE} picked to compare.`}
+        </p>
+        {picked.length >= 2 && (
+          <a className={buttonVariants()} href={comparePath(picked)}>
+            <Columns3 aria-hidden="true" />
             Compare {picked.length} picked cards
           </a>
-        </p>
-      )}
+        )}
+      </div>
 
-      <ul className="cards-results">
+      <ul className="card-grid" role="list">
         {shown.map(item => (
           <li key={item.id}>
-            <article className="card">
-              <h3>
-                <a href={cardPath(item.id)}>{item.name}</a>
-              </h3>
-              <p>
-                <a href={issuerPath(item.issuerId)}>{item.issuerName}</a>
-              </p>
-              <dl className="cards-facts">
-                <dt>Type</dt>
-                <dd>
-                  {TYPE_LABEL[item.type]}
-                  {item.networks.length > 0 ? `, ${item.networks.join(', ')}` : ''}
-                </dd>
-                <dt>Annual fee</dt>
-                <dd>
-                  {formatInr(item.annualFeeInr)}
-                  {item.annualWaivable ? ' (waivable)' : ''}
-                </dd>
-                <dt>Lounge</dt>
-                <dd>
-                  {item.loungeDomestic || item.loungeInternational
-                    ? [item.loungeDomestic && 'Domestic', item.loungeInternational && 'International']
-                        .filter(Boolean)
-                        .join(' and ')
-                    : 'None listed'}
-                </dd>
-                <dt>Data</dt>
-                <dd>
-                  <ConfidenceTag level={item.confidence} />
-                </dd>
-              </dl>
-              <div className="choice">
-                <input
-                  type="checkbox"
-                  id={`${id}-pick-${item.id}`}
-                  checked={picked.includes(item.id)}
-                  disabled={!picked.includes(item.id) && picked.length >= MAX_COMPARE}
-                  onChange={() => togglePick(item.id)}
-                />
-                <label htmlFor={`${id}-pick-${item.id}`}>Pick to compare</label>
-              </div>
-            </article>
+            <Card className="h-full" size="sm">
+              <CardHeader>
+                <CardTitle>
+                  <h3 className="text-base font-semibold">
+                    <a href={cardPath(item.id)} className="hover:underline">
+                      {item.name}
+                    </a>
+                  </h3>
+                </CardTitle>
+                <p className="text-sm text-muted-foreground">
+                  <a href={issuerPath(item.issuerId)} className="hover:underline">
+                    {item.issuerName}
+                  </a>
+                </p>
+              </CardHeader>
+              <CardContent className="flex flex-1 flex-col gap-3">
+                <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
+                  <dt className="text-muted-foreground">Type</dt>
+                  <dd className="wrap-anywhere">
+                    {TYPE_LABEL[item.type]}
+                    {item.networks.length > 0 ? `, ${item.networks.join(', ')}` : ''}
+                  </dd>
+                  <dt className="text-muted-foreground">Annual fee</dt>
+                  <dd>
+                    {formatInr(item.annualFeeInr)}
+                    {item.annualWaivable ? ' (waivable)' : ''}
+                  </dd>
+                  <dt className="text-muted-foreground">Lounge</dt>
+                  <dd>
+                    {item.loungeDomestic || item.loungeInternational
+                      ? [item.loungeDomestic && 'Domestic', item.loungeInternational && 'International']
+                          .filter(Boolean)
+                          .join(' and ')
+                      : 'None listed'}
+                  </dd>
+                  <dt className="text-muted-foreground">Data</dt>
+                  <dd>
+                    <ConfidenceTag level={item.confidence} />
+                  </dd>
+                </dl>
+                <div className="mt-auto flex items-center gap-2 border-t pt-3">
+                  <Checkbox
+                    id={`${id}-pick-${item.id}`}
+                    checked={picked.includes(item.id)}
+                    disabled={!picked.includes(item.id) && picked.length >= MAX_COMPARE}
+                    onCheckedChange={() => togglePick(item.id)}
+                  />
+                  <Label htmlFor={`${id}-pick-${item.id}`} className="font-normal">
+                    Pick to compare
+                  </Label>
+                </div>
+              </CardContent>
+            </Card>
           </li>
         ))}
       </ul>
 
       {pages > 1 && (
-        <nav className="cards-pager" aria-label="Result pages">
-          <button
-            type="button"
-            className="btn btn--secondary"
-            disabled={current <= 1}
-            onClick={() => setPage(current - 1)}
-          >
+        <nav className="flex flex-wrap items-center justify-center gap-3" aria-label="Result pages">
+          <Button type="button" variant="outline" disabled={current <= 1} onClick={() => setPage(current - 1)}>
+            <ArrowLeft aria-hidden="true" />
             Previous page
-          </button>
-          <p>
+          </Button>
+          <p className="text-sm">
             Page {current} of {pages}
           </p>
-          <button
-            type="button"
-            className="btn btn--secondary"
-            disabled={current >= pages}
-            onClick={() => setPage(current + 1)}
-          >
+          <Button type="button" variant="outline" disabled={current >= pages} onClick={() => setPage(current + 1)}>
             Next page
-          </button>
+            <ArrowRight aria-hidden="true" />
+          </Button>
         </nav>
       )}
     </section>

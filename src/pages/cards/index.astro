@@ -1,12 +1,14 @@
 ---
 // Folder contract: card data lives in data/cards/ (schema in src/cards/schema/), pages in src/pages/cards/.
+import { Building2, Columns3, List } from 'lucide-react';
+import { badgeVariants } from '@/components/ui/badge';
+import { cardLinkClass } from '@/lib/ui-classes';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageIntro from '../../components/PageIntro.astro';
 import NotAdvice from '../../cards/components/NotAdvice.astro';
 import CardFinder from '../../cards/components/CardFinder.tsx';
 import { getIssuers, loadAllCards } from '../../cards/loader';
 import { formatNumber } from '../../cards/format';
-import '../../cards/cards.css';
 
 const crumbs = [
   { label: 'Home', href: '/' },
@@ -16,19 +18,40 @@ const cards = loadAllCards();
 const issuers = getIssuers();
 const verified = cards.filter(c => c.meta.confidence !== 'low').length;
 const lead = 'Compare Indian credit, debit, prepaid and forex cards: fees, rewards, lounge access and more, with sources and check dates.';
+const links = [
+  { href: '/cards/compare/', title: 'Compare cards', text: 'Pick 2 to 4 cards and see every attribute side by side.', icon: Columns3 },
+  { href: '/cards/issuers/', title: 'Browse by issuer', text: `${formatNumber(issuers.length)} banks and issuers, A to Z.`, icon: Building2 },
+  { href: '/cards/all/1/', title: 'Full card list', text: 'Every card in a plain table. Works without JavaScript.', icon: List },
+];
 ---
 
 <BaseLayout title="Cards" description={lead} path="/cards/" breadcrumbs={crumbs}>
-  <PageIntro title="Cards" lead={lead} />
+  <PageIntro title="Cards" lead={lead}>
+    <div class="flex flex-wrap gap-2 pt-2">
+      <span class={badgeVariants({ variant: 'secondary' })}>{formatNumber(cards.length)} cards</span>
+      <span class={badgeVariants({ variant: 'outline' })}>{formatNumber(issuers.length)} issuers</span>
+      <span class={badgeVariants({ variant: 'outline' })}>{formatNumber(verified)} verifier-checked</span>
+      <span class={badgeVariants({ variant: 'outline' })}>No affiliate links</span>
+    </div>
+  </PageIntro>
   <NotAdvice />
-  <p>
-    {formatNumber(cards.length)} cards from {formatNumber(issuers.length)} issuers. {formatNumber(verified)} are checked by a
-    verifier. No affiliate links: Oriz earns nothing from these cards.
-  </p>
-  <ul>
-    <li><a href="/cards/compare/">Compare 2 to 4 cards side by side</a></li>
-    <li><a href="/cards/issuers/">Browse by issuer</a></li>
-    <li><a href="/cards/all/1/">Full card list (works without JavaScript)</a></li>
+  <ul class="card-grid mb-10 md:grid-cols-3" role="list">
+    {
+      links.map(l => {
+        const Icon = l.icon;
+        return (
+          <li>
+            <a href={l.href} class={cardLinkClass}>
+              <span class="flex size-9 items-center justify-center rounded-lg bg-muted">
+                <Icon className="size-4" aria-hidden="true" />
+              </span>
+              <span class="mt-2 font-semibold">{l.title}</span>
+              <span class="text-sm text-muted-foreground">{l.text}</span>
+            </a>
+          </li>
+        );
+      })
+    }
   </ul>
   <CardFinder client:load />
   <noscript><p>The card finder needs JavaScript. Use the <a href="/cards/all/1/">full card list</a> instead.</p></noscript>

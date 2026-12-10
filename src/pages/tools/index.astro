@@ -1,16 +1,143 @@
 ---
-// Folder contract: each tool group lives in src/tools/<group>/ (React islands and pure logic),
+// Tools hub. Folder contract: each tool group lives in src/tools/<group>/ (React islands and pure logic),
 // and its pages live in src/pages/tools/<group>/<tool>/index.astro.
+import { ArrowRight, Braces, Calculator, FileText, Search } from 'lucide-react';
+import { badgeVariants } from '@/components/ui/badge';
+import { cardLinkClass, inputClass } from '@/lib/ui-classes';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageIntro from '../../components/PageIntro.astro';
+import { DEV_TOOLS } from '../../tools/dev/tools';
+import { FILE_TOOLS } from '../../tools/files/tools';
+import { FINANCE_TOOLS } from '../../tools/finance/catalog';
 
 const crumbs = [
   { label: 'Home', href: '/' },
   { label: 'Tools', href: '/tools/' },
 ];
+
+const groups = [
+  {
+    id: 'finance',
+    label: 'Finance calculators',
+    href: '/tools/finance/',
+    summary: 'SIP, EMI, FD, PPF, EPF, NPS, income tax, HRA, GST and more, with official sources.',
+    icon: Calculator,
+    tools: FINANCE_TOOLS.map(t => ({ title: t.name, href: t.href, description: t.description })),
+  },
+  {
+    id: 'dev',
+    label: 'Developer tools',
+    href: '/tools/dev/',
+    summary: 'JSON, YAML, regex, diff, hashes, JWT, UUID, QR codes, colours and cron.',
+    icon: Braces,
+    tools: DEV_TOOLS.map(t => ({ title: t.title, href: t.href, description: t.description })),
+  },
+  {
+    id: 'files',
+    label: 'PDF and file tools',
+    href: '/tools/files/',
+    summary: 'Merge, split and compress PDFs, convert and resize images, clean up text.',
+    icon: FileText,
+    tools: FILE_TOOLS.map(t => ({ title: t.title, href: t.href, description: t.description })),
+  },
+];
+const total = groups.reduce((sum, g) => sum + g.tools.length, 0);
 ---
 
-<BaseLayout title="Tools" description="Free calculators, converters and checkers for India." path="/tools/" breadcrumbs={crumbs}>
-  <PageIntro title="Tools" lead="Free calculators, converters and checkers for India." />
-  <p>Tools are being added. Check back soon.</p>
+<BaseLayout
+  title="Tools"
+  description="Free calculators, converters and checkers for India. Every tool runs in your browser."
+  path="/tools/"
+  breadcrumbs={crumbs}
+>
+  <PageIntro
+    title="Tools"
+    lead={`${total} free calculators, converters and checkers for India. Every tool runs in your browser, so your numbers and files stay on your device.`}
+  />
+
+  <section aria-labelledby="tool-groups" class="mb-10">
+    <h2 id="tool-groups" class="sr-only">Tool groups</h2>
+    <ul class="card-grid lg:grid-cols-3" role="list">
+      {
+        groups.map(g => {
+          const Icon = g.icon;
+          return (
+            <li>
+              <a href={g.href} class={cardLinkClass}>
+                <span class="flex items-center justify-between gap-2">
+                  <span class="flex size-10 items-center justify-center rounded-lg bg-muted">
+                    <Icon className="size-5" aria-hidden="true" />
+                  </span>
+                  <span class={badgeVariants({ variant: 'secondary' })}>{g.tools.length} tools</span>
+                </span>
+                <span class="mt-3 text-base font-semibold">{g.label}</span>
+                <span class="text-sm text-muted-foreground">{g.summary}</span>
+                <span class="mt-auto flex items-center gap-1 pt-3 text-sm font-medium">
+                  Open <ArrowRight className="size-4" aria-hidden="true" />
+                </span>
+              </a>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </section>
+
+  <section aria-labelledby="all-tools" data-tool-filter>
+    <div class="mb-4 flex flex-wrap items-end justify-between gap-4">
+      <h2 id="all-tools" class="text-2xl font-bold tracking-tight">All tools</h2>
+      <div class="grid w-full gap-2 sm:w-80">
+        <label for="tool-filter" class="text-sm font-medium">Filter tools</label>
+        <div class="relative">
+          <Search className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
+          <input id="tool-filter" type="search" class={`${inputClass} pl-8`} autocomplete="off" data-filter-input aria-describedby="tool-filter-status" />
+        </div>
+      </div>
+    </div>
+    <p id="tool-filter-status" role="status" class="mb-4 text-sm text-muted-foreground" data-filter-status>
+      Showing {total} of {total} tools.
+    </p>
+    {
+      groups.map(g => (
+        <section aria-labelledby={`group-${g.id}`} class="mb-8" data-filter-group>
+          <h3 id={`group-${g.id}`} class="mb-3 text-lg font-semibold tracking-tight">
+            <a href={g.href} class="hover:underline">{g.label}</a>
+          </h3>
+          <ul class="card-grid" role="list">
+            {g.tools.map(t => (
+              <li data-filter-item data-search={`${t.title} ${t.description}`.toLowerCase()}>
+                <a href={t.href} class={cardLinkClass}>
+                  <span class="font-medium">{t.title}</span>
+                  <span class="text-sm text-muted-foreground">{t.description}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+  </section>
 </BaseLayout>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-tool-filter]')) {
+    const input = root.querySelector<HTMLInputElement>('[data-filter-input]');
+    const status = root.querySelector<HTMLElement>('[data-filter-status]');
+    const items = Array.from(root.querySelectorAll<HTMLElement>('[data-filter-item]'));
+    if (!input || !status) continue;
+    input.addEventListener('input', () => {
+      const words = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      let shown = 0;
+      for (const item of items) {
+        const hay = item.dataset.search ?? '';
+        const match = words.every(w => hay.includes(w));
+        item.hidden = !match;
+        if (match) shown++;
+      }
+      for (const group of root.querySelectorAll<HTMLElement>('[data-filter-group]')) {
+        group.hidden = !group.querySelector('[data-filter-item]:not([hidden])');
+      }
+      status.textContent = `Showing ${shown} of ${items.length} tools.`;
+    });
+  }
+</script>

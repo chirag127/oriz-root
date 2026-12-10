@@ -209,7 +209,7 @@ function renderBlocks(lines: readonly string[], offset: number): string {
               .join('')}</tr>`,
         )
         .join('');
-      out.push(`<table class="table"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table>`);
+      out.push(`<table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table>`);
       continue;
     }
 

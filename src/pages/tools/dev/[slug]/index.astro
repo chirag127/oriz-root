@@ -1,4 +1,6 @@
 ---
+import { badgeVariants } from '@/components/ui/badge';
+import { StatusAlert } from '@/components/StatusAlert';
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import PageIntro from '../../../../components/PageIntro.astro';
 import Sidebar from '../../../../components/Sidebar.astro';
@@ -20,7 +22,6 @@ import ColourConverter from '../../../../tools/dev/components/ColourConverter';
 import MarkdownPreview from '../../../../tools/dev/components/MarkdownPreview';
 import CronExplainer from '../../../../tools/dev/components/CronExplainer';
 import WordCounter from '../../../../tools/dev/components/WordCounter';
-import '../../../../tools/dev/dev-tools.css';
 
 export function getStaticPaths() {
   return DEV_TOOLS.map(tool => ({ params: { slug: tool.slug }, props: { tool } }));
@@ -52,39 +53,42 @@ const s = tool.slug;
 ---
 
 <BaseLayout title={tool.title} description={tool.description} path={tool.href} breadcrumbs={crumbs} jsonLd={[appJsonLd]}>
-  <div class="stack">
-    <PageIntro title={tool.title} lead={tool.description} />
-    <div class="alert alert--info" role="note">
-      <span class="alert__icon" aria-hidden="true">i</span>
-      <div class="alert__body">
-        <p>
-          <span class="alert__label">Private, no upload. </span>
-          Runs on your device. What you type or choose stays in this browser tab and is never sent to any server.
-        </p>
-      </div>
+  <PageIntro title={tool.title} lead={tool.description}>
+    <div class="flex flex-wrap gap-2 pt-2">
+      <span class={badgeVariants({ variant: 'secondary' })}>Developer tool</span>
+      <span class={badgeVariants({ variant: 'outline' })}>Runs in your browser</span>
     </div>
+  </PageIntro>
+  <div class="flex flex-col gap-6">
+    <StatusAlert kind="info" title="Private, no upload.">
+      Runs on your device. What you type or choose stays in this browser tab and is never sent to any server.
+    </StatusAlert>
     <noscript>
       <p>This tool needs JavaScript. It runs only in your browser.</p>
     </noscript>
-    {s === 'json-formatter' && <JsonFormatter client:load />}
-    {s === 'json-converter' && <JsonConverter client:load />}
-    {s === 'yaml-validator' && <YamlValidator client:load />}
-    {s === 'regex-tester' && <RegexTester client:load />}
-    {s === 'text-diff' && <TextDiff client:load />}
-    {s === 'hash-generator' && <HashGenerator client:load />}
-    {s === 'encoder-decoder' && <EncoderDecoder client:load />}
-    {s === 'jwt-decoder' && <JwtDecoder client:load />}
-    {s === 'uuid-generator' && <UuidGenerator client:load />}
-    {s === 'timestamp-converter' && <TimestampConverter client:load />}
-    {s === 'case-converter' && <CaseConverter client:load />}
-    {s === 'qr-generator' && <QrGenerator client:load />}
-    {s === 'colour-converter' && <ColourConverter client:load />}
-    {s === 'markdown-preview' && <MarkdownPreview client:load />}
-    {s === 'cron-explainer' && <CronExplainer client:load />}
-    {s === 'word-counter' && <WordCounter client:load />}
-    <details>
-      <summary>How this tool works</summary>
-      <p>{tool.about}</p>
+    <div class="rounded-xl border bg-card p-4 text-card-foreground shadow-xs sm:p-6">
+      {s === 'json-formatter' && <JsonFormatter client:load />}
+      {s === 'json-converter' && <JsonConverter client:load />}
+      {s === 'yaml-validator' && <YamlValidator client:load />}
+      {s === 'regex-tester' && <RegexTester client:load />}
+      {s === 'text-diff' && <TextDiff client:load />}
+      {s === 'hash-generator' && <HashGenerator client:load />}
+      {s === 'encoder-decoder' && <EncoderDecoder client:load />}
+      {s === 'jwt-decoder' && <JwtDecoder client:load />}
+      {s === 'uuid-generator' && <UuidGenerator client:load />}
+      {s === 'timestamp-converter' && <TimestampConverter client:load />}
+      {s === 'case-converter' && <CaseConverter client:load />}
+      {s === 'qr-generator' && <QrGenerator client:load />}
+      {s === 'colour-converter' && <ColourConverter client:load />}
+      {s === 'markdown-preview' && <MarkdownPreview client:load />}
+      {s === 'cron-explainer' && <CronExplainer client:load />}
+      {s === 'word-counter' && <WordCounter client:load />}
+    </div>
+    <details class="rounded-xl border bg-card text-card-foreground shadow-xs">
+      <summary class="cursor-pointer rounded-xl px-4 py-3 text-sm font-medium outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
+        How this tool works
+      </summary>
+      <p class="border-t px-4 py-3 text-sm text-muted-foreground">{tool.about}</p>
     </details>
   </div>
   <Sidebar slot="sidebar" title="Developer tools" links={DEV_TOOLS.map(t => ({ label: t.title, href: t.href }))} />

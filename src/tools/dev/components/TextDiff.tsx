@@ -1,3 +1,5 @@
+import { Button } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
 import { useId, useState } from 'react';
 import { diffLines, type DiffResult } from '../lib/diff';
 import { Alert, Checkbox, CopyButton, TextArea } from './ui';
@@ -14,12 +16,12 @@ export default function TextDiff() {
   const asText = shown.map(l => `${l.kind === 'add' ? '+' : l.kind === 'del' ? '-' : ' '} ${l.text}`).join('\n');
 
   return (
-    <div className="dev-tool">
-      <div className="dev-tool__grid dev-tool__grid--two">
+    <div className="flex flex-col gap-6">
+      <div className="grid gap-4 lg:grid-cols-2">
         <TextArea id={`${id}-left`} label="Original text" value={left} onChange={setLeft} rows={12} />
         <TextArea id={`${id}-right`} label="Changed text" value={right} onChange={setRight} rows={12} />
       </div>
-      <div>
+      <div className="flex flex-col gap-3">
         <Checkbox
           id={`${id}-ws`}
           label="Ignore spaces at the start and end of lines"
@@ -28,10 +30,10 @@ export default function TextDiff() {
         />
         <Checkbox id={`${id}-only`} label="Show only changed lines" checked={onlyChanges} onChange={setOnlyChanges} />
       </div>
-      <div className="cluster">
-        <button type="button" className="btn" onClick={() => setResult(diffLines(left, right, ignoreSpace))}>
+      <div className="flex flex-wrap items-center gap-2">
+        <Button type="button" onClick={() => setResult(diffLines(left, right, ignoreSpace))}>
           Compare
-        </button>
+        </Button>
       </div>
       {result && (
         <>
@@ -41,22 +43,30 @@ export default function TextDiff() {
           >
             {result.added} added, {result.removed} removed, {result.unchanged} unchanged lines.
           </Alert>
-          <section className="stack" aria-labelledby={`${id}-res`}>
-            <h2 id={`${id}-res`}>Line by line</h2>
-            <p className="hint">Lines marked + were added. Lines marked − were removed.</p>
-            <ul className="dev-tool__diff" role="list" style={{ listStyle: 'none', margin: 0, padding: 0 }}>
+          <section className="flex flex-col gap-4" aria-labelledby={`${id}-res`}>
+            <h2 className="text-lg font-semibold tracking-tight" id={`${id}-res`}>Line by line</h2>
+            <p className="text-sm text-muted-foreground">Lines marked + were added. Lines marked − were removed.</p>
+            <ul className="overflow-x-auto rounded-lg border font-mono text-sm" role="list">
               {shown.map((line, idx) => (
                 <li
                   key={idx}
-                  className={`dev-tool__diff-line${line.kind === 'add' ? ' dev-tool__diff-line--add' : line.kind === 'del' ? ' dev-tool__diff-line--del' : ''}`}
+                  className={cn(
+                    'flex gap-2 border-b border-l-4 border-l-transparent px-2 py-1 whitespace-pre-wrap wrap-anywhere last:border-b-0',
+                    line.kind === 'add' && 'border-l-emerald-600 bg-emerald-50 dark:bg-emerald-950/40',
+                    line.kind === 'del' && 'border-l-red-600 bg-red-50 dark:bg-red-950/40',
+                  )}
                 >
                   <span
-                    className={`dev-tool__diff-marker${line.kind === 'add' ? ' dev-tool__diff-marker--add' : line.kind === 'del' ? ' dev-tool__diff-marker--del' : ''}`}
+                    className={cn(
+                      'min-w-[1.5ch] flex-none font-bold',
+                      line.kind === 'add' && 'text-emerald-800 dark:text-emerald-300',
+                      line.kind === 'del' && 'text-red-800 dark:text-red-300',
+                    )}
                     aria-hidden="true"
                   >
                     {line.kind === 'add' ? '+' : line.kind === 'del' ? '−' : ' '}
                   </span>
-                  <span className="visually-hidden">
+                  <span className="sr-only">
                     {line.kind === 'add' ? 'Added: ' : line.kind === 'del' ? 'Removed: ' : 'Same: '}
                   </span>
                   <span>{line.text === '' ? ' ' : line.text}</span>

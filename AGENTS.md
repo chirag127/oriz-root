@@ -12,7 +12,7 @@ assets only. No Worker code, no Cloudflare Pages, no site-owned AI keys.
 | Lint (CSS) | `npm run lint` | no output, exit 0 |
 | Unit tests | `npm test` | `Test Files  13 passed (13)` |
 | Build | `npm run build` | `dist check OK: N/18000 files, ... 0 oversized, 0 .map leaks` |
-| A11y smoke | `npm run test:a11y` (after build) | `19 passed` |
+| A11y smoke | `npm run test:a11y` (after build) | `33 passed` |
 | Add a shadcn component | `npx shadcn@4.24.1 add <name> -y` | `Created N files` |
 | Preview Worker | `npm run preview:worker` | `Ready on http://localhost:8787` |
 | Deploy | CI only (`deploy.yml` after `ci` passes on main) | `Deployed oriz-in` |

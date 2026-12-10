@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button';
 import { useId, useState } from 'react';
 import { decodeBase64, decodeHtml, decodeUrl, encodeBase64, encodeHtml, encodeUrl } from '../lib/encode';
 import { Alert, OutputBlock, SelectField, TextArea } from './ui';
@@ -47,27 +48,27 @@ export default function EncoderDecoder() {
   }
 
   return (
-    <div className="dev-tool">
+    <div className="flex flex-col gap-6">
       <SelectField id={`${id}-mode`} label="Format" value={mode} onChange={setMode} options={MODES} />
       <TextArea id={`${id}-in`} label="Input" value={input} onChange={setInput} rows={8} />
-      <div className="cluster">
-        <button type="button" className="btn" onClick={() => run('encode')}>
+      <div className="flex flex-wrap items-center gap-2">
+        <Button type="button" onClick={() => run('encode')}>
           Encode
-        </button>
-        <button type="button" className="btn btn--secondary" onClick={() => run('decode')}>
+        </Button>
+        <Button type="button" variant="outline" onClick={() => run('decode')}>
           Decode
-        </button>
+        </Button>
         {output !== null && (
-          <button
+          <Button
             type="button"
-            className="btn btn--secondary"
+            variant="outline"
             onClick={() => {
               setInput(output);
               setOutput(null);
             }}
           >
             Use result as input
-          </button>
+          </Button>
         )}
       </div>
       {error && (

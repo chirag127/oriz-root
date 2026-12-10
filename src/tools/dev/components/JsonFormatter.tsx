@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button';
 import { useId, useState } from 'react';
 import { validateAndFormatJson } from '../lib/json';
 import { Alert, OutputBlock, SelectField, TextArea } from './ui';
@@ -28,7 +29,7 @@ export default function JsonFormatter() {
   }
 
   return (
-    <div className="dev-tool">
+    <div className="flex flex-col gap-6">
       <TextArea id={`${id}-in`} label="JSON input" value={input} onChange={setInput} rows={12} />
       <SelectField
         id={`${id}-indent`}
@@ -41,19 +42,19 @@ export default function JsonFormatter() {
           { value: 'tab', label: 'Tab' },
         ]}
       />
-      <div className="cluster">
-        <button type="button" className="btn" onClick={() => run('format')}>
+      <div className="flex flex-wrap items-center gap-2">
+        <Button type="button" onClick={() => run('format')}>
           Format
-        </button>
-        <button type="button" className="btn btn--secondary" onClick={() => run('minify')}>
+        </Button>
+        <Button type="button" variant="outline" onClick={() => run('minify')}>
           Minify
-        </button>
-        <button type="button" className="btn btn--secondary" onClick={() => run('validate')}>
+        </Button>
+        <Button type="button" variant="outline" onClick={() => run('validate')}>
           Validate only
-        </button>
-        <button
+        </Button>
+        <Button
           type="button"
-          className="btn btn--secondary"
+          variant="outline"
           onClick={() => {
             setInput('');
             setOutput('');
@@ -62,7 +63,7 @@ export default function JsonFormatter() {
           }}
         >
           Clear
-        </button>
+        </Button>
       </div>
       {error && (
         <Alert kind="error" label="Not valid JSON.">

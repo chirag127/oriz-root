@@ -1,3 +1,5 @@
+import { Button } from '@/components/ui/button';
+import { tableClass, tableWrapClass } from '@/lib/ui-classes';
 import { useEffect, useId, useMemo, useState } from 'react';
 import { describeCron, nextRuns, parseCron } from '../lib/cron';
 import { Alert, SelectField, TextInput } from './ui';
@@ -26,7 +28,7 @@ export default function CronExplainer() {
   });
 
   return (
-    <div className="dev-tool">
+    <div className="flex flex-col gap-6">
       <TextInput
         id={`${id}-expr`}
         label="Cron expression"
@@ -35,11 +37,11 @@ export default function CronExplainer() {
         onChange={setExpr}
         mono
       />
-      <div className="cluster" role="group" aria-label="Examples">
+      <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Examples">
         {PRESETS.map(p => (
-          <button key={p.value} type="button" className="btn btn--secondary" onClick={() => setExpr(p.value)}>
+          <Button key={p.value} type="button" variant="outline" onClick={() => setExpr(p.value)}>
             {p.label}
-          </button>
+          </Button>
         ))}
       </div>
       <SelectField
@@ -62,7 +64,8 @@ export default function CronExplainer() {
           <Alert kind="success" label="In plain English:">
             {describeCron(parsed.schedule)}
           </Alert>
-          <table className="table">
+          <div className={tableWrapClass}>
+<table className={tableClass}>
             <caption>Fields</caption>
             <thead>
               <tr>
@@ -83,7 +86,7 @@ export default function CronExplainer() {
                   <th scope="row" data-label="Field">
                     {f.name}
                   </th>
-                  <td data-label="Written as" className="dev-tool__mono">
+                  <td data-label="Written as" className="font-mono wrap-anywhere">
                     {f.source}
                   </td>
                   <td data-label="Values">{f.unrestricted && !f.source.includes('/') ? 'Any' : f.values.join(', ')}</td>
@@ -91,8 +94,9 @@ export default function CronExplainer() {
               ))}
             </tbody>
           </table>
-          <section className="stack" aria-labelledby={`${id}-runs`}>
-            <h2 id={`${id}-runs`}>Next 10 runs</h2>
+</div>
+          <section className="flex flex-col gap-4" aria-labelledby={`${id}-runs`}>
+            <h2 className="text-lg font-semibold tracking-tight" id={`${id}-runs`}>Next 10 runs</h2>
             {now !== null && runs.length === 0 && (
               <p>No run in the next 5 years. Check for a date that does not exist, such as 30 February.</p>
             )}

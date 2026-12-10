@@ -24,7 +24,7 @@ import MailLink from '../../components/MailLink.astro';
   <h2>1. Who we are</h2>
   <p>
     Oriz (<code>oriz.in</code>) is an independent Indian website offering free tools, guides, open datasets and credit
-    card comparisons. For privacy questions or complaints, email our grievance and privacy contact at
+    card comparisons. For privacy questions or complaints, email our grievance and privacy contact at{' '}
     <MailLink user="privacy" domain="oriz.in" />. See <a href="/legal/grievance/">grievance redressal</a> for response
     times.
   </p>
@@ -37,7 +37,7 @@ import MailLink from '../../components/MailLink.astro';
   </p>
 
   <h2>3. Itemised table of data processed</h2>
-  <table class="table">
+  <div class="overflow-x-auto"><table>
     <caption>Personal data processed by Oriz</caption>
     <thead>
       <tr>
@@ -103,7 +103,7 @@ import MailLink from '../../components/MailLink.astro';
         <td data-label="How long it is kept">As long as needed to resolve your request, and at least 1 year for DPDP records</td>
       </tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h2>4. Cookies and analytics</h2>
   <p>

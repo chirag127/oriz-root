@@ -1,3 +1,6 @@
+import { Label } from '@/components/ui/label';
+import { Input } from '@/components/ui/input';
+import { tableClass, tableWrapClass } from '@/lib/ui-classes';
 import { useEffect, useId, useState, type ChangeEvent } from 'react';
 import { computeHashes, type HashBundle } from '../lib/hash';
 import { Alert, CopyButton, PassFail, TextArea, TextInput } from './ui';
@@ -52,7 +55,7 @@ export default function HashGenerator() {
   const matched = hashes && wanted ? ROWS.find(row => hashes[row.key] === wanted) : undefined;
 
   return (
-    <div className="dev-tool">
+    <div className="flex flex-col gap-6">
       <TextArea
         id={`${id}-text`}
         label="Text to hash"
@@ -64,12 +67,12 @@ export default function HashGenerator() {
         }}
         rows={6}
       />
-      <div className="field dev-tool__field">
-        <label htmlFor={`${id}-file`}>Or choose a file</label>
-        <p className="hint" id={`${id}-file-hint`}>
+      <div className="grid min-w-0 gap-2">
+        <Label htmlFor={`${id}-file`}>Or choose a file</Label>
+        <p className="text-sm text-muted-foreground" id={`${id}-file-hint`}>
           The file is read inside this tab and never uploaded.
         </p>
-        <input id={`${id}-file`} className="input" type="file" onChange={onFile} aria-describedby={`${id}-file-hint`} />
+        <Input id={`${id}-file`} type="file" onChange={onFile} aria-describedby={`${id}-file-hint`} />
       </div>
       {error && (
         <Alert kind="error" label="Hashing failed.">
@@ -77,7 +80,8 @@ export default function HashGenerator() {
         </Alert>
       )}
       {hashes && (
-        <table className="table">
+        <div className={tableWrapClass}>
+<table className={tableClass}>
           <caption>{fileName ? `Hashes of ${fileName}` : 'Hashes of the text'}</caption>
           <thead>
             <tr>
@@ -91,9 +95,9 @@ export default function HashGenerator() {
               <tr key={row.key}>
                 <th scope="row" data-label="Algorithm">
                   {row.label}
-                  {row.weak && <span className="hint"> Not for security</span>}
+                  {row.weak && <span className="text-sm text-muted-foreground"> Not for security</span>}
                 </th>
-                <td data-label="Hash" className="dev-tool__mono">
+                <td data-label="Hash" className="font-mono wrap-anywhere">
                   {hashes[row.key]}
                 </td>
                 <td data-label="Copy">
@@ -103,6 +107,7 @@ export default function HashGenerator() {
             ))}
           </tbody>
         </table>
+</div>
       )}
       <TextInput
         id={`${id}-expected`}

@@ -7,6 +7,7 @@
 //   https://www.sebi.gov.in/legal/circulars/oct-2024/association-of-persons-regulated-by-the-board-and-their-agents-with-certain-persons_87837.html
 // - SEBI circular (8 May 2026) on 30-day lag for market price data in educational content (effective 1 Jul 2026) [LIKELY]:
 //   https://www.sebi.gov.in/sebi_data/attachdocs/may-2026/1778242522289.pdf
+import { StatusAlert } from '@/components/StatusAlert';
 import LegalLayout from '../../layouts/LegalLayout.astro';
 ---
 
@@ -16,14 +17,11 @@ import LegalLayout from '../../layouts/LegalLayout.astro';
   path="/legal/finance-disclaimer/"
   updated="2026-12-09"
 >
-  <div class="alert alert--warning" role="note">
-    <div class="alert__body">
-      <p class="alert__label">Educational only</p>
-      <p>
-        Oriz is not a SEBI-registered investment adviser, research analyst, broker, tax practitioner or bank. Nothing on
-        this site is investment, financial, tax or legal advice.
-      </p>
-    </div>
+  <div class="not-prose my-6">
+    <StatusAlert kind="warning" title="Educational only">
+      Oriz is not a SEBI-registered investment adviser, research analyst, broker, tax practitioner or bank. Nothing on
+      this site is investment, financial, tax or legal advice.
+    </StatusAlert>
   </div>
 
   <h2>1. What our calculators and guides do</h2>

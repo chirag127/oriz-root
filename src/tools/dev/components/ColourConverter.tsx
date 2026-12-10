@@ -1,3 +1,6 @@
+import { Button } from '@/components/ui/button';
+import { Label } from '@/components/ui/label';
+import { tableClass, tableWrapClass } from '@/lib/ui-classes';
 import { useId, useState } from 'react';
 import {
   composite,
@@ -26,7 +29,7 @@ function ColourField({
 }) {
   const parsed = parseColor(value);
   return (
-    <div className="stack">
+    <div className="flex flex-col gap-4">
       <TextInput
         id={id}
         label={label}
@@ -35,18 +38,18 @@ function ColourField({
         onChange={onChange}
         mono
       />
-      <div className="field dev-tool__field">
-        <label htmlFor={`${id}-pick`}>{label}: colour picker</label>
+      <div className="grid min-w-0 gap-2">
+        <Label htmlFor={`${id}-pick`}>{label}: colour picker</Label>
         <input
           id={`${id}-pick`}
-          className="dev-tool__color-input"
+          className="h-9 w-16 cursor-pointer rounded-md border border-input bg-transparent p-1"
           type="color"
           value={parsed ? toHex(parsed).toLowerCase() : '#000000'}
           onChange={e => onChange(e.target.value.toUpperCase())}
         />
       </div>
       {!parsed && value.trim() !== '' && (
-        <p className="error-text" role="alert">
+        <p className="text-sm font-medium text-destructive" role="alert">
           <span aria-hidden="true">!</span> This is not a colour this tool can read.
         </p>
       )}
@@ -67,12 +70,13 @@ export default function ColourConverter() {
   const fgSolid = fgC && bgSolid ? (fgC.a < 1 ? composite(fgC, bgSolid) : fgC) : null;
 
   return (
-    <div className="dev-tool">
-      <section className="stack" aria-labelledby={`${id}-conv`}>
-        <h2 id={`${id}-conv`}>Convert a colour</h2>
+    <div className="flex flex-col gap-6">
+      <section className="flex flex-col gap-4" aria-labelledby={`${id}-conv`}>
+        <h2 className="text-lg font-semibold tracking-tight" id={`${id}-conv`}>Convert a colour</h2>
         <ColourField id={`${id}-c`} label="Colour" value={colour} onChange={setColour} />
         {parsed && (
-          <table className="table">
+          <div className={tableWrapClass}>
+<table className={tableClass}>
             <caption>The colour in other formats</caption>
             <thead>
               <tr>
@@ -87,7 +91,7 @@ export default function ColourConverter() {
                   <th scope="row" data-label="Format">
                     {row.label}
                   </th>
-                  <td data-label="Value" className="dev-tool__mono">
+                  <td data-label="Value" className="font-mono wrap-anywhere">
                     {row.value}
                   </td>
                   <td data-label="Copy">
@@ -97,31 +101,32 @@ export default function ColourConverter() {
               ))}
             </tbody>
           </table>
+</div>
         )}
       </section>
-      <section className="stack" aria-labelledby={`${id}-contrast`}>
-        <h2 id={`${id}-contrast`}>Check contrast (WCAG 2.2)</h2>
-        <div className="dev-tool__grid dev-tool__grid--two">
+      <section className="flex flex-col gap-4" aria-labelledby={`${id}-contrast`}>
+        <h2 className="text-lg font-semibold tracking-tight" id={`${id}-contrast`}>Check contrast (WCAG 2.2)</h2>
+        <div className="grid gap-4 lg:grid-cols-2">
           <ColourField id={`${id}-fg`} label="Text colour" value={fg} onChange={setFg} />
           <ColourField id={`${id}-bg`} label="Background colour" value={bg} onChange={setBg} />
         </div>
-        <div className="cluster">
-          <button
+        <div className="flex flex-wrap items-center gap-2">
+          <Button
             type="button"
-            className="btn btn--secondary"
+            variant="outline"
             onClick={() => {
               setFg(bg);
               setBg(fg);
             }}
           >
             Swap colours
-          </button>
+          </Button>
         </div>
         {ratio !== null && fgSolid && bgSolid && (
           <>
-            <div className="dev-tool__swatch" style={{ color: toHex(fgSolid), background: toHex(bgSolid) }}>
-              <p className="dev-tool__swatch-large">Large sample text</p>
-              <p className="dev-tool__swatch-body">Normal sample text to judge how easy it is to read.</p>
+            <div className="min-h-28 rounded-lg border p-4" style={{ color: toHex(fgSolid), background: toHex(bgSolid) }}>
+              <p className="mb-2 text-2xl font-bold">Large sample text</p>
+              <p className="text-base">Normal sample text to judge how easy it is to read.</p>
             </div>
             <Alert
               kind={ratio >= 7 ? 'success' : ratio >= 4.5 ? 'warning' : 'error'}
@@ -133,7 +138,8 @@ export default function ColourConverter() {
                   ? 'Passes AA for text but not AAA.'
                   : 'Too low for normal text.'}
             </Alert>
-            <table className="table">
+            <div className={tableWrapClass}>
+<table className={tableClass}>
               <caption>WCAG 2.2 results</caption>
               <thead>
                 <tr>
@@ -158,6 +164,7 @@ export default function ColourConverter() {
                 ))}
               </tbody>
             </table>
+</div>
           </>
         )}
       </section>

@@ -1,15 +1,59 @@
 ---
-// Folder contract: guides arrive later as a content collection; this is the empty shell.
+// Folder contract: guides arrive later as a content collection; this shell lists the nine hubs.
+import { ArrowRight, Briefcase, GraduationCap, HeartPulse, Laptop, Leaf, Plane, Scale, Users, Wallet } from 'lucide-react';
+import { badgeVariants } from '@/components/ui/badge';
+import { cardLinkClass } from '@/lib/ui-classes';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageIntro from '../../components/PageIntro.astro';
+import { BLOG_HUBS } from '../../lib/nav';
 
 const crumbs = [
   { label: 'Home', href: '/' },
   { label: 'Guides', href: '/blog/' },
 ];
+const ICONS = {
+  money: Wallet,
+  'work-and-business': Briefcase,
+  tech: Laptop,
+  'government-and-law': Scale,
+  learning: GraduationCap,
+  health: HeartPulse,
+  family: Users,
+  'home-land-and-planet': Leaf,
+  'lifestyle-and-leisure': Plane,
+} as const;
+const hubs = BLOG_HUBS.filter(h => h.href !== '/blog/').map(h => {
+  const key = h.href.split('/').filter(Boolean).pop() ?? '';
+  return { ...h, Icon: ICONS[key as keyof typeof ICONS] ?? Wallet };
+});
 ---
 
 <BaseLayout title="Guides" description="Plain-language guides on money, tax and paperwork in India." path="/blog/" breadcrumbs={crumbs}>
-  <PageIntro title="Guides" lead="Plain-language guides on money, tax and paperwork in India." />
-  <p>The first guides are being written.</p>
+  <PageIntro title="Guides" lead="Plain-language guides on money, tax and paperwork in India.">
+    <div class="flex flex-wrap gap-2 pt-2">
+      <span class={badgeVariants({ variant: 'secondary' })}>{hubs.length} hubs</span>
+      <span class={badgeVariants({ variant: 'outline' })}>First guides coming soon</span>
+    </div>
+  </PageIntro>
+  <section aria-labelledby="hubs-heading">
+    <h2 id="hubs-heading" class="mb-3 text-xl font-semibold tracking-tight">Browse by hub</h2>
+    <ul class="card-grid lg:grid-cols-3" role="list">
+      {
+        hubs.map(hub => (
+          <li>
+            <a href={hub.href} class={cardLinkClass}>
+              <span class="flex size-9 items-center justify-center rounded-lg bg-muted">
+                <hub.Icon className="size-4" aria-hidden="true" />
+              </span>
+              <span class="mt-2 font-semibold">{hub.label}</span>
+              <span class="text-sm text-muted-foreground">{hub.description}</span>
+              <span class="mt-auto flex items-center gap-1 pt-3 text-sm font-medium">
+                Open hub <ArrowRight className="size-4" aria-hidden="true" />
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
 </BaseLayout>

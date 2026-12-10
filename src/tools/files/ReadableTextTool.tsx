@@ -1,3 +1,6 @@
+import { Button } from '@/components/ui/button';
+import { Label } from '@/components/ui/label';
+import { Textarea } from '@/components/ui/textarea';
 import { useId, useMemo, useState } from 'react';
 import { downloadBlob } from './browser';
 import {
@@ -47,12 +50,11 @@ export default function ReadableTextTool() {
   }
 
   return (
-    <div className="stack">
-      <div className="field">
-        <label htmlFor={inputId}>Paste text to clean up</label>
-        <textarea
-          id={inputId}
-          className="textarea"
+    <div className="flex flex-col gap-4">
+      <div className="grid gap-2">
+        <Label htmlFor={inputId}>Paste text to clean up</Label>
+        <Textarea
+          id={inputId} className="min-h-32"
           value={input}
           onChange={e => {
             setInput(e.target.value);
@@ -61,100 +63,100 @@ export default function ReadableTextTool() {
         />
       </div>
 
-      <fieldset className="field">
-        <legend>Cleanup options</legend>
-        <div className="choice">
+      <fieldset className="grid gap-2">
+        <legend className="mb-2 text-sm font-medium">Cleanup options</legend>
+        <div className="flex items-center gap-2">
           <input
             id={`${inputId}-join`}
-            type="checkbox"
+            type="checkbox" className="size-4 shrink-0 accent-primary"
             checked={options.joinWrappedLines}
             onChange={() => toggle('joinWrappedLines')}
           />
-          <label htmlFor={`${inputId}-join`}>Join wrapped lines inside each paragraph</label>
+          <Label htmlFor={`${inputId}-join`}>Join wrapped lines inside each paragraph</Label>
         </div>
-        <div className="choice">
+        <div className="flex items-center gap-2">
           <input
             id={`${inputId}-hyphen`}
-            type="checkbox"
+            type="checkbox" className="size-4 shrink-0 accent-primary"
             checked={options.fixHyphenation}
             onChange={() => toggle('fixHyphenation')}
           />
-          <label htmlFor={`${inputId}-hyphen`}>Rejoin words split by a hyphen at the end of a line</label>
+          <Label htmlFor={`${inputId}-hyphen`}>Rejoin words split by a hyphen at the end of a line</Label>
         </div>
-        <div className="choice">
+        <div className="flex items-center gap-2">
           <input
             id={`${inputId}-spaces`}
-            type="checkbox"
+            type="checkbox" className="size-4 shrink-0 accent-primary"
             checked={options.collapseSpaces}
             onChange={() => toggle('collapseSpaces')}
           />
-          <label htmlFor={`${inputId}-spaces`}>Collapse repeated spaces and tabs</label>
+          <Label htmlFor={`${inputId}-spaces`}>Collapse repeated spaces and tabs</Label>
         </div>
-        <div className="choice">
+        <div className="flex items-center gap-2">
           <input
             id={`${inputId}-quotes`}
-            type="checkbox"
+            type="checkbox" className="size-4 shrink-0 accent-primary"
             checked={options.straightenQuotes}
             onChange={() => toggle('straightenQuotes')}
           />
-          <label htmlFor={`${inputId}-quotes`}>Replace curly quotes with straight quotes</label>
+          <Label htmlFor={`${inputId}-quotes`}>Replace curly quotes with straight quotes</Label>
         </div>
-        <div className="choice">
+        <div className="flex items-center gap-2">
           <input
             id={`${inputId}-blank`}
-            type="checkbox"
+            type="checkbox" className="size-4 shrink-0 accent-primary"
             checked={options.blankLineBetweenParagraphs}
             onChange={() => toggle('blankLineBetweenParagraphs')}
           />
-          <label htmlFor={`${inputId}-blank`}>Keep one blank line between paragraphs</label>
+          <Label htmlFor={`${inputId}-blank`}>Keep one blank line between paragraphs</Label>
         </div>
       </fieldset>
 
-      <div className="tool-stats" aria-label="Text statistics">
-        <div className="tool-stat">
-          <span className="tool-stat__label">Words</span>
-          <span className="tool-stat__value">{stats.words}</span>
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,9rem),1fr))] gap-2" aria-label="Text statistics">
+        <div className="rounded-lg border bg-card px-3 py-2 text-card-foreground">
+          <span className="block text-xs text-muted-foreground">Words</span>
+          <span className="block text-lg font-semibold">{stats.words}</span>
         </div>
-        <div className="tool-stat">
-          <span className="tool-stat__label">Sentences</span>
-          <span className="tool-stat__value">{stats.sentences}</span>
+        <div className="rounded-lg border bg-card px-3 py-2 text-card-foreground">
+          <span className="block text-xs text-muted-foreground">Sentences</span>
+          <span className="block text-lg font-semibold">{stats.sentences}</span>
         </div>
-        <div className="tool-stat">
-          <span className="tool-stat__label">Paragraphs</span>
-          <span className="tool-stat__value">{stats.paragraphs}</span>
+        <div className="rounded-lg border bg-card px-3 py-2 text-card-foreground">
+          <span className="block text-xs text-muted-foreground">Paragraphs</span>
+          <span className="block text-lg font-semibold">{stats.paragraphs}</span>
         </div>
-        <div className="tool-stat">
-          <span className="tool-stat__label">Avg words / sentence</span>
-          <span className="tool-stat__value">{stats.averageWordsPerSentence ?? '—'}</span>
+        <div className="rounded-lg border bg-card px-3 py-2 text-card-foreground">
+          <span className="block text-xs text-muted-foreground">Avg words / sentence</span>
+          <span className="block text-lg font-semibold">{stats.averageWordsPerSentence ?? '—'}</span>
         </div>
-        <div className="tool-stat">
-          <span className="tool-stat__label">Est. read ({ASSUMED_WORDS_PER_MINUTE} wpm)</span>
-          <span className="tool-stat__value">{stats.readingMinutes > 0 ? `${stats.readingMinutes} min` : '0 min'}</span>
+        <div className="rounded-lg border bg-card px-3 py-2 text-card-foreground">
+          <span className="block text-xs text-muted-foreground">Est. read ({ASSUMED_WORDS_PER_MINUTE} wpm)</span>
+          <span className="block text-lg font-semibold">{stats.readingMinutes > 0 ? `${stats.readingMinutes} min` : '0 min'}</span>
         </div>
       </div>
 
-      <div className="field">
-        <label htmlFor={outputId}>Formatted text</label>
-        <textarea id={outputId} className="textarea" readOnly value={formatted} />
+      <div className="grid gap-2">
+        <Label htmlFor={outputId}>Formatted text</Label>
+        <Textarea id={outputId} className="min-h-32" readOnly value={formatted} />
       </div>
 
-      <div className="cluster">
-        <button type="button" className="btn" disabled={!formatted} onClick={handleCopy}>
+      <div className="flex flex-wrap items-center gap-2">
+        <Button type="button" disabled={!formatted} onClick={handleCopy}>
           {copied ? 'Copied' : 'Copy formatted text'}
-        </button>
-        <button type="button" className="btn btn--secondary" disabled={!formatted} onClick={handleDownload}>
+        </Button>
+        <Button type="button" variant="outline" disabled={!formatted} onClick={handleDownload}>
           Download .txt
-        </button>
-        <button
+        </Button>
+        <Button
           type="button"
-          className="btn btn--secondary"
+          variant="outline"
           onClick={() => {
             setInput('');
             setCopied(false);
           }}
         >
           Clear
-        </button>
+        </Button>
       </div>
     </div>
   );

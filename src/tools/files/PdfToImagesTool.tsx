@@ -1,3 +1,8 @@
+import { Button } from '@/components/ui/button';
+import { Label } from '@/components/ui/label';
+import { Input } from '@/components/ui/input';
+import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select';
+import { StatusAlert } from '@/components/StatusAlert';
 import { useEffect, useId, useRef, useState, type ChangeEvent } from 'react';
 import { canvasToBlob, downloadBlob } from './browser';
 import { extensionFor, mimeFor } from './image-utils';
@@ -129,105 +134,86 @@ export default function PdfToImagesTool() {
   }
 
   return (
-    <div className="stack">
-      <div className="field">
-        <label htmlFor={fileId}>Choose a PDF file</label>
-        <input
+    <div className="flex flex-col gap-4">
+      <div className="grid gap-2">
+        <Label htmlFor={fileId}>Choose a PDF file</Label>
+        <Input
           id={fileId}
-          type="file"
-          className="file-input"
+          type="file" className="cursor-pointer"
           accept="application/pdf,.pdf"
           onChange={handleFileChange}
         />
       </div>
 
-      <div className="field">
-        <label htmlFor={formatId}>Image format</label>
-        <select
-          id={formatId}
-          className="input"
+      <div className="grid gap-2">
+        <Label htmlFor={formatId}>Image format</Label>
+        <NativeSelect
+          id={formatId} className="w-full"
           value={format}
           onChange={e => setFormat(e.target.value as RenderFormat)}
         >
-          <option value="png">PNG (sharp text and line art)</option>
-          <option value="jpeg">JPEG (smaller file size for photos and scans)</option>
-        </select>
+          <NativeSelectOption value="png">PNG (sharp text and line art)</NativeSelectOption>
+          <NativeSelectOption value="jpeg">JPEG (smaller file size for photos and scans)</NativeSelectOption>
+        </NativeSelect>
       </div>
 
-      <div className="field">
-        <label htmlFor={scaleId}>Resolution scale</label>
-        <select id={scaleId} className="input" value={scale} onChange={e => setScale(e.target.value)}>
-          <option value="1">1x (standard screen size, fastest)</option>
-          <option value="1.5">1.5x (clear reading)</option>
-          <option value="2">2x (sharp print or zoom)</option>
-        </select>
+      <div className="grid gap-2">
+        <Label htmlFor={scaleId}>Resolution scale</Label>
+        <NativeSelect id={scaleId} className="w-full" value={scale} onChange={e => setScale(e.target.value)}>
+          <NativeSelectOption value="1">1x (standard screen size, fastest)</NativeSelectOption>
+          <NativeSelectOption value="1.5">1.5x (clear reading)</NativeSelectOption>
+          <NativeSelectOption value="2">2x (sharp print or zoom)</NativeSelectOption>
+        </NativeSelect>
       </div>
 
-      <div className="field">
-        <label htmlFor={rangeId}>Pages to convert (optional)</label>
-        <input
+      <div className="grid gap-2">
+        <Label htmlFor={rangeId}>Pages to convert (optional)</Label>
+        <Input
           id={rangeId}
           type="text"
-          className="input"
           value={rangeText}
           onChange={e => setRangeText(e.target.value)}
           placeholder="Leave blank for all pages, or type 1-3, 5"
         />
-        <p className="hint">Leave blank to render every page in the PDF.</p>
+        <p className="text-sm text-muted-foreground">Leave blank to render every page in the PDF.</p>
       </div>
 
-      <div className="cluster">
-        <button type="button" className="btn" disabled={!file || busy} onClick={handleRender}>
+      <div className="flex flex-wrap items-center gap-2">
+        <Button type="button" disabled={!file || busy} onClick={handleRender}>
           {busy ? 'Rendering pages...' : 'Convert PDF to images'}
-        </button>
+        </Button>
       </div>
 
       {error && (
-        <div className="alert alert--error" role="alert">
-          <span className="alert__icon" aria-hidden="true">
-            !
-          </span>
-          <div className="alert__body">
-            <span className="alert__label">Could not convert PDF. </span>
-            {error}
-          </div>
-        </div>
+        <StatusAlert kind="error" title="Could not convert PDF.">{error}</StatusAlert>
       )}
 
       {status && (
-        <div className="alert alert--success" role="status" aria-live="polite">
-          <span className="alert__icon" aria-hidden="true">
-            ✓
-          </span>
-          <div className="alert__body">
-            <span className="alert__label">Status. </span>
-            {status}
-          </div>
-        </div>
+        <StatusAlert kind="success" title="Status.">{status}</StatusAlert>
       )}
 
       {pages.length > 0 && (
-        <div className="stack">
-          <h2>Rendered pages ({pages.length})</h2>
-          <div className="file-grid">
+        <div className="flex flex-col gap-4">
+          <h2 className="text-lg font-semibold tracking-tight">Rendered pages ({pages.length})</h2>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {pages.map(page => (
-              <article key={page.pageNumber} className="file-preview-card">
+              <article key={page.pageNumber} className="flex flex-col gap-2 rounded-xl border bg-card p-3 text-card-foreground shadow-xs">
                 <img
                   src={page.previewUrl}
                   alt={`Preview of PDF page ${page.pageNumber}`}
-                  className="file-preview-card__img"
+                  className="block h-auto max-w-full rounded-md border bg-white"
                 />
-                <div className="file-list__name">Page {page.pageNumber}</div>
-                <div className="file-list__detail">
+                <div className="font-medium wrap-anywhere">Page {page.pageNumber}</div>
+                <div className="text-sm text-muted-foreground">
                   {page.width} x {page.height} px · {formatBytes(page.blob.size)}
                 </div>
-                <button
+                <Button
                   type="button"
-                  className="btn btn--secondary"
+                  variant="outline"
                   onClick={() => downloadBlob(page.blob, page.fileName)}
                 >
                   Download {page.fileName}
-                </button>
+                </Button>
               </article>
             ))}
           </div>

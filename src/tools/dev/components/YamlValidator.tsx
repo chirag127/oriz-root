@@ -19,7 +19,7 @@ export default function YamlValidator() {
   const result = useMemo(() => (input.trim() === '' ? null : parseYaml(input)), [input]);
 
   return (
-    <div className="dev-tool">
+    <div className="flex flex-col gap-6">
       <TextArea
         id={`${id}-in`}
         label="YAML input"

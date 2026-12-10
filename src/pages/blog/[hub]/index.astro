@@ -1,0 +1,51 @@
+---
+// One shell page per blog hub so the header, footer and /blog/ links never 404.
+// Posts arrive later; until then the page is noindex.
+import { buttonVariants } from '@/components/ui/button';
+import { cardLinkClass } from '@/lib/ui-classes';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageIntro from '../../../components/PageIntro.astro';
+import { BLOG_HUBS, TOOLS_NAV_ITEMS, type NavLinkItem } from '../../../lib/nav';
+
+export function getStaticPaths() {
+  return BLOG_HUBS.filter(h => h.href !== '/blog/').map(hub => ({
+    params: { hub: hub.href.split('/').filter(Boolean).pop() ?? '' },
+    props: { hub },
+  }));
+}
+
+interface Props {
+  hub: NavLinkItem;
+}
+
+const { hub } = Astro.props;
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Guides', href: '/blog/' },
+  { label: hub.label, href: hub.href },
+];
+---
+
+<BaseLayout title={`${hub.label} guides`} description={hub.description ?? `${hub.label} guides on Oriz.`} path={hub.href} breadcrumbs={crumbs} noindex>
+  <PageIntro title={`${hub.label} guides`} lead={hub.description} />
+  <div class="mb-10 rounded-xl border border-dashed bg-card p-8 text-center text-card-foreground">
+    <p class="font-medium">The first guides in this hub are being written.</p>
+    <p class="mt-1 text-sm text-muted-foreground">Meanwhile, the free tools may already answer your question.</p>
+    <p class="mt-4"><a href="/blog/" class={buttonVariants({ variant: 'outline' })}>All hubs</a></p>
+  </div>
+  <section aria-labelledby="tools-heading">
+    <h2 id="tools-heading" class="mb-3 text-xl font-semibold tracking-tight">Tools</h2>
+    <ul class="card-grid" role="list">
+      {
+        TOOLS_NAV_ITEMS.map(t => (
+          <li>
+            <a href={t.href} class={cardLinkClass}>
+              <span class="font-medium">{t.label}</span>
+              <span class="text-sm text-muted-foreground">{t.description}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</BaseLayout>

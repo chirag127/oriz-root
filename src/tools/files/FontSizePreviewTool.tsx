@@ -1,3 +1,6 @@
+import { Button } from '@/components/ui/button';
+import { Label } from '@/components/ui/label';
+import { Textarea } from '@/components/ui/textarea';
 import { useId, useState } from 'react';
 import { BROWSER_DEFAULT_FONT_PX, remToPx } from './text-utils';
 
@@ -19,7 +22,7 @@ export default function FontSizePreviewTool() {
   const [letterSpacingEm, setLetterSpacingEm] = useState(0);
   const [wordSpacingEm, setWordSpacingEm] = useState(0);
 
-  function resetToClearPaper() {
+  function resetToDefaults() {
     setSizeRem(1.25);
     setLineHeight(1.7);
     setMeasureCh(56);
@@ -28,93 +31,93 @@ export default function FontSizePreviewTool() {
   }
 
   return (
-    <div className="stack">
-      <div className="field">
-        <label htmlFor={sampleId}>Sample text</label>
-        <textarea id={sampleId} className="textarea" value={sample} onChange={e => setSample(e.target.value)} />
+    <div className="flex flex-col gap-4">
+      <div className="grid gap-2">
+        <Label htmlFor={sampleId}>Sample text</Label>
+        <Textarea id={sampleId} className="min-h-32" value={sample} onChange={e => setSample(e.target.value)} />
       </div>
 
-      <div className="field">
-        <label htmlFor={sizeId}>
+      <div className="grid gap-2">
+        <Label htmlFor={sizeId}>
           Font size: {sizeRem.toFixed(3).replace(/0+$/, '').replace(/\.$/, '')} rem ({remToPx(sizeRem)} px at{' '}
           {BROWSER_DEFAULT_FONT_PX} px default)
-        </label>
+        </Label>
         <input
           id={sizeId}
           type="range"
           min={0.875}
           max={2.5}
           step={0.0625}
-          className="file-range"
+          className="w-full accent-primary"
           value={sizeRem}
           onChange={e => setSizeRem(Number(e.target.value))}
         />
       </div>
 
-      <div className="field">
-        <label htmlFor={lineHeightId}>Line height: {lineHeight.toFixed(2)}</label>
+      <div className="grid gap-2">
+        <Label htmlFor={lineHeightId}>Line height: {lineHeight.toFixed(2)}</Label>
         <input
           id={lineHeightId}
           type="range"
           min={1.2}
           max={2.2}
           step={0.05}
-          className="file-range"
+          className="w-full accent-primary"
           value={lineHeight}
           onChange={e => setLineHeight(Number(e.target.value))}
         />
       </div>
 
-      <div className="field">
-        <label htmlFor={measureId}>Line width: {measureCh} ch</label>
+      <div className="grid gap-2">
+        <Label htmlFor={measureId}>Line width: {measureCh} ch</Label>
         <input
           id={measureId}
           type="range"
           min={35}
           max={85}
           step={1}
-          className="file-range"
+          className="w-full accent-primary"
           value={measureCh}
           onChange={e => setMeasureCh(Number(e.target.value))}
         />
-        <p className="hint">WCAG 2.2 AAA (SC 1.4.8) recommends keeping line width to 80 characters or fewer.</p>
+        <p className="text-sm text-muted-foreground">WCAG 2.2 AAA (SC 1.4.8) recommends keeping line width to 80 characters or fewer.</p>
       </div>
 
-      <div className="field">
-        <label htmlFor={letterId}>Letter spacing: {letterSpacingEm.toFixed(2)} em</label>
+      <div className="grid gap-2">
+        <Label htmlFor={letterId}>Letter spacing: {letterSpacingEm.toFixed(2)} em</Label>
         <input
           id={letterId}
           type="range"
           min={0}
           max={0.2}
           step={0.01}
-          className="file-range"
+          className="w-full accent-primary"
           value={letterSpacingEm}
           onChange={e => setLetterSpacingEm(Number(e.target.value))}
         />
       </div>
 
-      <div className="field">
-        <label htmlFor={wordId}>Word spacing: {wordSpacingEm.toFixed(2)} em</label>
+      <div className="grid gap-2">
+        <Label htmlFor={wordId}>Word spacing: {wordSpacingEm.toFixed(2)} em</Label>
         <input
           id={wordId}
           type="range"
           min={0}
           max={0.4}
           step={0.02}
-          className="file-range"
+          className="w-full accent-primary"
           value={wordSpacingEm}
           onChange={e => setWordSpacingEm(Number(e.target.value))}
         />
       </div>
 
-      <div className="cluster">
-        <button type="button" className="btn btn--secondary" onClick={resetToClearPaper}>
-          Reset to Clear Paper defaults (1.25 rem, 1.7 line height, 56 ch)
-        </button>
+      <div className="flex flex-wrap items-center gap-2">
+        <Button type="button" variant="outline" onClick={resetToDefaults}>
+          Reset to the starting values (1.25 rem, 1.7 line height, 56 ch)
+        </Button>
       </div>
 
-      <section aria-label="Live text preview" className="font-preview-box">
+      <section aria-label="Live text preview" className="rounded-xl border bg-background p-4 wrap-anywhere">
         <p
           style={{
             fontSize: `${sizeRem}rem`,

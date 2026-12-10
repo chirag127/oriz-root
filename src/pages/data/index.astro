@@ -1,6 +1,8 @@
 ---
 // Folder contract: dataset files live in src/data/<dataset>/, pages in src/pages/data/<dataset>/.
 // Every dataset cites its official source; unknown values are null, never guessed.
+import { badgeVariants } from '@/components/ui/badge';
+import { cardLinkClass } from '@/lib/ui-classes';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageIntro from '../../components/PageIntro.astro';
 import { DATASETS } from '../../data/registry';
@@ -37,41 +39,43 @@ const catalogLd = {
   breadcrumbs={crumbs}
   jsonLd={[catalogLd]}
 >
-  <PageIntro title="Data" lead="Open reference datasets for India and for developers." />
-  <p>
+  <PageIntro title="Data" lead="Open reference datasets for India and for developers.">
+    <div class="flex flex-wrap gap-2 pt-2">
+      <span class={badgeVariants({ variant: 'secondary' })}>{DATASETS.length} datasets</span>
+      <span class={badgeVariants({ variant: 'outline' })}>JSON and CSV downloads</span>
+      <span class={badgeVariants({ variant: 'outline' })}>Official sources</span>
+    </div>
+  </PageIntro>
+  <p class="mb-8 max-w-3xl text-sm text-muted-foreground">
     Each dataset names its official source and the date we last checked it. You can filter and sort every table, and
     download it as JSON or CSV. If a value is not known, we show it as unknown instead of guessing.
   </p>
-  {
-    groups.map(group => (
-      <section aria-labelledby={`group-${group.category.toLowerCase()}`}>
-        <h2 id={`group-${group.category.toLowerCase()}`}>{group.category}</h2>
-        <ul class="card-grid data-catalogue">
-          {group.datasets.map(d => (
-            <li class="card">
-              <h3>
-                <a href={datasetPath(d.slug)}>{d.title}</a>
-              </h3>
-              <p>{d.description}</p>
-              <p class="text-muted">
-                {d.rows.length.toLocaleString('en-IN')} rows. Source: {d.source.name}. Checked{' '}
-                <time datetime={d.checked}>{formatCheckedDate(d.checked)}</time>.
-              </p>
-            </li>
-          ))}
-        </ul>
-      </section>
-    ))
-  }
+  <div class="space-y-10">
+    {
+      groups.map(group => (
+        <section aria-labelledby={`group-${group.category.toLowerCase()}`}>
+          <h2 id={`group-${group.category.toLowerCase()}`} class="mb-3 text-xl font-semibold tracking-tight">
+            {group.category}
+          </h2>
+          <ul class="card-grid" role="list">
+            {group.datasets.map(d => (
+              <li>
+                <a href={datasetPath(d.slug)} class={cardLinkClass}>
+                  <h3 class="text-base font-semibold">{d.title}</h3>
+                  <p class="text-sm text-muted-foreground">{d.description}</p>
+                  <span class="mt-auto flex flex-wrap gap-2 pt-3">
+                    <span class={badgeVariants({ variant: 'secondary' })}>{d.rows.length.toLocaleString('en-IN')} rows</span>
+                    <span class={badgeVariants({ variant: 'outline' })}>{d.source.name}</span>
+                    <span class={badgeVariants({ variant: 'outline' })}>
+                      Checked <time datetime={d.checked}>{formatCheckedDate(d.checked)}</time>
+                    </span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+  </div>
 </BaseLayout>
-
-<style>
-  .data-catalogue {
-    list-style: none;
-    padding: 0;
-  }
-
-  .data-catalogue h3 {
-    margin-top: 0;
-  }
-</style>

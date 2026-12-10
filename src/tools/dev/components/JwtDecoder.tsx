@@ -1,3 +1,5 @@
+import { Button } from '@/components/ui/button';
+import { tableClass, tableWrapClass } from '@/lib/ui-classes';
 import { useId, useMemo, useState } from 'react';
 import { encodeBase64 } from '../lib/encode';
 import { decodeJwt } from '../lib/jwt';
@@ -18,7 +20,7 @@ export default function JwtDecoder() {
   const result = useMemo(() => (token.trim() === '' ? null : decodeJwt(token, Date.now())), [token]);
 
   return (
-    <div className="dev-tool">
+    <div className="flex flex-col gap-6">
       <TextArea
         id={`${id}-token`}
         label="JSON Web Token"
@@ -27,10 +29,10 @@ export default function JwtDecoder() {
         onChange={setToken}
         rows={6}
       />
-      <div className="cluster">
-        <button type="button" className="btn btn--secondary" onClick={() => setToken(sampleToken())}>
+      <div className="flex flex-wrap items-center gap-2">
+        <Button type="button" variant="outline" onClick={() => setToken(sampleToken())}>
           Load a sample token
-        </button>
+        </Button>
       </div>
       {result && !result.ok && (
         <Alert kind="error" label="Cannot decode.">
@@ -67,7 +69,8 @@ export default function JwtDecoder() {
           <OutputBlock id={`${id}-header`} label="Header" value={JSON.stringify(result.header, null, 2)} />
           <OutputBlock id={`${id}-payload`} label="Payload" value={JSON.stringify(result.payload, null, 2)} />
           {result.times.length > 0 && (
-            <table className="table">
+            <div className={tableWrapClass}>
+<table className={tableClass}>
               <caption>Times in the payload</caption>
               <thead>
                 <tr>
@@ -88,6 +91,7 @@ export default function JwtDecoder() {
                 ))}
               </tbody>
             </table>
+</div>
           )}
           <OutputBlock
             id={`${id}-sig`}

@@ -1,4 +1,5 @@
 ---
+import { StatusAlert } from '@/components/StatusAlert';
 import type { FilePrivacy } from './tools';
 
 export interface Props {
@@ -15,10 +16,4 @@ const message =
       : 'No upload. Oriz does not receive or store the colours or files you check on linked contrast tools.';
 ---
 
-<div class="alert alert--info" role="note">
-  <span class="alert__icon" aria-hidden="true">i</span>
-  <div class="alert__body">
-    <span class="alert__label">Private, no upload. </span>
-    {message}
-  </div>
-</div>
+<StatusAlert kind="info" title="Private, no upload.">{message}</StatusAlert>

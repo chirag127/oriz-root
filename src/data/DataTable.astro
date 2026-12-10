@@ -1,6 +1,7 @@
 ---
 // Static, readable table with a small script for filtering and sorting.
 // Without JavaScript the full table still shows in source order.
+import { inputClass, selectClass, tableClass } from '@/lib/ui-classes';
 import { formatCell, type Dataset } from './schema.ts';
 
 export interface Props {
@@ -14,74 +15,56 @@ const total = dataset.rows.length;
 const ignoreInSearch = total > 300;
 ---
 
-<div class="data-table" data-data-table>
-  <div class="data-table__controls">
-    <div class="field">
-      <label for={`${id}-filter`}>Filter rows</label>
-      <input class="input" type="search" id={`${id}-filter`} data-filter aria-describedby={`${id}-filter-hint`} autocomplete="off" />
-      <p class="hint" id={`${id}-filter-hint`}>Shows rows that contain every word you type, in any column.</p>
+<div class="flex flex-col gap-4" data-data-table>
+  <div class="grid gap-4 rounded-xl border bg-card p-4 text-card-foreground shadow-xs sm:grid-cols-3">
+    <div class="grid gap-2">
+      <label for={`${id}-filter`} class="text-sm font-medium">Filter rows</label>
+      <input class={inputClass} type="search" id={`${id}-filter`} data-filter aria-describedby={`${id}-filter-hint`} autocomplete="off" />
+      <p class="text-sm text-muted-foreground" id={`${id}-filter-hint`}>Shows rows that contain every word you type, in any column.</p>
     </div>
-    <div class="field">
-      <label for={`${id}-sort`}>Sort by</label>
-      <select class="select" id={`${id}-sort`} data-sort-col>
+    <div class="grid content-start gap-2">
+      <label for={`${id}-sort`} class="text-sm font-medium">Sort by</label>
+      <select class={selectClass} id={`${id}-sort`} data-sort-col>
         <option value="">Source order</option>
         {dataset.columns.map((col, i) => <option value={String(i)}>{col.label}</option>)}
       </select>
     </div>
-    <div class="field">
-      <label for={`${id}-order`}>Order</label>
-      <select class="select" id={`${id}-order`} data-sort-order>
+    <div class="grid content-start gap-2">
+      <label for={`${id}-order`} class="text-sm font-medium">Order</label>
+      <select class={selectClass} id={`${id}-order`} data-sort-order>
         <option value="asc">Smallest or A first</option>
         <option value="desc">Largest or Z first</option>
       </select>
     </div>
   </div>
-  <p role="status" data-count>Showing {total} of {total} rows.</p>
-  <table class="table" {...(ignoreInSearch ? { 'data-pagefind-ignore': '' } : {})}>
-    <caption>{dataset.title}</caption>
-    <thead>
-      <tr>
-        {dataset.columns.map(col => <th scope="col" data-type={col.type}>{col.label}</th>)}
-      </tr>
-    </thead>
-    <tbody>
-      {
-        dataset.rows.map(row => (
-          <tr>
-            {dataset.columns.map(col => {
-              const value = row[col.key] ?? null;
-              return (
-                <td data-label={col.label} data-value={value === null ? undefined : String(value)}>
-                  {formatCell(col, value)}
-                </td>
-              );
-            })}
-          </tr>
-        ))
-      }
-    </tbody>
-  </table>
+  <p role="status" data-count class="text-sm font-medium">Showing {total} of {total} rows.</p>
+  <div class="relative max-h-[75vh] w-full overflow-auto rounded-xl border">
+    <table class={`${tableClass} [&_thead]:sticky [&_thead]:top-0 [&_thead]:bg-background [&_td]:wrap-anywhere [&_tr[hidden]]:hidden`} {...(ignoreInSearch ? { 'data-pagefind-ignore': '' } : {})}>
+      <caption class="pb-3">{dataset.title}</caption>
+      <thead>
+        <tr>
+          {dataset.columns.map(col => <th scope="col" data-type={col.type}>{col.label}</th>)}
+        </tr>
+      </thead>
+      <tbody>
+        {
+          dataset.rows.map(row => (
+            <tr>
+              {dataset.columns.map(col => {
+                const value = row[col.key] ?? null;
+                return (
+                  <td data-label={col.label} data-value={value === null ? undefined : String(value)}>
+                    {formatCell(col, value)}
+                  </td>
+                );
+              })}
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
 </div>
-
-<style>
-  .data-table__controls {
-    display: grid;
-    gap: 0 var(--space-3);
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
-  }
-
-  .data-table__controls .field {
-    margin-bottom: var(--space-2);
-  }
-
-  .data-table tr[hidden] {
-    display: none;
-  }
-
-  .data-table td {
-    overflow-wrap: anywhere;
-  }
-</style>
 
 <script>
   type CellType = 'string' | 'number' | 'boolean';

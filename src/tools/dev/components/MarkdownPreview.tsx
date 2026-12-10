@@ -26,12 +26,12 @@ export default function MarkdownPreview() {
   const html = useMemo(() => renderMarkdown(text), [text]);
 
   return (
-    <div className="dev-tool">
-      <div className="dev-tool__grid dev-tool__grid--two">
+    <div className="flex flex-col gap-6">
+      <div className="grid gap-4 lg:grid-cols-2">
         <TextArea id={`${id}-in`} label="Markdown" value={text} onChange={setText} rows={18} />
-        <section className="stack" aria-labelledby={`${id}-preview`}>
-          <h2 id={`${id}-preview`}>Preview</h2>
-          <div className="dev-tool__preview" dangerouslySetInnerHTML={{ __html: preview }} />
+        <section className="flex flex-col gap-4" aria-labelledby={`${id}-preview`}>
+          <h2 className="text-lg font-semibold tracking-tight" id={`${id}-preview`}>Preview</h2>
+          <div className="prose prose-sm prose-neutral max-w-none rounded-lg border p-3 wrap-anywhere dark:prose-invert" dangerouslySetInnerHTML={{ __html: preview }} />
         </section>
       </div>
       <OutputBlock id={`${id}-html`} label="HTML" value={html} filename="document.html" mime="text/html" />

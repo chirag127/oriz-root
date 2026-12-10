@@ -1,4 +1,8 @@
 ---
+// Legal pages: readable prose (Tailwind typography), a table of contents built from the page's H2s,
+// and the list of legal pages in the sidebar.
+import { badgeVariants } from '@/components/ui/badge';
+import { proseClass } from '@/lib/ui-classes';
 import BaseLayout from './BaseLayout.astro';
 import Sidebar from '../components/Sidebar.astro';
 import { LEGAL_NAV } from '../lib/site';
@@ -15,11 +19,52 @@ const crumbs = [
   { label: 'Home', href: '/' },
   { label: title, href: path },
 ];
+
+const slug = (text: string): string =>
+  text
+    .replace(/<[^>]+>/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+
+// Give every H2 an id and collect them for the table of contents.
+const toc: { id: string; label: string }[] = [];
+const raw = await Astro.slots.render('default');
+const body = raw.replace(/<h2>([\s\S]*?)<\/h2>/g, (_m, inner: string) => {
+  const label = inner.replace(/<[^>]+>/g, '').trim();
+  const id = slug(label) || `section-${toc.length + 1}`;
+  toc.push({ id, label });
+  return `<h2 id="${id}" class="scroll-mt-20">${inner}</h2>`;
+});
 ---
 
 <BaseLayout title={title} description={description} path={path} breadcrumbs={crumbs}>
-  <h1>{title}</h1>
-  <p class="text-muted">Last updated: <time datetime={updated}>{updated}</time></p>
-  <slot />
-  <Sidebar slot="sidebar" title="Legal pages" links={LEGAL_NAV} />
+  <div class="mb-8 space-y-2">
+    <h1 class="text-3xl font-bold tracking-tight text-balance sm:text-4xl">{title}</h1>
+    <p>
+      <span class={badgeVariants({ variant: 'outline' })}>Last updated: <time datetime={updated}>{updated}</time></span>
+    </p>
+  </div>
+  <article class={`${proseClass} prose-headings:tracking-tight prose-a:underline-offset-4 prose-code:before:content-none prose-code:after:content-none prose-table:my-0`}>
+    <Fragment set:html={body} />
+  </article>
+  <div slot="sidebar" class="flex flex-col gap-4 lg:sticky lg:top-20">
+    {
+      toc.length > 1 && (
+        <nav aria-labelledby="toc-heading" class="rounded-xl border bg-card p-4 text-card-foreground shadow-xs">
+          <h2 id="toc-heading" class="mb-2 px-2 text-sm font-semibold">On this page</h2>
+          <ol class="space-y-0.5 text-sm">
+            {toc.map(item => (
+              <li>
+                <a href={`#${item.id}`} class="block rounded-md px-2 py-1.5 text-muted-foreground hover:bg-muted hover:text-foreground">
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      )
+    }
+    <Sidebar title="Legal pages" links={LEGAL_NAV} />
+  </div>
 </BaseLayout>

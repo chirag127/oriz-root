@@ -1,4 +1,13 @@
 import { useEffect, useId, useMemo, useState } from 'react';
+import { Plus, Search, X } from 'lucide-react';
+import { StatusAlert } from '@/components/StatusAlert';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Checkbox } from '@/components/ui/checkbox';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { cn } from '@/lib/utils';
 import { diffRow, MAX_COMPARE, MIN_COMPARE, parseSelection } from '../compare.ts';
 import { formatAttributeValue, GROUP_LABEL, TYPE_LABEL } from '../format.ts';
 import { CARDS_INDEX_JSON, COMPARE_DATA_BASE, cardPath, comparePath } from '../paths.ts';
@@ -87,105 +96,119 @@ export default function CardCompare({ attributes }: Props) {
   const ready = columns.every(c => c.issuerId in chunks);
 
   return (
-    <div>
+    <div className="flex flex-col gap-6">
       {error && (
-        <div className="alert alert--error" role="alert">
-          <span className="alert__icon" aria-hidden="true">
-            !
-          </span>
-          <div className="alert__body">
-            <p>
-              <span className="alert__label">Could not load compare data.</span> {error}
-            </p>
-          </div>
-        </div>
+        <StatusAlert kind="error" title="Could not load compare data.">
+          {error}
+        </StatusAlert>
       )}
 
-      <section aria-labelledby={`${id}-pick`} className="cmp-picker">
-        <h2 id={`${id}-pick`}>Pick 2 to 4 cards</h2>
-        <div className="choice">
-          <input
-            type="checkbox"
-            id={`${id}-low`}
-            checked={includeLow}
-            onChange={e => setIncludeLow(e.target.checked)}
-          />
-          <label htmlFor={`${id}-low`}>Include low-confidence cards (not yet checked by a verifier)</label>
-        </div>
-        <div className="field">
-          <label htmlFor={`${id}-q`}>Find a card by name or issuer</label>
-          <input
-            className="input"
-            type="search"
-            id={`${id}-q`}
-            value={query}
-            autoComplete="off"
-            disabled={selected.length >= MAX_COMPARE}
-            onChange={e => setQuery(e.target.value)}
-          />
-          <p className="hint">
-            {selected.length >= MAX_COMPARE
-              ? `You have picked the most cards (${MAX_COMPARE}). Remove one to add another.`
-              : 'Matching cards appear below. Up to 20 are shown.'}
-          </p>
-        </div>
-        {matches.length > 0 && (
-          <ul className="cmp-picked" aria-label="Matching cards">
-            {matches.map(m => (
-              <li key={m.id}>
-                <button
-                  type="button"
-                  className="btn btn--secondary"
-                  onClick={() => {
-                    setSelection([...selected, m.id]);
-                    setQuery('');
-                  }}
-                >
-                  Add {m.name}
-                </button>
-                <span>
-                  {m.issuerName}, {TYPE_LABEL[m.type]}
-                </span>
-              </li>
-            ))}
-          </ul>
-        )}
-        {pickedItems.length > 0 && (
-          <>
-            <h3>Picked cards</h3>
-            <ul className="cmp-picked">
-              {pickedItems.map(p => (
-                <li key={p.id}>
-                  <a href={cardPath(p.id)}>{p.name}</a>
-                  <ConfidenceTag level={p.confidence} />
-                  <button
-                    type="button"
-                    className="btn btn--secondary"
-                    onClick={() => setSelection(selected.filter(s => s !== p.id))}
-                  >
-                    Remove {p.name}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </>
-        )}
-        {!includeLow && lowPicked.length > 0 && (
-          <div className="alert alert--warning" role="status">
-            <span className="alert__icon" aria-hidden="true">
-              !
-            </span>
-            <div className="alert__body">
-              <p>
-                <span className="alert__label">Left out of the table:</span> {lowPicked.map(l => l.name).join(', ')}.
-                These are low confidence. Tick “Include low-confidence cards” to show them.
+      <Card>
+        <CardHeader>
+          <CardTitle>
+            <h2 id={`${id}-pick`} className="text-lg font-semibold tracking-tight">
+              Pick 2 to 4 cards
+            </h2>
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <section aria-labelledby={`${id}-pick`} className="flex flex-col gap-4">
+            <div className="flex items-center gap-2">
+              <Checkbox id={`${id}-low`} checked={includeLow} onCheckedChange={v => setIncludeLow(v === true)} />
+              <Label htmlFor={`${id}-low`} className="font-normal">
+                Include low-confidence cards (not yet checked by a verifier)
+              </Label>
+            </div>
+            <div className="grid gap-2">
+              <Label htmlFor={`${id}-q`}>Find a card by name or issuer</Label>
+              <div className="relative">
+                <Search
+                  className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground"
+                  aria-hidden="true"
+                />
+                <Input
+                  className="pl-8"
+                  type="search"
+                  id={`${id}-q`}
+                  value={query}
+                  autoComplete="off"
+                  disabled={selected.length >= MAX_COMPARE}
+                  aria-describedby={`${id}-q-hint`}
+                  onChange={e => setQuery(e.target.value)}
+                />
+              </div>
+              <p className="text-sm text-muted-foreground" id={`${id}-q-hint`}>
+                {selected.length >= MAX_COMPARE
+                  ? `You have picked the most cards (${MAX_COMPARE}). Remove one to add another.`
+                  : 'Matching cards appear below. Up to 20 are shown.'}
               </p>
             </div>
-          </div>
-        )}
-      </section>
+            {matches.length > 0 && (
+              <ul className="grid gap-2 sm:grid-cols-2" aria-label="Matching cards">
+                {matches.map(m => (
+                  <li
+                    key={m.id}
+                    className="flex flex-wrap items-center justify-between gap-2 rounded-lg border px-3 py-2"
+                  >
+                    <span className="min-w-0 text-sm">
+                      <span className="font-medium">{m.name}</span>
+                      <span className="block text-muted-foreground">
+                        {m.issuerName}, {TYPE_LABEL[m.type]}
+                      </span>
+                    </span>
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant="outline"
+                      aria-label={`Add ${m.name}`}
+                      onClick={() => {
+                        setSelection([...selected, m.id]);
+                        setQuery('');
+                      }}
+                    >
+                      <Plus aria-hidden="true" />
+                      Add
+                    </Button>
+                  </li>
+                ))}
+              </ul>
+            )}
+            {pickedItems.length > 0 && (
+              <div className="flex flex-col gap-2">
+                <h3 className="text-sm font-medium">Picked cards</h3>
+                <ul className="flex flex-wrap gap-2">
+                  {pickedItems.map(p => (
+                    <li key={p.id} className="flex flex-wrap items-center gap-2 rounded-lg border bg-muted/40 py-1 pr-1 pl-3">
+                      <a href={cardPath(p.id)} className="text-sm font-medium hover:underline">
+                        {p.name}
+                      </a>
+                      <ConfidenceTag level={p.confidence} />
+                      <Button
+                        type="button"
+                        size="icon-sm"
+                        variant="ghost"
+                        aria-label={`Remove ${p.name}`}
+                        title={`Remove ${p.name}`}
+                        onClick={() => setSelection(selected.filter(s => s !== p.id))}
+                      >
+                        <X aria-hidden="true" />
+                      </Button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {!includeLow && lowPicked.length > 0 && (
+              <StatusAlert kind="warning" title="Left out of the table:">
+                {lowPicked.map(l => l.name).join(', ')}. These are low confidence. Tick “Include low-confidence cards”
+                to show them.
+              </StatusAlert>
+            )}
+          </section>
+        </CardContent>
+      </Card>
 
-      <p role="status">
+      <p role="status" className="text-sm font-medium">
         {index === null
           ? 'Loading cards…'
           : columns.length < MIN_COMPARE
@@ -196,62 +219,88 @@ export default function CardCompare({ attributes }: Props) {
       </p>
 
       {columns.length >= MIN_COMPARE && ready && (
-        <section aria-labelledby={`${id}-table`}>
-          <h2 id={`${id}-table`}>Side by side</h2>
-          <div className="choice">
-            <input type="checkbox" id={`${id}-diff`} checked={onlyDiff} onChange={e => setOnlyDiff(e.target.checked)} />
-            <label htmlFor={`${id}-diff`}>Show only rows where the cards differ</label>
+        <section aria-labelledby={`${id}-table`} className="flex flex-col gap-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 id={`${id}-table`} className="text-2xl font-bold tracking-tight">
+              Side by side
+            </h2>
+            <div className="flex items-center gap-2">
+              <Checkbox id={`${id}-diff`} checked={onlyDiff} onCheckedChange={v => setOnlyDiff(v === true)} />
+              <Label htmlFor={`${id}-diff`} className="font-normal">
+                Show only rows where the cards differ
+              </Label>
+            </div>
           </div>
-          <p className="hint">
+          <p className="text-sm text-muted-foreground">
             Rows that differ carry a “Differs” label and a side bar. “Best” marks the better number where one is better.
           </p>
-          <table className="table cards-table-wrap">
-            <caption>Card comparison</caption>
-            <thead>
-              <tr>
-                <th scope="col">Attribute</th>
-                {columns.map(c => (
-                  <th scope="col" key={c.id}>
-                    <a href={cardPath(c.id)}>{c.name}</a>
+          <div className="relative max-h-[80vh] w-full overflow-auto rounded-xl border">
+            <table className="w-full caption-bottom text-sm">
+              <caption className="py-3 text-sm text-muted-foreground">Card comparison</caption>
+              <thead className="sticky top-0 z-10 bg-background">
+                <tr className="border-b">
+                  <th scope="col" className="h-10 min-w-40 px-3 text-left font-medium">
+                    Attribute
                   </th>
-                ))}
-              </tr>
-            </thead>
-            {groups.map(({ group, attrs }) => {
-              const rows = attrs
-                .map(a => ({ a, values: valuesFor(a.key) }))
-                .map(r => ({ ...r, diff: diffRow(r.values, r.a.better) }))
-                .filter(r => !onlyDiff || r.diff.differs);
-              if (rows.length === 0) return null;
-              return (
-                <tbody key={group}>
-                  <tr className="cmp-group">
-                    <th scope="colgroup" colSpan={columns.length + 1}>
-                      {GROUP_LABEL[group] ?? group}
+                  {columns.map(c => (
+                    <th scope="col" key={c.id} className="h-10 min-w-40 px-3 text-left font-medium">
+                      <a href={cardPath(c.id)} className="hover:underline">
+                        {c.name}
+                      </a>
                     </th>
-                  </tr>
-                  {rows.map(({ a, values, diff }) => (
-                    <tr key={a.key} className={diff.differs ? 'cmp-row--diff' : undefined}>
-                      <th scope="row">
-                        {a.label}
-                        {diff.differs && <span className="cmp-diff-label">Differs</span>}
-                      </th>
-                      {values.map((v, i) => (
-                        <td
-                          key={columns[i]?.id ?? i}
-                          data-label={columns[i]?.name}
-                          className={diff.best.includes(i) ? 'cmp-best' : undefined}
-                        >
-                          {formatAttributeValue(a, v)}
-                          {diff.best.includes(i) && <span className="cmp-best-label">Best</span>}
-                        </td>
-                      ))}
-                    </tr>
                   ))}
-                </tbody>
-              );
-            })}
-          </table>
+                </tr>
+              </thead>
+              {groups.map(({ group, attrs }) => {
+                const rows = attrs
+                  .map(a => ({ a, values: valuesFor(a.key) }))
+                  .map(r => ({ ...r, diff: diffRow(r.values, r.a.better) }))
+                  .filter(r => !onlyDiff || r.diff.differs);
+                if (rows.length === 0) return null;
+                return (
+                  <tbody key={group}>
+                    <tr className="border-b bg-muted">
+                      <th scope="colgroup" colSpan={columns.length + 1} className="px-3 py-2 text-left font-semibold">
+                        {GROUP_LABEL[group] ?? group}
+                      </th>
+                    </tr>
+                    {rows.map(({ a, values, diff }) => (
+                      <tr key={a.key} className="border-b transition-colors hover:bg-muted/50">
+                        <th
+                          scope="row"
+                          className={cn(
+                            'border-l-4 px-3 py-2 text-left align-top font-medium',
+                            diff.differs ? 'border-l-amber-500' : 'border-l-transparent',
+                          )}
+                        >
+                          {a.label}
+                          {diff.differs && (
+                            <Badge variant="outline" className="ml-2">
+                              Differs
+                            </Badge>
+                          )}
+                        </th>
+                        {values.map((v, i) => (
+                          <td
+                            key={columns[i]?.id ?? i}
+                            data-label={columns[i]?.name}
+                            className={cn('px-3 py-2 align-top wrap-anywhere', diff.best.includes(i) && 'font-semibold')}
+                          >
+                            {formatAttributeValue(a, v)}
+                            {diff.best.includes(i) && (
+                              <Badge variant="secondary" className="ml-2">
+                                Best
+                              </Badge>
+                            )}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                );
+              })}
+            </table>
+          </div>
         </section>
       )}
     </div>

@@ -1,9 +1,10 @@
 ---
+import { badgeVariants } from '@/components/ui/badge';
+import { cardLinkClass } from '@/lib/ui-classes';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PageIntro from '../../../components/PageIntro.astro';
 import FilePrivacyNote from '../../../tools/files/FilePrivacyNote.astro';
 import { FILE_TOOLS } from '../../../tools/files/tools';
-import '../../../tools/files/files.css';
 
 const crumbs = [
   { label: 'Home', href: '/' },
@@ -18,23 +19,28 @@ const crumbs = [
   path="/tools/files/"
   breadcrumbs={crumbs}
 >
-  <div class="stack">
-    <PageIntro
-      title="File and reading tools"
-      lead="Merge, split and compress PDFs, convert images and clean up text. Everything runs in your browser."
-    />
+  <PageIntro
+    title="File and reading tools"
+    lead="Merge, split and compress PDFs, convert images and clean up text. Everything runs in your browser."
+  >
+    <div class="flex flex-wrap gap-2 pt-2">
+      <span class={badgeVariants({ variant: 'secondary' })}>{FILE_TOOLS.length} tools</span>
+      <span class={badgeVariants({ variant: 'outline' })}>Files never leave your device</span>
+    </div>
+  </PageIntro>
+  <div class="flex flex-col gap-6">
     <FilePrivacyNote privacy="files" />
-    <div class="card-grid">
+    <ul class="card-grid" role="list">
       {
         FILE_TOOLS.map(tool => (
-          <article class="card">
-            <h2>
-              <a href={tool.href}>{tool.title}</a>
-            </h2>
-            <p>{tool.description}</p>
-          </article>
+          <li>
+            <a href={tool.href} class={cardLinkClass}>
+              <h2 class="text-base font-semibold">{tool.title}</h2>
+              <p class="text-sm text-muted-foreground">{tool.description}</p>
+            </a>
+          </li>
         ))
       }
-    </div>
+    </ul>
   </div>
 </BaseLayout>

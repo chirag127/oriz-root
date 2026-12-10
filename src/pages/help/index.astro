@@ -1,5 +1,8 @@
 ---
 // FAQ as plain text. FAQPage markup is not used (user decision 2026-12-09).
+// Native <details> keeps every answer in the static HTML (search and no-JS readers see it).
+import { BookOpen, Mail } from 'lucide-react';
+import { cardClass, cardLinkClass } from '@/lib/ui-classes';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageIntro from '../../components/PageIntro.astro';
 import Sidebar from '../../components/Sidebar.astro';
@@ -18,19 +21,42 @@ const helpLinks = [
 
 <BaseLayout title="Help" description="Answers to common questions about Oriz tools, accounts and privacy." path="/help/" breadcrumbs={crumbs}>
   <PageIntro title="Help centre" lead="Answers to common questions. For words you do not know, see the glossary." />
-  {
-    FAQ_GROUPS.map((group) => (
-      <section aria-labelledby={`faq-${group.id}`}>
-        <h2 id={`faq-${group.id}`}>{group.title}</h2>
-        {group.items.map((item) => (
-          <>
-            <h3>{item.q}</h3>
-            <p set:html={item.a} />
-          </>
-        ))}
-      </section>
-    ))
-  }
-  <p>Still stuck? Email us from the <a href="/contact/">contact page</a>.</p>
+  <ul class="card-grid mb-10 sm:grid-cols-2" role="list">
+    <li>
+      <a href="/help/glossary/" class={cardLinkClass}>
+        <BookOpen className="size-5" aria-hidden="true" />
+        <span class="mt-2 font-semibold">Glossary</span>
+        <span class="text-sm text-muted-foreground">Plain definitions of money, tax and web terms.</span>
+      </a>
+    </li>
+    <li>
+      <a href="/contact/" class={cardLinkClass}>
+        <Mail className="size-5" aria-hidden="true" />
+        <span class="mt-2 font-semibold">Contact us</span>
+        <span class="text-sm text-muted-foreground">Still stuck? Email the right team.</span>
+      </a>
+    </li>
+  </ul>
+  <div class="space-y-10">
+    {
+      FAQ_GROUPS.map((group) => (
+        <section aria-labelledby={`faq-${group.id}`}>
+          <h2 id={`faq-${group.id}`} class="mb-3 text-xl font-semibold tracking-tight">{group.title}</h2>
+          <div class={`${cardClass} divide-y px-4`}>
+            {group.items.map((item) => (
+              <details class="group py-1">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-4 rounded-md py-3 text-sm font-medium outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden">
+                  <h3>{item.q}</h3>
+                  <span aria-hidden="true" class="text-muted-foreground transition-transform group-open:rotate-180">▾</span>
+                </summary>
+                <p class="pb-4 text-sm text-muted-foreground [&_a]:font-medium [&_a]:text-foreground [&_a]:underline [&_a]:underline-offset-4" set:html={item.a} />
+              </details>
+            ))}
+          </div>
+        </section>
+      ))
+    }
+  </div>
+  <p class="mt-8 text-sm">Still stuck? Email us from the <a href="/contact/" class="font-medium underline underline-offset-4">contact page</a>.</p>
   <Sidebar slot="sidebar" title="Help" links={helpLinks} />
 </BaseLayout>

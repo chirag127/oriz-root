@@ -1,22 +1,24 @@
-import { useState, type ReactNode } from 'react';
+// Small form and output helpers for the developer tools, built on shadcn/ui components.
+import type { ReactNode } from 'react';
+import { Check, Copy, Download, X } from 'lucide-react';
+import { toast } from 'sonner';
+import { StatusAlert, type StatusKind } from '@/components/StatusAlert';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Checkbox as UiCheckbox } from '@/components/ui/checkbox';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select';
+import { Textarea } from '@/components/ui/textarea';
+import { cn } from '@/lib/utils';
 
-export type AlertKind = 'error' | 'success' | 'warning' | 'info';
-
-const ICONS: Record<AlertKind, string> = { error: '!', success: '✓', warning: '!', info: 'i' };
+export type AlertKind = StatusKind;
 
 export function Alert({ kind, label, children }: { kind: AlertKind; label: string; children?: ReactNode }) {
   return (
-    <div className={`alert alert--${kind}`} role={kind === 'error' ? 'alert' : 'status'}>
-      <span className="alert__icon" aria-hidden="true">
-        {ICONS[kind]}
-      </span>
-      <div className="alert__body">
-        <p>
-          <span className="alert__label">{label} </span>
-          {children}
-        </p>
-      </div>
-    </div>
+    <StatusAlert kind={kind} title={label}>
+      {children}
+    </StatusAlert>
   );
 }
 
@@ -30,10 +32,10 @@ export function PassFail({
   failText?: string;
 }) {
   return (
-    <span className={`status ${pass ? 'status--success' : 'status--error'}`}>
-      <span aria-hidden="true">{pass ? '✓' : '✗'}</span>
+    <Badge variant={pass ? 'secondary' : 'outline'}>
+      {pass ? <Check aria-hidden="true" /> : <X aria-hidden="true" />}
       {pass ? passText : failText}
-    </span>
+    </Badge>
   );
 }
 
@@ -53,22 +55,19 @@ export function downloadText(filename: string, text: string, mime = 'text/plain'
 }
 
 export function CopyButton({ text, label = 'Copy' }: { text: string; label?: string }) {
-  const [message, setMessage] = useState('');
   async function copy() {
     try {
       await navigator.clipboard.writeText(text);
-      setMessage('Copied.');
+      toast.success('Copied to the clipboard.');
     } catch {
-      setMessage('Copy failed. Select the text and press Ctrl+C.');
+      toast.error('Copy failed. Select the text and press Ctrl+C.');
     }
   }
   return (
-    <span className="cluster">
-      <button type="button" className="btn btn--secondary" onClick={copy} disabled={text === ''}>
-        {label}
-      </button>
-      <span role="status">{message}</span>
-    </span>
+    <Button type="button" variant="outline" size="sm" onClick={copy} disabled={text === ''}>
+      <Copy aria-hidden="true" />
+      {label}
+    </Button>
   );
 }
 
@@ -86,20 +85,35 @@ export function OutputBlock({
   mime?: string;
 }) {
   return (
-    <section className="stack" aria-labelledby={id}>
-      <h2 id={id}>{label}</h2>
-      <pre className="dev-tool__output" tabIndex={0} aria-labelledby={id}>
+    <section className="flex flex-col gap-3" aria-labelledby={id}>
+      <h2 id={id} className="text-lg font-semibold tracking-tight">
+        {label}
+      </h2>
+      <pre
+        className="max-h-[32rem] max-w-full overflow-auto rounded-lg border bg-muted/50 p-3 font-mono text-sm whitespace-pre-wrap wrap-anywhere"
+        tabIndex={0}
+        aria-labelledby={id}
+      >
         {value}
       </pre>
-      <div className="cluster">
+      <div className="flex flex-wrap items-center gap-2">
         <CopyButton text={value} />
         {filename && (
-          <button type="button" className="btn btn--secondary" onClick={() => downloadText(filename, value, mime)}>
+          <Button type="button" variant="outline" size="sm" onClick={() => downloadText(filename, value, mime)}>
+            <Download aria-hidden="true" />
             Download {filename}
-          </button>
+          </Button>
         )}
       </div>
     </section>
+  );
+}
+
+function Hint({ id, children }: { id?: string; children: ReactNode }) {
+  return (
+    <p className="text-sm text-muted-foreground" id={id}>
+      {children}
+    </p>
   );
 }
 
@@ -122,16 +136,12 @@ export function TextArea({
 }) {
   const hintId = hint ? `${id}-hint` : undefined;
   return (
-    <div className="field dev-tool__field">
-      <label htmlFor={id}>{label}</label>
-      {hint && (
-        <p className="hint" id={hintId}>
-          {hint}
-        </p>
-      )}
-      <textarea
+    <div className="grid min-w-0 gap-2">
+      <Label htmlFor={id}>{label}</Label>
+      {hint && <Hint id={hintId}>{hint}</Hint>}
+      <Textarea
         id={id}
-        className={mono ? 'textarea dev-tool__mono' : 'textarea'}
+        className={cn('field-sizing-fixed', mono && 'font-mono')}
         rows={rows}
         value={value}
         onChange={e => onChange(e.target.value)}
@@ -169,16 +179,12 @@ export function TextInput({
 }) {
   const hintId = hint ? `${id}-hint` : undefined;
   return (
-    <div className="field dev-tool__field">
-      <label htmlFor={id}>{label}</label>
-      {hint && (
-        <p className="hint" id={hintId}>
-          {hint}
-        </p>
-      )}
-      <input
+    <div className="grid min-w-0 gap-2">
+      <Label htmlFor={id}>{label}</Label>
+      {hint && <Hint id={hintId}>{hint}</Hint>}
+      <Input
         id={id}
-        className={mono ? 'input dev-tool__mono' : 'input'}
+        className={cn(mono && 'font-mono')}
         type={type}
         value={value}
         onChange={e => onChange(e.target.value)}
@@ -209,15 +215,15 @@ export function SelectField<T extends string>({
   options: readonly { value: T; label: string }[];
 }) {
   return (
-    <div className="field dev-tool__field">
-      <label htmlFor={id}>{label}</label>
-      <select id={id} className="select" value={value} onChange={e => onChange(e.target.value as T)}>
+    <div className="grid min-w-0 gap-2">
+      <Label htmlFor={id}>{label}</Label>
+      <NativeSelect id={id} className="w-full" value={value} onChange={e => onChange(e.target.value as T)}>
         {options.map(option => (
-          <option key={option.value} value={option.value}>
+          <NativeSelectOption key={option.value} value={option.value}>
             {option.label}
-          </option>
+          </NativeSelectOption>
         ))}
-      </select>
+      </NativeSelect>
     </div>
   );
 }
@@ -234,9 +240,11 @@ export function Checkbox({
   onChange: (checked: boolean) => void;
 }) {
   return (
-    <div className="choice">
-      <input id={id} type="checkbox" checked={checked} onChange={e => onChange(e.target.checked)} />
-      <label htmlFor={id}>{label}</label>
+    <div className="flex items-center gap-2">
+      <UiCheckbox id={id} checked={checked} onCheckedChange={value => onChange(value === true)} />
+      <Label htmlFor={id} className="leading-snug font-normal">
+        {label}
+      </Label>
     </div>
   );
 }

@@ -1,4 +1,6 @@
 ---
+import { badgeVariants } from '@/components/ui/badge';
+import { cardLinkClass } from '@/lib/ui-classes';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PageIntro from '../../../components/PageIntro.astro';
 import { DEV_TOOLS } from '../../../tools/dev/tools';
@@ -19,15 +21,20 @@ const crumbs = [
   <PageIntro
     title="Developer tools"
     lead="Format, convert, decode and check data. Every tool runs in your browser, so nothing you paste is uploaded."
-  />
+  >
+    <div class="flex flex-wrap gap-2 pt-2">
+      <span class={badgeVariants({ variant: 'secondary' })}>{DEV_TOOLS.length} tools</span>
+      <span class={badgeVariants({ variant: 'outline' })}>No upload</span>
+    </div>
+  </PageIntro>
   <ul class="card-grid" role="list">
     {
       DEV_TOOLS.map(tool => (
-        <li class="card">
-          <h2>
-            <a href={tool.href}>{tool.title}</a>
-          </h2>
-          <p>{tool.description}</p>
+        <li>
+          <a href={tool.href} class={cardLinkClass}>
+            <h2 class="text-base font-semibold">{tool.title}</h2>
+            <p class="text-sm text-muted-foreground">{tool.description}</p>
+          </a>
         </li>
       ))
     }

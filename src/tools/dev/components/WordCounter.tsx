@@ -19,7 +19,7 @@ export default function WordCounter() {
   ];
 
   return (
-    <div className="dev-tool">
+    <div className="flex flex-col gap-6">
       <TextArea
         id={`${id}-in`}
         label="Your text"
@@ -29,13 +29,13 @@ export default function WordCounter() {
         rows={12}
         mono={false}
       />
-      <section aria-labelledby={`${id}-stats`} className="stack">
-        <h2 id={`${id}-stats`}>Counts</h2>
-        <ul className="dev-tool__metrics" role="list">
+      <section aria-labelledby={`${id}-stats`} className="flex flex-col gap-4">
+        <h2 className="text-lg font-semibold tracking-tight" id={`${id}-stats`}>Counts</h2>
+        <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,10rem),1fr))] gap-2" role="list">
           {items.map(item => (
-            <li key={item.label} className="dev-tool__metric">
-              <span className="dev-tool__metric-label">{item.label}</span>
-              <span className="dev-tool__metric-value">{item.value}</span>
+            <li key={item.label} className="rounded-lg border bg-card px-3 py-2 text-card-foreground">
+              <span className="block text-xs text-muted-foreground">{item.label}</span>
+              <span className="block text-2xl font-semibold wrap-anywhere">{item.value}</span>
             </li>
           ))}
         </ul>

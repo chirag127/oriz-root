@@ -1,3 +1,8 @@
+import { Button } from '@/components/ui/button';
+import { Label } from '@/components/ui/label';
+import { Input } from '@/components/ui/input';
+import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select';
+import { StatusAlert } from '@/components/StatusAlert';
 import { useId, useState, type ChangeEvent } from 'react';
 import { downloadBytes, encodeImageOnCanvas } from './browser';
 import { decodeImageFile } from './browser';
@@ -77,107 +82,89 @@ export default function ImagesToPdfTool() {
   }
 
   return (
-    <div className="stack">
-      <div className="field">
-        <label htmlFor={inputId}>Choose images</label>
-        <input
+    <div className="flex flex-col gap-4">
+      <div className="grid gap-2">
+        <Label htmlFor={inputId}>Choose images</Label>
+        <Input
           id={inputId}
-          type="file"
-          className="file-input"
+          type="file" className="cursor-pointer"
           accept="image/jpeg,image/png,image/webp,image/gif,image/bmp,image/*"
           multiple
           onChange={handleAdd}
         />
-        <p className="hint">Supports JPEG, PNG, WebP and other images your browser can display.</p>
+        <p className="text-sm text-muted-foreground">Supports JPEG, PNG, WebP and other images your browser can display.</p>
       </div>
 
-      <div className="field">
-        <label htmlFor={pageModeId}>Page size</label>
-        <select
-          id={pageModeId}
-          className="input"
+      <div className="grid gap-2">
+        <Label htmlFor={pageModeId}>Page size</Label>
+        <NativeSelect
+          id={pageModeId} className="w-full"
           value={pageMode}
           onChange={e => setPageMode(e.target.value as PdfPageSizeMode)}
         >
-          <option value="a4-portrait">A4 portrait (210 x 297 mm, centred with margin)</option>
-          <option value="a4-landscape">A4 landscape (297 x 210 mm, centred with margin)</option>
-          <option value="fit-image">Match each image size (no margin)</option>
-        </select>
+          <NativeSelectOption value="a4-portrait">A4 portrait (210 x 297 mm, centred with margin)</NativeSelectOption>
+          <NativeSelectOption value="a4-landscape">A4 landscape (297 x 210 mm, centred with margin)</NativeSelectOption>
+          <NativeSelectOption value="fit-image">Match each image size (no margin)</NativeSelectOption>
+        </NativeSelect>
       </div>
 
       {error && (
-        <div className="alert alert--error" role="alert">
-          <span className="alert__icon" aria-hidden="true">
-            !
-          </span>
-          <div className="alert__body">
-            <span className="alert__label">Could not build PDF. </span>
-            {error}
-          </div>
-        </div>
+        <StatusAlert kind="error" title="Could not build PDF.">{error}</StatusAlert>
       )}
 
       {status && (
-        <div className="alert alert--success" role="status" aria-live="polite">
-          <span className="alert__icon" aria-hidden="true">
-            ✓
-          </span>
-          <div className="alert__body">
-            <span className="alert__label">Status. </span>
-            {status}
-          </div>
-        </div>
+        <StatusAlert kind="success" title="Status.">{status}</StatusAlert>
       )}
 
       {items.length > 0 && (
-        <div className="stack">
-          <h2>Page order ({items.length})</h2>
-          <ol className="file-list">
+        <div className="flex flex-col gap-4">
+          <h2 className="text-lg font-semibold tracking-tight">Page order ({items.length})</h2>
+          <ol className="grid gap-2">
             {items.map((item, index) => (
-              <li key={item.id} className="file-list__item">
-                <div className="file-list__meta">
-                  <div className="file-list__name">
+              <li key={item.id} className="flex flex-wrap items-center justify-between gap-3 rounded-lg border bg-card p-3 text-card-foreground">
+                <div className="min-w-0 flex-1 basis-48">
+                  <div className="font-medium wrap-anywhere">
                     {index + 1}. {item.file.name}
                   </div>
-                  <div className="file-list__detail">{formatBytes(item.file.size)}</div>
+                  <div className="text-sm text-muted-foreground">{formatBytes(item.file.size)}</div>
                 </div>
-                <div className="cluster">
-                  <button
+                <div className="flex flex-wrap items-center gap-2">
+                  <Button
                     type="button"
-                    className="btn btn--secondary"
+                    variant="outline"
                     disabled={index === 0 || busy}
                     onClick={() => setItems(prev => moveItem(prev, index, index - 1))}
                   >
                     Move up
-                  </button>
-                  <button
+                  </Button>
+                  <Button
                     type="button"
-                    className="btn btn--secondary"
+                    variant="outline"
                     disabled={index === items.length - 1 || busy}
                     onClick={() => setItems(prev => moveItem(prev, index, index + 1))}
                   >
                     Move down
-                  </button>
-                  <button
+                  </Button>
+                  <Button
                     type="button"
-                    className="btn btn--danger"
+                    variant="destructive"
                     disabled={busy}
                     onClick={() => setItems(prev => prev.filter((_, i) => i !== index))}
                   >
                     Remove
-                  </button>
+                  </Button>
                 </div>
               </li>
             ))}
           </ol>
 
-          <div className="cluster">
-            <button type="button" className="btn" disabled={busy} onClick={handleBuild}>
+          <div className="flex flex-wrap items-center gap-2">
+            <Button type="button" disabled={busy} onClick={handleBuild}>
               {busy ? 'Creating PDF...' : `Create PDF (${items.length} ${items.length === 1 ? 'page' : 'pages'})`}
-            </button>
-            <button
+            </Button>
+            <Button
               type="button"
-              className="btn btn--secondary"
+              variant="outline"
               disabled={busy}
               onClick={() => {
                 setItems([]);
@@ -186,7 +173,7 @@ export default function ImagesToPdfTool() {
               }}
             >
               Clear list
-            </button>
+            </Button>
           </div>
         </div>
       )}

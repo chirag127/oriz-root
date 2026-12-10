@@ -1,4 +1,6 @@
 ---
+import { badgeVariants } from '@/components/ui/badge';
+import { cardLinkClass } from '@/lib/ui-classes';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PageIntro from '../../../components/PageIntro.astro';
 import { FINANCE_CATEGORY_LABELS, FINANCE_TOOLS, type FinanceCategory } from '../../../tools/finance/catalog';
@@ -20,19 +22,41 @@ const categories = Object.keys(FINANCE_CATEGORY_LABELS) as FinanceCategory[];
   <PageIntro
     title="Finance calculators"
     lead="Free calculators for Indian savings, loans and tax. They run in your browser and send nothing to a server."
-  />
-  {
-    categories.map(category => (
-      <section aria-labelledby={`cat-${category}`}>
-        <h2 id={`cat-${category}`}>{FINANCE_CATEGORY_LABELS[category]}</h2>
-        <ul>
-          {FINANCE_TOOLS.filter(t => t.category === category).map(t => (
-            <li>
-              <a href={t.href}>{t.name}</a>: {t.description}
-            </li>
-          ))}
-        </ul>
-      </section>
-    ))
-  }
+  >
+    <div class="flex flex-wrap gap-2 pt-2">
+      <span class={badgeVariants({ variant: 'secondary' })}>{FINANCE_TOOLS.length} calculators</span>
+      <span class={badgeVariants({ variant: 'outline' })}>Tax year 2026-27 rules</span>
+      <span class={badgeVariants({ variant: 'outline' })}>Official sources cited</span>
+    </div>
+  </PageIntro>
+  <nav aria-label="Calculator groups" class="mb-8 flex flex-wrap gap-2">
+    {
+      categories.map(category => (
+        <a href={`#cat-${category}`} class={badgeVariants({ variant: 'outline' })}>
+          {FINANCE_CATEGORY_LABELS[category]}
+        </a>
+      ))
+    }
+  </nav>
+  <div class="space-y-10">
+    {
+      categories.map(category => (
+        <section aria-labelledby={`cat-${category}`} class="scroll-mt-20">
+          <h2 id={`cat-${category}`} class="mb-3 text-xl font-semibold tracking-tight">
+            {FINANCE_CATEGORY_LABELS[category]}
+          </h2>
+          <ul class="card-grid" role="list">
+            {FINANCE_TOOLS.filter(t => t.category === category).map(t => (
+              <li>
+                <a href={t.href} class={cardLinkClass}>
+                  <span class="font-medium">{t.name}</span>
+                  <span class="text-sm text-muted-foreground">{t.description}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+  </div>
 </BaseLayout>

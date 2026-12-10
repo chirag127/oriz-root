@@ -1,11 +1,11 @@
 ---
+import { linkClass, tableClass, tableWrapClass } from '@/lib/ui-classes';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PageIntro from '../../../components/PageIntro.astro';
 import NotAdvice from '../../../cards/components/NotAdvice.astro';
 import { getIssuers } from '../../../cards/loader';
 import { humanize } from '../../../cards/format';
 import { issuerPath } from '../../../cards/paths';
-import '../../../cards/cards.css';
 
 const issuers = [...getIssuers()].sort((a, b) => a.name.localeCompare(b.name, 'en'));
 const crumbs = [
@@ -18,33 +18,35 @@ const crumbs = [
 <BaseLayout title="Card issuers" description={`${issuers.length} Indian banks and card issuers with their cards.`} path="/cards/issuers/" breadcrumbs={crumbs}>
   <PageIntro title="Card issuers" lead={`${issuers.length} banks and other issuers, A to Z.`} />
   <NotAdvice />
-  <table class="table cards-table-wrap">
-    <caption>Issuers and card counts</caption>
-    <thead>
-      <tr>
-        <th scope="col">Issuer</th>
-        <th scope="col">Kind</th>
-        <th scope="col">Credit</th>
-        <th scope="col">Debit</th>
-        <th scope="col">Prepaid</th>
-        <th scope="col">Other</th>
-        <th scope="col">Verifier-checked</th>
-      </tr>
-    </thead>
-    <tbody>
-      {
-        issuers.map(i => (
-          <tr>
-            <td data-label="Issuer"><a href={issuerPath(i.id)}>{i.name}</a></td>
-            <td data-label="Kind">{i.kind ? humanize(i.kind) : 'Not known'}</td>
-            <td data-label="Credit">{i.countsByType.credit}</td>
-            <td data-label="Debit">{i.countsByType.debit}</td>
-            <td data-label="Prepaid">{i.countsByType.prepaid}</td>
-            <td data-label="Other">{i.countsByType.forex + i.countsByType.corporate}</td>
-            <td data-label="Verifier-checked">{i.verifiedCards} of {i.totalCards}</td>
-          </tr>
-        ))
-      }
-    </tbody>
-  </table>
+  <div class={`${tableWrapClass} rounded-xl border`}>
+    <table class={tableClass}>
+      <caption class="pb-3">Issuers and card counts</caption>
+      <thead>
+        <tr>
+          <th scope="col">Issuer</th>
+          <th scope="col">Kind</th>
+          <th scope="col">Credit</th>
+          <th scope="col">Debit</th>
+          <th scope="col">Prepaid</th>
+          <th scope="col">Other</th>
+          <th scope="col">Verifier-checked</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          issuers.map(i => (
+            <tr>
+              <td data-label="Issuer"><a href={issuerPath(i.id)} class={linkClass}>{i.name}</a></td>
+              <td data-label="Kind">{i.kind ? humanize(i.kind) : 'Not known'}</td>
+              <td data-label="Credit">{i.countsByType.credit}</td>
+              <td data-label="Debit">{i.countsByType.debit}</td>
+              <td data-label="Prepaid">{i.countsByType.prepaid}</td>
+              <td data-label="Other">{i.countsByType.forex + i.countsByType.corporate}</td>
+              <td data-label="Verifier-checked">{i.verifiedCards} of {i.totalCards}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
 </BaseLayout>

@@ -18,6 +18,26 @@ const PAGES = [
   '/legal/privacy/',
   '/search/',
   '/no-such-page/',
+  '/tools/finance/sip/',
+  '/tools/dev/json-formatter/',
+  '/tools/files/merge-pdf/',
+  '/cards/compare/',
+  '/help/glossary/',
+];
+
+// Dark mode covers the shell and one page per converted area.
+const DARK_PAGES = [
+  '/',
+  '/tools/',
+  '/tools/finance/sip/',
+  '/tools/dev/json-formatter/',
+  '/tools/files/merge-pdf/',
+  '/cards/',
+  '/data/',
+  '/help/',
+  '/blog/',
+  '/legal/privacy/',
+  '/ai/',
 ];
 
 async function expectNoAxeViolations(page: Page): Promise<void> {
@@ -91,7 +111,7 @@ test('system dark setting puts .dark on <html> when nothing is stored', async ({
   await expect(page.locator('html')).toHaveClass(/\bdark\b/);
 });
 
-for (const path of ['/', '/tools/']) {
+for (const path of DARK_PAGES) {
   test(`axe WCAG 2.2 AA in dark mode: ${path}`, async ({ page }) => {
     await page.addInitScript(() => {
       try {

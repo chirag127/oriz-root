@@ -1,4 +1,5 @@
 ---
+import { cardClass, linkClass, tableClass, tableWrapClass } from '@/lib/ui-classes';
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import PageIntro from '../../../../components/PageIntro.astro';
 import NotAdvice from '../../../../cards/components/NotAdvice.astro';
@@ -7,7 +8,6 @@ import { getCardsByIssuer, getIssuers } from '../../../../cards/loader';
 import { formatInr, humanize, TYPE_LABEL } from '../../../../cards/format';
 import { cardPath, issuerPath } from '../../../../cards/paths';
 import type { CardType, IssuerSummary } from '../../../../cards/types';
-import '../../../../cards/cards.css';
 
 export function getStaticPaths() {
   return getIssuers().map(issuer => ({ params: { issuer: issuer.id }, props: { issuer } }));
@@ -32,39 +32,43 @@ const lead = `${issuer.totalCards} cards from ${issuer.name}. ${issuer.verifiedC
 
 <BaseLayout title={`${issuer.name} cards`} description={lead} path={issuerPath(issuer.id)} breadcrumbs={crumbs}>
   <PageIntro title={`${issuer.name} cards`} lead={lead} />
-  <dl>
-    <dt>Kind of issuer</dt>
+  <dl class={`${cardClass} grid gap-x-6 gap-y-2 p-5 text-sm sm:grid-cols-[auto_1fr]`}>
+    <dt class="text-muted-foreground">Kind of issuer</dt>
     <dd>{issuer.kind ? humanize(issuer.kind) : 'Not known'}</dd>
-    <dt>Official website</dt>
-    <dd>{issuer.website ? <a href={issuer.website} rel="noopener">{issuer.website}</a> : 'Not known'}</dd>
+    <dt class="text-muted-foreground">Official website</dt>
+    <dd class="wrap-anywhere">{issuer.website ? <a href={issuer.website} rel="noopener" class={linkClass}>{issuer.website}</a> : 'Not known'}</dd>
   </dl>
   <NotAdvice />
-  {
-    groups.map(g => (
-      <section>
-        <h2>{TYPE_LABEL[g.type]}s ({g.cards.length})</h2>
-        <table class="table cards-table-wrap">
-          <caption>{issuer.name}: {TYPE_LABEL[g.type].toLowerCase()}s</caption>
-          <thead>
-            <tr>
-              <th scope="col">Card</th>
-              <th scope="col">Joining fee</th>
-              <th scope="col">Annual fee</th>
-              <th scope="col">Data</th>
-            </tr>
-          </thead>
-          <tbody>
-            {g.cards.map(c => (
-              <tr>
-                <td data-label="Card"><a href={cardPath(c.id)}>{c.identity.name}</a></td>
-                <td data-label="Joining fee">{formatInr(c.compare['fees.joining.inr'] as number | null)}</td>
-                <td data-label="Annual fee">{formatInr(c.compare['fees.annual.inr'] as number | null)}</td>
-                <td data-label="Data"><ConfidenceBadge level={c.meta.confidence} /></td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </section>
-    ))
-  }
+  <div class="space-y-8">
+    {
+      groups.map(g => (
+        <section>
+          <h2 class="mb-3 text-xl font-semibold tracking-tight">{TYPE_LABEL[g.type]}s ({g.cards.length})</h2>
+          <div class={`${tableWrapClass} rounded-xl border`}>
+            <table class={tableClass}>
+              <caption class="pb-3">{issuer.name}: {TYPE_LABEL[g.type].toLowerCase()}s</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Card</th>
+                  <th scope="col">Joining fee</th>
+                  <th scope="col">Annual fee</th>
+                  <th scope="col">Data</th>
+                </tr>
+              </thead>
+              <tbody>
+                {g.cards.map(c => (
+                  <tr>
+                    <td data-label="Card"><a href={cardPath(c.id)} class={linkClass}>{c.identity.name}</a></td>
+                    <td data-label="Joining fee">{formatInr(c.compare['fees.joining.inr'] as number | null)}</td>
+                    <td data-label="Annual fee">{formatInr(c.compare['fees.annual.inr'] as number | null)}</td>
+                    <td data-label="Data"><ConfidenceBadge level={c.meta.confidence} /></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      ))
+    }
+  </div>
 </BaseLayout>

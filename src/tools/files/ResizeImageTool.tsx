@@ -1,3 +1,7 @@
+import { Button } from '@/components/ui/button';
+import { Label } from '@/components/ui/label';
+import { Input } from '@/components/ui/input';
+import { StatusAlert } from '@/components/StatusAlert';
 import { useId, useState, type ChangeEvent } from 'react';
 import { decodeImageFile, downloadBlob, encodeImageOnCanvas } from './browser';
 import { extensionFor, fitWithin, mimeFor, outputImageName, parsePositiveInt, resizeOutputFormat } from './image-utils';
@@ -94,107 +98,88 @@ export default function ResizeImageTool() {
   }
 
   return (
-    <div className="stack">
-      <div className="field">
-        <label htmlFor={inputId}>Choose images</label>
-        <input
+    <div className="flex flex-col gap-4">
+      <div className="grid gap-2">
+        <Label htmlFor={inputId}>Choose images</Label>
+        <Input
           id={inputId}
-          type="file"
-          className="file-input"
+          type="file" className="cursor-pointer"
           accept="image/jpeg,image/png,image/webp,image/*"
           multiple
           onChange={handleFileChange}
         />
       </div>
 
-      <div className="field">
-        <label htmlFor={widthId}>Maximum width (pixels)</label>
-        <input
+      <div className="grid gap-2">
+        <Label htmlFor={widthId}>Maximum width (pixels)</Label>
+        <Input
           id={widthId}
           type="number"
           min="1"
-          className="input"
           value={maxWidth}
           onChange={e => setMaxWidth(e.target.value)}
         />
-        <p className="hint">Aspect ratio is always kept. Images smaller than this size are not stretched.</p>
+        <p className="text-sm text-muted-foreground">Aspect ratio is always kept. Images smaller than this size are not stretched.</p>
       </div>
 
-      <div className="field">
-        <label htmlFor={heightId}>Maximum height (pixels)</label>
-        <input
+      <div className="grid gap-2">
+        <Label htmlFor={heightId}>Maximum height (pixels)</Label>
+        <Input
           id={heightId}
           type="number"
           min="1"
-          className="input"
           value={maxHeight}
           onChange={e => setMaxHeight(e.target.value)}
         />
       </div>
 
-      <div className="field">
-        <label htmlFor={qualityId}>JPEG and WebP quality ({quality}%)</label>
+      <div className="grid gap-2">
+        <Label htmlFor={qualityId}>JPEG and WebP quality ({quality}%)</Label>
         <input
           id={qualityId}
           type="range"
           min={40}
           max={100}
           step={5}
-          className="file-range"
+          className="w-full accent-primary"
           value={quality}
           onChange={e => setQuality(Number(e.target.value))}
         />
       </div>
 
-      <div className="cluster">
-        <button type="button" className="btn" disabled={files.length === 0 || busy} onClick={handleResize}>
+      <div className="flex flex-wrap items-center gap-2">
+        <Button type="button" disabled={files.length === 0 || busy} onClick={handleResize}>
           {busy ? 'Resizing...' : 'Resize images'}
-        </button>
+        </Button>
       </div>
 
       {error && (
-        <div className="alert alert--error" role="alert">
-          <span className="alert__icon" aria-hidden="true">
-            !
-          </span>
-          <div className="alert__body">
-            <span className="alert__label">Could not resize. </span>
-            {error}
-          </div>
-        </div>
+        <StatusAlert kind="error" title="Could not resize.">{error}</StatusAlert>
       )}
 
       {status && (
-        <div className="alert alert--success" role="status" aria-live="polite">
-          <span className="alert__icon" aria-hidden="true">
-            ✓
-          </span>
-          <div className="alert__body">
-            <span className="alert__label">Status. </span>
-            {status}
-          </div>
-        </div>
+        <StatusAlert kind="success" title="Status.">{status}</StatusAlert>
       )}
 
       {results.length > 0 && (
-        <div className="stack">
-          <h2>Resized images</h2>
-          <ul className="file-list">
+        <div className="flex flex-col gap-4">
+          <h2 className="text-lg font-semibold tracking-tight">Resized images</h2>
+          <ul className="grid gap-2">
             {results.map(item => (
-              <li key={item.id} className="file-list__item">
-                <div className="file-list__meta">
-                  <div className="file-list__name">{item.outputName}</div>
-                  <div className="file-list__detail">
+              <li key={item.id} className="flex flex-wrap items-center justify-between gap-3 rounded-lg border bg-card p-3 text-card-foreground">
+                <div className="min-w-0 flex-1 basis-48">
+                  <div className="font-medium wrap-anywhere">{item.outputName}</div>
+                  <div className="text-sm text-muted-foreground">
                     {item.beforeDims} px to {item.afterDims} px · {formatBytes(item.blob.size)}
                   </div>
                 </div>
-                <button
+                <Button
                   type="button"
-                  className="btn btn--secondary"
+                  variant="outline"
                   onClick={() => downloadBlob(item.blob, item.outputName)}
                 >
                   Download
-                </button>
+                </Button>
               </li>
             ))}
           </ul>
