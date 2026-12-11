@@ -1,7 +1,7 @@
 'use client';
 
 import { AdsProvider } from '@chirag127/ads';
-import { Analytics, ConsentBanner, ConsentSettingsButton } from '@chirag127/consent';
+import { Analytics, ConsentBar, ConsentSettingsButton, needsConsentBanner } from '@chirag127/consent';
 import {
   SiteShell as KitShell,
   orizSections,
@@ -17,6 +17,15 @@ import { SmartLink } from './SmartLink';
 
 const SECTIONS = orizSections('');
 const SETTINGS_HREF = orizSettingsHref('');
+const POSTHOG = PUBLIC_ENV.posthogKey
+  ? { key: PUBLIC_ENV.posthogKey, host: PUBLIC_ENV.posthogHost }
+  : undefined;
+// "No banner until cookies are used": the bar exists only when an optional, consent-gated tool is configured.
+const CONSENT_NEEDED = needsConsentBanner({
+  gaId: PUBLIC_ENV.gaId,
+  clarityId: PUBLIC_ENV.clarityId,
+  posthog: POSTHOG,
+});
 
 interface OrizShellProps {
   readonly nav: SiteNav;
@@ -33,12 +42,12 @@ export function OrizShell({ nav, footer, brandIcon, copyright, children }: OrizS
     <div className="flex flex-wrap items-center justify-between gap-3">
       <span>{copyright}</span>
       <div className="flex flex-wrap items-center gap-4">
-        <ConsentSettingsButton className="rounded-sm text-xs text-muted-foreground underline-offset-4 hover:text-foreground hover:underline outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50">
+        <ConsentSettingsButton className="rounded-sm text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50">
           Privacy choices
         </ConsentSettingsButton>
         <SmartLink
           href="/settings/"
-          className="rounded-sm text-xs text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+          className="rounded-sm text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
         >
           Settings
         </SmartLink>
@@ -65,17 +74,21 @@ export function OrizShell({ nav, footer, brandIcon, copyright, children }: OrizS
           }}
           mainClassName="block"
         >
+          {/* In the page flow at the top of the main content: it never covers anything. */}
+          <ConsentBar
+            needed={CONSENT_NEEDED}
+            privacyHref="/privacy/"
+            description="Optional analytics help us improve pages."
+            className="-mx-4 -mt-6 border-b bg-muted text-foreground sm:-mx-6"
+          />
           {children}
         </KitShell>
       </div>
-      <ConsentBanner privacyHref="/privacy/" />
       <Analytics
         cloudflareToken={PUBLIC_ENV.cfBeaconToken}
         ga4Id={PUBLIC_ENV.gaId}
         clarityId={PUBLIC_ENV.clarityId}
-        posthog={
-          PUBLIC_ENV.posthogKey ? { key: PUBLIC_ENV.posthogKey, host: PUBLIC_ENV.posthogHost } : undefined
-        }
+        posthog={POSTHOG}
       />
       <ErrorReporting />
     </AdsProvider>

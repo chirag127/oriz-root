@@ -29,8 +29,8 @@ const NAV: SiteNav = {
       title: 'Settings',
       defaultOpen: false,
       items: [
-        { title: 'Account and preferences', href: '/settings/' },
-        { title: 'AI settings', href: '/settings/#ai' },
+        { title: 'General', href: '/settings/' },
+        { title: 'AI settings', href: '/settings/ai/' },
       ],
     },
   ],
@@ -74,7 +74,7 @@ export function SiteShell({ children }: SiteShellProps) {
               { title: '16 Blog hubs', href: '/blog/' },
               { title: 'Open datasets', href: '/data/' },
               { title: 'Card comparisons', href: '/cards/' },
-              { title: 'AI settings', href: '/settings/#ai' },
+              { title: 'AI settings', href: '/settings/ai/' },
             ],
           },
           {

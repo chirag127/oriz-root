@@ -1,6 +1,6 @@
 import { createAiSettingsStore, type SettingsSync } from '@chirag127/ai-settings';
 import { describe, expect, it, vi } from 'vitest';
-import { readSyncKeys, withKeyPolicy, writeSyncKeys } from '@/lib/settings-sync';
+import { clearLegacySyncKeysFlag, LEGACY_SYNC_KEYS_STORAGE_KEY, syncStatusText } from '@/lib/settings-sync';
 
 class MemoryStorage implements Storage {
   readonly #map = new Map<string, string>();
@@ -43,56 +43,64 @@ function fakeCloud() {
   return { sync, doc: () => doc as Record<string, unknown> | undefined };
 }
 
-function browser(clock: () => number, includeKeys: () => boolean, cloud: SettingsSync) {
+/** A browser with its own storage, synced the way AuthArea does it: the plain cloud store, no key filter. */
+function browser(clock: () => number, cloud: SettingsSync) {
   const store = createAiSettingsStore({ storage: new MemoryStorage(), now: clock });
-  const connect = () =>
-    store.connectSync(withKeyPolicy(cloud, { includeKeys, localKeys: () => store.get().keys }));
-  return { store, connect };
+  return { store, connect: () => store.connectSync(cloud) };
 }
 
-describe('settings sync across two browsers', () => {
-  it('keeps API keys on the device unless the visitor opted in', async () => {
+describe('settings sync across two browsers (keys always sync, no opt-out)', () => {
+  it('sends API keys from A to the account and on to B', async () => {
     let t = 1000;
     const cloud = fakeCloud();
-    const a = browser(
-      () => t,
-      () => false,
-      cloud.sync,
-    );
-    const b = browser(
-      () => t,
-      () => false,
-      cloud.sync,
-    );
-    t = 500;
-    b.store.update({ keys: { gemini: 'key-b' } });
-    t = 1000;
-    a.store.update({ keys: { groq: 'key-a' }, order: ['groq'] });
+    const a = browser(() => t, cloud.sync);
+    const b = browser(() => t, cloud.sync);
+    a.store.update({ keys: { groq: 'key-a' }, order: ['pollinations'] });
     a.connect();
-    await vi.waitFor(() => expect(cloud.doc()).toBeDefined());
-    expect(cloud.doc()).not.toHaveProperty('keys');
+    await vi.waitFor(() => expect(cloud.doc()).toMatchObject({ keys: { groq: 'key-a' } }));
 
     t = 2000;
     b.connect();
-    await vi.waitFor(() => expect(b.store.get().order[0]).toBe('groq'));
-    // B took A's newer settings but kept its own key, and never received A's key.
-    expect(b.store.get().keys).toEqual({ gemini: 'key-b' });
-    expect(a.store.get().keys).toEqual({ groq: 'key-a' });
+    await vi.waitFor(() => expect(b.store.get().keys).toEqual({ groq: 'key-a' }));
+    // Schema 3 keeps the try order grouped; inside the free group A put Pollinations first.
+    expect(b.store.get().order[0]).toBe('pollinations');
   });
 
-  it('the newer change wins on both browsers (last write wins by updatedAt)', async () => {
+  it('sends a key added on B back to A', async () => {
     let t = 1000;
     const cloud = fakeCloud();
-    const a = browser(
-      () => t,
-      () => false,
-      cloud.sync,
-    );
-    const b = browser(
-      () => t,
-      () => false,
-      cloud.sync,
-    );
+    const a = browser(() => t, cloud.sync);
+    const b = browser(() => t, cloud.sync);
+    a.connect();
+    b.connect();
+    a.store.update({ keys: { groq: 'key-a' } });
+    expect(b.store.get().keys).toEqual({ groq: 'key-a' });
+
+    t = 2000;
+    b.store.update({ keys: { ...b.store.get().keys, gemini: 'key-b' } });
+    expect(cloud.doc()).toMatchObject({ keys: { groq: 'key-a', gemini: 'key-b' } });
+    expect(a.store.get().keys).toEqual({ groq: 'key-a', gemini: 'key-b' });
+  });
+
+  it('removing a key on one browser removes it everywhere', () => {
+    let t = 1000;
+    const cloud = fakeCloud();
+    const a = browser(() => t, cloud.sync);
+    const b = browser(() => t, cloud.sync);
+    a.connect();
+    b.connect();
+    a.store.update({ keys: { groq: 'key-a', gemini: 'key-g' } });
+    t = 2000;
+    b.store.update({ keys: { gemini: 'key-g' } });
+    expect(a.store.get().keys).toEqual({ gemini: 'key-g' });
+    expect(cloud.doc()?.keys).toEqual({ gemini: 'key-g' });
+  });
+
+  it('the newer change wins on both browsers (last write wins by updatedAt)', () => {
+    let t = 1000;
+    const cloud = fakeCloud();
+    const a = browser(() => t, cloud.sync);
+    const b = browser(() => t, cloud.sync);
     a.connect();
     b.connect();
     a.store.update({ english: false });
@@ -105,40 +113,38 @@ describe('settings sync across two browsers', () => {
     expect(a.store.get().english).toBe(true);
     expect(b.store.get().english).toBe(true);
   });
+});
 
-  it('syncs keys after opt-in and removes them from the cloud after opt-out', async () => {
-    let t = 1000;
-    let optIn = true;
-    const cloud = fakeCloud();
-    const a = browser(
-      () => t,
-      () => optIn,
-      cloud.sync,
-    );
-    const b = browser(
-      () => t,
-      () => optIn,
-      cloud.sync,
-    );
-    a.connect();
-    b.connect();
-    a.store.update({ keys: { groq: 'key-a' } });
-    expect(cloud.doc()).toMatchObject({ keys: { groq: 'key-a' } });
-    expect(b.store.get().keys).toEqual({ groq: 'key-a' });
-
-    optIn = false;
-    t = 2000;
-    a.store.update({});
-    expect(cloud.doc()).not.toHaveProperty('keys');
-    expect(a.store.get().keys).toEqual({ groq: 'key-a' });
+describe('legacy opt-in flag', () => {
+  it('removes the old "Also sync my API keys" flag once', () => {
+    const storage = new MemoryStorage();
+    storage.setItem(LEGACY_SYNC_KEYS_STORAGE_KEY, '1');
+    storage.setItem('other', 'x');
+    clearLegacySyncKeysFlag(storage);
+    expect(storage.getItem(LEGACY_SYNC_KEYS_STORAGE_KEY)).toBeNull();
+    expect(storage.getItem('other')).toBe('x');
   });
 
-  it('remembers the opt-in per device, off by default', () => {
-    const storage = new MemoryStorage();
-    expect(readSyncKeys(storage)).toBe(false);
-    writeSyncKeys(true, storage);
-    expect(readSyncKeys(storage)).toBe(true);
-    writeSyncKeys(false, storage);
-    expect(readSyncKeys(storage)).toBe(false);
+  it('ignores blocked storage', () => {
+    const blocked = {
+      removeItem: () => {
+        throw new Error('blocked');
+      },
+    } as unknown as Storage;
+    expect(() => clearLegacySyncKeysFlag(blocked)).not.toThrow();
+  });
+});
+
+describe('sync status line', () => {
+  it('says the state in plain words', () => {
+    expect(syncStatusText(null)).toBe('Connecting to your account...');
+    expect(syncStatusText({ status: 'idle', pending: 0 })).toMatch(/^Synced\./);
+    expect(syncStatusText({ status: 'saving', pending: 1 })).toMatch(/^Saving/);
+    expect(syncStatusText({ status: 'error', pending: 1, error: new Error('Missing database') })).toBe(
+      'Sync failed: Missing database. Your settings still work on this device.',
+    );
+    expect(syncStatusText({ status: 'paused', pending: 1, pausedUntil: 0 }, 10)).toMatch(
+      /^Sync is paused \(/,
+    );
   });
 });

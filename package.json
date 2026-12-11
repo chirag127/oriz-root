@@ -26,9 +26,9 @@
   "dependencies": {
     "@base-ui/react": "1.9.0",
     "@chirag127/ads": "file:./vendor/chirag127-ads-0.2.0.tgz",
-    "@chirag127/ai-settings": "file:./vendor/chirag127-ai-settings-0.2.1.tgz",
+    "@chirag127/ai-settings": "file:./vendor/chirag127-ai-settings-0.3.0.tgz",
     "@chirag127/auth": "file:./vendor/chirag127-auth-0.1.0.tgz",
-    "@chirag127/consent": "file:./vendor/chirag127-consent-0.2.0.tgz",
+    "@chirag127/consent": "file:./vendor/chirag127-consent-0.3.0.tgz",
     "@chirag127/errors": "file:./vendor/chirag127-errors-0.1.0.tgz",
     "@chirag127/layout": "file:./vendor/chirag127-layout-0.2.1.tgz",
     "@chirag127/oz-ai": "file:./vendor/chirag127-oz-ai-3.0.0.tgz",

@@ -1,12 +1,31 @@
 'use client';
 
 import { AccountPanel, AuthProvider, useOptionalUser } from '@chirag127/auth/react';
-import { type ReactNode, useEffect, useId, useState } from 'react';
+import type { SyncStatusInfo } from '@chirag127/sync';
+import { type ReactNode, useEffect, useSyncExternalStore } from 'react';
 import { getAiStore } from '@/lib/ai-store';
 import { PUBLIC_ENV, readFirebaseConfig } from '@/lib/env';
-import { readSyncKeys, withKeyPolicy, writeSyncKeys } from '@/lib/settings-sync';
+import { clearLegacySyncKeysFlag, syncStatusText } from '@/lib/settings-sync';
 
 const FIREBASE_CONFIG = readFirebaseConfig();
+
+/** The one-line note on the Account and sync card (owner decision ops-key-sync: keys sync, no opt-out). */
+export const KEY_SYNC_NOTE =
+  'Your settings, including your AI API keys, sync to your own account when you sign in. Only you can read them.';
+
+// The live sync status for this tab, shared by SyncBridge (writer) and AccountCard (reader).
+let status: SyncStatusInfo | null = null;
+const listeners = new Set<() => void>();
+function setStatus(next: SyncStatusInfo | null) {
+  status = next;
+  for (const l of listeners) l();
+}
+const subscribeStatus = (l: () => void) => {
+  listeners.add(l);
+  return () => listeners.delete(l);
+};
+const getStatus = () => status;
+const getServerStatus = () => null;
 
 /** Wraps a settings page in the Firebase auth context when this build has a Firebase web config. */
 export function AuthArea({ children }: { readonly children: ReactNode }) {
@@ -24,9 +43,14 @@ function SyncBridge() {
   const ctx = useOptionalUser();
   const uid = ctx?.user?.uid;
   useEffect(() => {
+    clearLegacySyncKeysFlag();
+  }, []);
+  useEffect(() => {
     if (!uid) return;
     let live = true;
     let stop: (() => void) | undefined;
+    let stopStatus: (() => void) | undefined;
+    setStatus(null);
     void (async () => {
       const [{ getFirebaseAuth }, { createFirestoreSyncStore }] = await Promise.all([
         import('@chirag127/auth'),
@@ -35,29 +59,47 @@ function SyncBridge() {
       const auth = await getFirebaseAuth();
       if (!live) return;
       const sync = createFirestoreSyncStore({ uid, app: auth.app });
-      const store = getAiStore();
-      // Plain sync, as the owner chose. API keys go to the account only when the visitor ticks the box.
-      stop = store.connectSync(
-        withKeyPolicy(sync, { includeKeys: readSyncKeys, localKeys: () => store.get().keys }),
-      );
+      setStatus(sync.status);
+      stopStatus = sync.onStatus(setStatus);
+      // Plain sync, as the owner chose: the whole settings document, API keys included, no opt-out.
+      stop = getAiStore().connectSync(sync);
     })().catch((error: unknown) => {
       console.error('AI settings sync failed to start', error);
+      if (live) setStatus({ status: 'error', pending: 0, error });
     });
     return () => {
       live = false;
       stop?.();
+      stopStatus?.();
+      setStatus(null);
     };
   }, [uid]);
   return null;
+}
+
+function SyncStatusLine() {
+  const info = useSyncExternalStore(subscribeStatus, getStatus, getServerStatus);
+  const failed = info?.status === 'error';
+  return (
+    <p
+      role={failed ? 'alert' : 'status'}
+      className={`text-sm leading-normal ${failed ? 'text-destructive' : 'text-muted-foreground'}`}
+    >
+      {syncStatusText(info)}
+    </p>
+  );
 }
 
 export function AccountCard() {
   const ctx = useOptionalUser();
   if (!ctx) {
     return (
-      <div className="rounded-xl border border-dashed bg-card p-5 text-sm text-muted-foreground">
-        Sign-in is not set up on this build. Everything still works without an account; your settings stay in
-        this browser.
+      <div className="space-y-2 rounded-xl border bg-card p-5">
+        <p className="text-base">
+          Sign-in is not set up on this build. Everything still works without an account; your settings stay
+          in this browser.
+        </p>
+        <p className="text-sm leading-normal text-muted-foreground">{KEY_SYNC_NOTE}</p>
       </div>
     );
   }
@@ -67,45 +109,14 @@ export function AccountCard() {
   return (
     <div className={emailLinkReady ? 'space-y-3' : 'space-y-3 [&_details]:hidden'}>
       <AccountPanel
+        className="max-w-none"
         turnstileSiteKey={PUBLIC_ENV.turnstileSiteKey}
         emailLinkEndpoint={PUBLIC_ENV.authEmailEndpoint}
         title="Sign in to sync"
-        description="Optional. Signing in syncs your AI settings and saved items across your devices."
+        description="Optional. Signing in syncs your settings, AI keys and saved items across your devices."
       />
-      {ctx.user && <SyncKeysToggle />}
-    </div>
-  );
-}
-
-/** Off by default: API keys stay on this device unless the visitor ticks the box. */
-function SyncKeysToggle() {
-  const id = useId();
-  const [on, setOn] = useState(false);
-  useEffect(() => setOn(readSyncKeys()), []);
-  const change = (next: boolean) => {
-    setOn(next);
-    writeSyncKeys(next);
-    // Push once now, so the account copy gains or drops the keys at once.
-    getAiStore().update({});
-  };
-  return (
-    <div className="flex max-w-sm items-start gap-3 rounded-xl border bg-card p-4 text-sm">
-      <input
-        id={id}
-        type="checkbox"
-        className="mt-0.5 size-4"
-        checked={on}
-        onChange={(e) => change(e.target.checked)}
-      />
-      <div>
-        <label htmlFor={id} className="font-medium">
-          Also sync my API keys
-        </label>
-        <p className="text-muted-foreground">
-          Off by default. When on, your own AI keys are saved in your account in plain text, readable only by
-          you.
-        </p>
-      </div>
+      {ctx.user && <SyncStatusLine />}
+      <p className="text-sm leading-normal text-muted-foreground">{KEY_SYNC_NOTE}</p>
     </div>
   );
 }

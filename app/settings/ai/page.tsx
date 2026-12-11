@@ -1,28 +1,35 @@
 import type { Metadata } from 'next';
-import { SettingsAiRedirect } from '@/components/settings/SettingsAiRedirect';
+import { AiSettingsClient } from '@/components/settings/AiSettingsClient';
+import { AuthArea } from '@/components/settings/AuthArea';
 import { PageIntro } from '@/components/shell/PageIntro';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
   title: 'AI settings',
-  description: 'AI settings moved to the Oriz settings page.',
+  description:
+    'Choose the AI services every Oriz app may use, their order, your own keys and privacy per feature.',
   path: '/settings/ai/',
   noindex: true,
 });
 
-/** Old address. AI settings now live on /settings/ (the AI section). Keeps old links and OpenRouter returns working. */
+/** The AI settings page. Also the OpenRouter Connect return address (PKCE, `?code=`). */
 export default function AiSettingsPage() {
   return (
     <>
       <PageIntro
-        title="AI settings moved"
-        lead="AI settings are now part of the main settings page."
+        title="AI settings"
+        lead="Oriz has no AI server. Tools call these services straight from your browser, top of the list first. Features with personal data, files or money details skip services that may log prompts."
         crumbs={[
           { label: 'Home', href: '/' },
           { label: 'Settings', href: '/settings/' },
+          { label: 'AI settings', href: '/settings/ai/' },
         ]}
       />
-      <SettingsAiRedirect />
+      <AuthArea>
+        <div className="max-w-3xl">
+          <AiSettingsClient />
+        </div>
+      </AuthArea>
     </>
   );
 }

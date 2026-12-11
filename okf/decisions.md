@@ -33,27 +33,34 @@ generated:
 
 - `/sitemap.xml` is a sitemap index: `/sitemap-root.xml` (this site) plus `<app>/sitemap.xml` for the
   10 apps and `/blog/<hub>/sitemap.xml` for the 16 hubs, built from `lib/site.ts`.
-- `/settings/` pages are `noindex` and disallowed in `robots.txt`.
+- `/settings/` pages are `noindex`. `robots.txt` does not block them, so crawlers can see the `noindex` tag.
 
-## Shared settings (2026-12-11)
+## Shared settings (2026-12-11, redesign r35)
 
-- `/settings/` (section `#ai`) renders the full `AiSettingsPanel` from `@chirag127/ai-settings` 0.2.0 with one
-  store per tab. All apps share the origin, so the same localStorage key controls AI everywhere.
-  `/settings/ai/` is an old address that redirects to `/settings/#ai` and keeps the query string (OpenRouter
-  PKCE returns). The OpenRouter callback is now `/settings/`.
+- `/settings/` holds the everyday settings: Account and sync, an AI link card, Appearance (Light, Dark or
+  System, sidebar switch, browser zoom note), Privacy and ads, and Your data (settings file and Reset all).
+  `/settings/ai/` is the real AI page with the `AiSettingsPanel` from `@chirag127/ai-settings` 0.3.0 (four
+  provider groups, one-line rows, closed details). The panel is in the static HTML with the default settings.
+- Old links still work: an inline script on `/settings/` forwards `#ai` and `?code=` to `/settings/ai/` and
+  keeps the query. The OpenRouter callback is `/settings/ai/`.
+- The consent bar (`ConsentBar` from `@chirag127/consent` 0.3.0) sits in the page flow at the top of the main
+  content. `consentInitScript` in `<head>` decides before paint whether it shows. It renders only when GA4,
+  Clarity or PostHog is configured.
 - `lib/ai-features.ts` copies every app's own AI feature list (app, app name, id, label, floor) into
   `APP_AI_FEATURES`, grouped by app in `APPS` order. The ids are exactly the ids each app passes to
-  `privacyFor`, so a choice made here applies in the app. The kit panel shows a flat list, so `AI_FEATURES`
-  prefixes each label with the app name. `tests/unit/ai-features.test.ts` checks that every app is covered
+  `privacyFor`, so a choice made here applies in the app. `AI_FEATURES` passes the plain label plus `app`, and
+  the kit panel groups the rows by app with a summary line each. `tests/unit/ai-features.test.ts` checks that every app is covered
   and, when the sibling app repos are present, that ids and floors match each app's source file. Update a
   row here when an app adds or changes an AI feature.
-- The Theme and sidebar card writes `oriz:sidebar-collapsed` (the layout kit key) so every app starts collapsed.
+- The Appearance card writes `oriz:sidebar-collapsed` (the layout kit key) so every app starts collapsed.
 - Signed-in users sync the store to their own Firestore doc via `@chirag127/sync/firestore`. Sign-in shows
   only when the build has `NEXT_PUBLIC_FIREBASE_*` values. Local builds read them from untracked `.env.local`;
   CI reads the GitHub secrets of the same names in the `pnpm build` step of `ci.yml` (deploy only uploads `out/`).
-- Sync is plain (owner choice, 2026-12-11). `lib/settings-sync.ts` `withKeyPolicy` keeps API keys out of the
-  account copy unless the visitor ticks "Also sync my API keys" (`oriz:sync-ai-keys`, off by default). The rest
-  syncs as one document, last write wins by `updatedAt`. `tests/unit/settings-sync.test.ts` covers two browsers.
+- Sync is plain, with no opt-out (owner decision ops-key-sync, 2026-12-11: "sync plain no opt out"). API keys
+  sync with the other settings as one document, last write wins by `updatedAt`. The old "Also sync my API
+  keys" box is gone; `lib/settings-sync.ts` removes its stale `oriz:sync-ai-keys` flag once and gives the
+  plain-words sync status line. `tests/unit/settings-sync.test.ts` checks that keys sync both ways between two
+  browsers. The settings file export still leaves keys out unless "Include API keys in the file" is on.
 - The email link option is hidden until both `NEXT_PUBLIC_TURNSTILE_SITE_KEY` and
   `NEXT_PUBLIC_AUTH_EMAIL_ENDPOINT` are set (no oriz-auth email Worker is deployed yet). Google sign-in is live.
 - Kit 4c246dd: ai-settings 0.2.1 (List button name starts with its visible text; no hydration mismatch) and

@@ -44,13 +44,20 @@ describe('AI features on /settings/', () => {
     }
   });
 
+  it('passes the features grouped by app, in the APPS order', () => {
+    const apps = [...new Set(AI_FEATURES.map((f) => f.app))];
+    expect(apps).toEqual(APPS.map((a) => a.name));
+  });
+
   it('has unique ids and passes one row per feature to the panel', () => {
     const ids = APP_AI_FEATURES.map((f) => f.id);
     expect(new Set(ids).size).toBe(ids.length);
     expect(AI_FEATURES.map((f) => f.id)).toEqual(ids);
     for (const [i, f] of AI_FEATURES.entries()) {
       const src = APP_AI_FEATURES[i];
-      expect(f.label.startsWith(`${src?.appName}: `)).toBe(true);
+      expect(f.app).toBe(src?.appName);
+      expect(f.label).toBe(src ? plainLabel(src) : undefined);
+      expect(f.label.startsWith(`${src?.appName}: `)).toBe(false);
       expect(f.floor).toBe(src?.floor);
     }
   });

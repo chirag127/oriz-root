@@ -104,11 +104,12 @@ export function plainLabel(feature: Pick<AppAiFeature, 'label'>): string {
 }
 
 /**
- * The `features` prop for AiSettingsPanel: one row per feature, grouped by app. The kit panel shows a flat
- * list, so each label starts with the app name ("Documents: PDF summary").
+ * The `features` prop for AiSettingsPanel: one row per feature. The kit panel (0.3.0) groups rows by `app`
+ * with one fold and a summary line per app, so each label is the plain feature name ("PDF summary").
  */
 export const AI_FEATURES: readonly AiFeature[] = APP_AI_FEATURES.map((f) => ({
   id: f.id,
-  label: `${f.appName}: ${plainLabel(f)}`,
+  label: plainLabel(f),
+  app: f.appName,
   ...(f.floor && { floor: f.floor }),
 }));

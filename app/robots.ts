@@ -8,7 +8,7 @@ export default function robots(): MetadataRoute.Robots {
   return buildRobots({
     baseUrl: SITE.url,
     sitemapPath: 'sitemap.xml',
+    // /settings/ is not blocked: crawlers must reach it to see its noindex tag.
     allow: ['/'],
-    disallow: ['/settings/'],
   });
 }

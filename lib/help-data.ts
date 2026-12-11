@@ -42,7 +42,7 @@ export const FAQ_GROUPS: readonly FaqGroup[] = [
       {
         q: 'Where is the AI chat or AI settings?',
         a: 'Oriz has no standalone AI app. Optional AI helpers live inside individual tools, and one shared settings page controls every app on oriz.in.',
-        link: { label: 'Open AI settings', href: '/settings/#ai' },
+        link: { label: 'Open AI settings', href: '/settings/ai/' },
       },
       {
         q: 'How does Oriz run AI without a server of its own?',
@@ -50,7 +50,7 @@ export const FAQ_GROUPS: readonly FaqGroup[] = [
       },
       {
         q: 'Where are my API keys stored?',
-        a: 'Keys stay in your browser localStorage and are sent only to the provider you chose. If you sign in, settings can sync to your own private Firestore document.',
+        a: 'Keys are saved in your browser and sent only to the provider you chose. If you sign in, your settings, including your keys, sync to your own private Firestore document.',
       },
       {
         q: 'What should I avoid sending to cloud AI tiers?',

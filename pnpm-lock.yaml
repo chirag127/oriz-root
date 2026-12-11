@@ -195,14 +195,14 @@ importers:
         specifier: file:./vendor/chirag127-ads-0.2.0.tgz
         version: file:vendor/chirag127-ads-0.2.0.tgz(react@19.3.1)
       '@chirag127/ai-settings':
-        specifier: file:./vendor/chirag127-ai-settings-0.2.1.tgz
-        version: file:vendor/chirag127-ai-settings-0.2.1.tgz(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: file:./vendor/chirag127-ai-settings-0.3.0.tgz
+        version: file:vendor/chirag127-ai-settings-0.3.0.tgz(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@chirag127/auth':
         specifier: file:./vendor/chirag127-auth-0.1.0.tgz
         version: file:vendor/chirag127-auth-0.1.0.tgz(@types/react@19.3.3)(next@16.5.1(@babel/core@7.29.17(supports-color@10.2.2))(@opentelemetry/api@1.10.0)(@playwright/test@1.65.2)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@10.2.2)
       '@chirag127/consent':
-        specifier: file:./vendor/chirag127-consent-0.2.0.tgz
-        version: file:vendor/chirag127-consent-0.2.0.tgz(react@19.3.1)
+        specifier: file:./vendor/chirag127-consent-0.3.0.tgz
+        version: file:vendor/chirag127-consent-0.3.0.tgz(react@19.3.1)
       '@chirag127/errors':
         specifier: file:./vendor/chirag127-errors-0.1.0.tgz
         version: file:vendor/chirag127-errors-0.1.0.tgz
@@ -549,9 +549,9 @@ packages:
     peerDependencies:
       react: ^19.3.0
 
-  '@chirag127/ai-settings@file:vendor/chirag127-ai-settings-0.2.1.tgz':
-    resolution: {integrity: sha512-jq/toWiZJh5XZULTiKgfcZNsdFeXJ8Pu8Tz9RUrdAAOmfQZWHDj+jLNMdf0a0X+DG8m9/PkRFHvgAVv9Bm6OBA==, tarball: file:vendor/chirag127-ai-settings-0.2.1.tgz}
-    version: 0.2.1
+  '@chirag127/ai-settings@file:vendor/chirag127-ai-settings-0.3.0.tgz':
+    resolution: {integrity: sha512-kv8VCfszvmtz7OoJG3XVjzQOTWN4EcOj6H97EVWzst0faEx19++mvkTeG8qvNc545BuUpTEBmKoBXy+vlJBCCg==, tarball: file:vendor/chirag127-ai-settings-0.3.0.tgz}
+    version: 0.3.0
     engines: {node: '>=22.14.0'}
     peerDependencies:
       react: ^19.3.0
@@ -570,9 +570,9 @@ packages:
       react-dom:
         optional: true
 
-  '@chirag127/consent@file:vendor/chirag127-consent-0.2.0.tgz':
-    resolution: {integrity: sha512-gIlqdzqNP+1YAAOV9W9YigBa5MQQvkCwouIsfbhLwCjF4EO1OxcK9iPWKZ/rT9p78UbSeqsHCT+thF+k9Sf31Q==, tarball: file:vendor/chirag127-consent-0.2.0.tgz}
-    version: 0.2.0
+  '@chirag127/consent@file:vendor/chirag127-consent-0.3.0.tgz':
+    resolution: {integrity: sha512-DJWMERZ8DrwDssV71gusRBcwxwdc8tQoB5m51+mvIy7F86hMI6/KGqtdiGsPubxqopH2l/7oiBuXEVk+hyjzxw==, tarball: file:vendor/chirag127-consent-0.3.0.tgz}
+    version: 0.3.0
     engines: {node: '>=22.14.0'}
     peerDependencies:
       react: ^19.3.0
@@ -4576,7 +4576,7 @@ snapshots:
     dependencies:
       react: 19.3.1
 
-  '@chirag127/ai-settings@file:vendor/chirag127-ai-settings-0.2.1.tgz(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@chirag127/ai-settings@file:vendor/chirag127-ai-settings-0.3.0.tgz(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@atlaskit/pragmatic-drag-and-drop': 4.0.0
       '@chirag127/oz-ai': file:vendor/chirag127-oz-ai-3.0.0.tgz(react@19.3.1)
@@ -4598,7 +4598,7 @@ snapshots:
       - react-router-dom
       - supports-color
 
-  '@chirag127/consent@file:vendor/chirag127-consent-0.2.0.tgz(react@19.3.1)':
+  '@chirag127/consent@file:vendor/chirag127-consent-0.3.0.tgz(react@19.3.1)':
     dependencies:
       react: 19.3.1
 

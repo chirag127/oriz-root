@@ -37,7 +37,7 @@ export function GET() {
       { label: 'Tool directory', href: '/tools/', summary: 'Full list of Oriz tool apps.' },
       { label: 'Guide index', href: '/blog/', summary: 'All 16 India-first blog hubs.' },
       { label: 'Settings', href: '/settings/', summary: 'Account, theme, ads and privacy settings.' },
-      { label: 'AI settings', href: '/settings/#ai', summary: 'Client-side AI chain and BYOK keys.' },
+      { label: 'AI settings', href: '/settings/ai/', summary: 'Client-side AI chain and BYOK keys.' },
       { label: 'Help centre', href: '/help/', summary: 'Frequently asked questions.' },
       {
         label: 'Glossary',

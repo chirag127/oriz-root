@@ -26,7 +26,7 @@ export default function DataRightsPage() {
       <h2>Data on your device</h2>
       <p>
         Saved items, AI settings, keys and consent choices are in your browser storage. To delete them, use{' '}
-        <strong>Reset AI settings</strong> on <SmartLink href="/settings/#ai">AI settings</SmartLink>, or
+        <strong>Reset AI settings</strong> on <SmartLink href="/settings/ai/">AI settings</SmartLink>, or
         clear site data for <code>oriz.in</code> in your browser.
       </p>
       <h2>Withdraw consent</h2>
