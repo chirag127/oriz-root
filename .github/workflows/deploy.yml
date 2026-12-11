@@ -40,3 +40,8 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      # IndexNow (free, no account): ping api.indexnow.org with the root URLs from out/sitemap-root.xml.
+      # A failed ping does not fail the deploy.
+      - name: IndexNow ping
+        continue-on-error: true
+        run: node scripts/indexnow.ts
