@@ -195,8 +195,8 @@ importers:
         specifier: file:./vendor/chirag127-ads-0.2.0.tgz
         version: file:vendor/chirag127-ads-0.2.0.tgz(react@19.3.1)
       '@chirag127/ai-settings':
-        specifier: file:./vendor/chirag127-ai-settings-0.2.0.tgz
-        version: file:vendor/chirag127-ai-settings-0.2.0.tgz(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: file:./vendor/chirag127-ai-settings-0.2.1.tgz
+        version: file:vendor/chirag127-ai-settings-0.2.1.tgz(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@chirag127/auth':
         specifier: file:./vendor/chirag127-auth-0.1.0.tgz
         version: file:vendor/chirag127-auth-0.1.0.tgz(@types/react@19.3.3)(next@16.5.1(@babel/core@7.29.17(supports-color@10.2.2))(@opentelemetry/api@1.10.0)(@playwright/test@1.65.2)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@10.2.2)
@@ -204,8 +204,8 @@ importers:
         specifier: file:./vendor/chirag127-consent-0.2.0.tgz
         version: file:vendor/chirag127-consent-0.2.0.tgz(react@19.3.1)
       '@chirag127/layout':
-        specifier: file:./vendor/chirag127-layout-0.2.0.tgz
-        version: file:vendor/chirag127-layout-0.2.0.tgz(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(next@16.5.1(@babel/core@7.29.17(supports-color@10.2.2))(@opentelemetry/api@1.10.0)(@playwright/test@1.65.2)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: file:./vendor/chirag127-layout-0.2.1.tgz
+        version: file:vendor/chirag127-layout-0.2.1.tgz(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(next@16.5.1(@babel/core@7.29.17(supports-color@10.2.2))(@opentelemetry/api@1.10.0)(@playwright/test@1.65.2)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@chirag127/oz-ai':
         specifier: file:vendor/chirag127-oz-ai-3.0.0.tgz
         version: file:vendor/chirag127-oz-ai-3.0.0.tgz(react@19.3.1)
@@ -543,9 +543,9 @@ packages:
     peerDependencies:
       react: ^19.3.0
 
-  '@chirag127/ai-settings@file:vendor/chirag127-ai-settings-0.2.0.tgz':
-    resolution: {integrity: sha512-pSOsX8AwaLm8+9wFvvPrQU1gMPTs7zyn3TBqYpETJ058H1Rg0VJFhBHckzjHqn8xzNDvommaNZaqCEnxF+T9AQ==, tarball: file:vendor/chirag127-ai-settings-0.2.0.tgz}
-    version: 0.2.0
+  '@chirag127/ai-settings@file:vendor/chirag127-ai-settings-0.2.1.tgz':
+    resolution: {integrity: sha512-jq/toWiZJh5XZULTiKgfcZNsdFeXJ8Pu8Tz9RUrdAAOmfQZWHDj+jLNMdf0a0X+DG8m9/PkRFHvgAVv9Bm6OBA==, tarball: file:vendor/chirag127-ai-settings-0.2.1.tgz}
+    version: 0.2.1
     engines: {node: '>=22.14.0'}
     peerDependencies:
       react: ^19.3.0
@@ -571,9 +571,9 @@ packages:
     peerDependencies:
       react: ^19.3.0
 
-  '@chirag127/layout@file:vendor/chirag127-layout-0.2.0.tgz':
-    resolution: {integrity: sha512-LPyzXuQhktX6taZ1TnscXUVgHF/Q4Ygu1H7oFphKwhSVgrGaNsln9Sv2FHNwLI0vYcIP96dIn+VInO63cImg5Q==, tarball: file:vendor/chirag127-layout-0.2.0.tgz}
-    version: 0.2.0
+  '@chirag127/layout@file:vendor/chirag127-layout-0.2.1.tgz':
+    resolution: {integrity: sha512-WrfHijEt9pGMc9yjbR0uDJANg4/gyciVvUlYQrVuIsdgTllo8lJeSdDmIUcUzVglonUbCIIu7BNQ49OBx+zeyA==, tarball: file:vendor/chirag127-layout-0.2.1.tgz}
+    version: 0.2.1
     engines: {node: '>=22.14.0'}
     peerDependencies:
       next: ^16.0.0
@@ -4565,7 +4565,7 @@ snapshots:
     dependencies:
       react: 19.3.1
 
-  '@chirag127/ai-settings@file:vendor/chirag127-ai-settings-0.2.0.tgz(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@chirag127/ai-settings@file:vendor/chirag127-ai-settings-0.2.1.tgz(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@atlaskit/pragmatic-drag-and-drop': 4.0.0
       '@chirag127/oz-ai': file:vendor/chirag127-oz-ai-3.0.0.tgz(react@19.3.1)
@@ -4591,7 +4591,7 @@ snapshots:
     dependencies:
       react: 19.3.1
 
-  '@chirag127/layout@file:vendor/chirag127-layout-0.2.0.tgz(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(next@16.5.1(@babel/core@7.29.17(supports-color@10.2.2))(@opentelemetry/api@1.10.0)(@playwright/test@1.65.2)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@chirag127/layout@file:vendor/chirag127-layout-0.2.1.tgz(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(next@16.5.1(@babel/core@7.29.17(supports-color@10.2.2))(@opentelemetry/api@1.10.0)(@playwright/test@1.65.2)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@base-ui/react': 1.9.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       class-variance-authority: 0.7.1

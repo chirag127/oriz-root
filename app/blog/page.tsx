@@ -2,16 +2,25 @@ import type { Metadata } from 'next';
 import { PageIntro } from '@/components/shell/PageIntro';
 import { SmartLink } from '@/components/shell/SmartLink';
 import { Badge } from '@/components/ui/badge';
+import { FEED_PATH, FEED_TITLE } from '@/lib/blog-feed';
 import { FEATURED_POSTS, HUB_STATS, TOTAL_PUBLISHED_POSTS } from '@/lib/posts';
 import { pageMetadata } from '@/lib/seo';
 import { HUBS, hubHref, postHref } from '@/lib/site';
 
-export const metadata: Metadata = pageMetadata({
+const base = pageMetadata({
   title: 'Guides: 16 hubs',
   description:
     'India-first guides in 16 hubs: investing, tax, banking, careers, business, tech, AI, government, learning, health, family, home, food, travel, style and leisure.',
   path: '/blog/',
 });
+
+export const metadata: Metadata = {
+  ...base,
+  alternates: {
+    ...base.alternates,
+    types: { 'application/rss+xml': [{ url: FEED_PATH, title: FEED_TITLE }] },
+  },
+};
 
 export default function BlogIndexPage() {
   const featured = new Map(FEATURED_POSTS.map((p) => [p.hub, p]));
@@ -24,7 +33,13 @@ export default function BlogIndexPage() {
           { label: 'Home', href: '/' },
           { label: 'Blog', href: '/blog/' },
         ]}
-      />
+      >
+        <p className="text-sm">
+          <a href={FEED_PATH} className="font-medium underline underline-offset-4">
+            RSS feed of the 100 newest guides from all 16 hubs
+          </a>
+        </p>
+      </PageIntro>
       <ul className="grid gap-4 md:grid-cols-2">
         {HUBS.map((hub) => {
           const post = featured.get(hub.slug);

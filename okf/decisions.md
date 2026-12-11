@@ -41,15 +41,31 @@ generated:
   store per tab. All apps share the origin, so the same localStorage key controls AI everywhere.
   `/settings/ai/` is an old address that redirects to `/settings/#ai` and keeps the query string (OpenRouter
   PKCE returns). The OpenRouter callback is now `/settings/`.
-- `lib/ai-features.ts` lists every runtime AI feature of the 10 apps (`<app>.<feature>` ids) for the
-  privacy-per-feature list. Personal data, files and money details have a `no-log` floor; card statement
-  rows are `local`. Add a row here when an app adds an AI feature.
+- `lib/ai-features.ts` copies every app's own AI feature list (app, app name, id, label, floor) into
+  `APP_AI_FEATURES`, grouped by app in `APPS` order. The ids are exactly the ids each app passes to
+  `privacyFor`, so a choice made here applies in the app. The kit panel shows a flat list, so `AI_FEATURES`
+  prefixes each label with the app name. `tests/unit/ai-features.test.ts` checks that every app is covered
+  and, when the sibling app repos are present, that ids and floors match each app's source file. Update a
+  row here when an app adds or changes an AI feature.
 - The Theme and sidebar card writes `oriz:sidebar-collapsed` (the layout kit key) so every app starts collapsed.
 - Signed-in users sync the store to their own Firestore doc via `@chirag127/sync/firestore`. Sign-in shows
   only when the build has `NEXT_PUBLIC_FIREBASE_*` values.
+- Kit 4c246dd: ai-settings 0.2.1 (List button name starts with its visible text; no hydration mismatch) and
+  layout 0.2.1 (header search label on one line). This repo had no local CSS workaround for either.
 - Kit 83c9487: oz-ai 3.0.0, ai-settings 0.2.0, layout 0.2.0 (Base UI tooltips, collapsible sidebar). oz-ai is
   not on npm, so `pnpm-workspace.yaml` overrides it to the vendored tarball. Delete `.next` before a build
   after a kit upgrade: a stale cache kept old CSS once.
+
+## Combined blog feed at /blog/rss.xml (2026-12-11)
+
+- Worker routes on the zone are only `oriz.in/blog/<hub>` and `oriz.in/blog/<hub>/*`, so `/blog/rss.xml` and
+  `/blog/` fall through to the `oriz.in` Custom Domain, which is this Worker. `blog.oriz.in/rss.xml` 301s here.
+- Only the style hub publishes a feed (`/blog/style/feed.xml`), so the feed is built from the hub repos'
+  frontmatter instead. `pnpm feed:refresh` (`scripts/build-blog-feed.ts`) reads `../oriz-blog-<hub>/content`,
+  keeps only posts listed in the hub's live sitemap (drafts stay out) and writes `data/blog-feed.json`.
+  The snapshot is committed because CI has no hub repos.
+- `app/blog/rss.xml/route.ts` renders RSS 2.0 with the newest 100 items. Most posts share one publish date,
+  so posts with the same date take turns by hub. `/blog/` links to the feed and declares it in `<head>`.
 
 ## Datasets moved to `data/datasets/` (2026-12-11)
 

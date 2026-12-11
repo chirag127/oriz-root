@@ -12,7 +12,8 @@ and separate Workers on path routes under `oriz.in`.
 | Install | `pnpm install --frozen-lockfile` | `Done in ...` |
 | Typecheck | `pnpm typecheck` | no output, exit 0 |
 | Lint | `pnpm lint` | `Checked N files ... No fixes applied.` |
-| Unit tests | `pnpm test` | `Test Files  1 passed (1)` |
+| Unit tests | `pnpm test` | `Test Files  3 passed (3)` |
+| Feed snapshot | `pnpm feed:refresh` | `build-blog-feed: wrote N posts from 16 hubs to data/blog-feed.json` |
 | Build | `pnpm build` | `check-files OK: N/19000 files, 0 oversized, 0 .map files.` |
 | JS budget | `pnpm check:budget` | `Budget OK (limit 220 KB gzip per page, N pages)` |
 | Preview | `pnpm preview` | serves `out/` on `http://127.0.0.1:4322/` |
