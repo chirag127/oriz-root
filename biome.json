@@ -10,7 +10,8 @@
       "lib/**/*.tsx",
       "scripts/**/*.ts",
       "tests/**/*.ts",
-      "!components/ui"
+      "!components/ui",
+      "!!**/.oriz-guides"
     ]
   },
   "formatter": {
