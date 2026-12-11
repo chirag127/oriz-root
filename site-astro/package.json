@@ -1,0 +1,4 @@
+{ "name": "oriz-in-site-astro", "private": true, "type": "module",
+  "scripts": { "build": "astro build", "test": "node tests/smoke.mjs" },
+  "dependencies": { "astro": "7.5.1", "tailwindcss": "^4.1.0", "@tailwindcss/vite": "^4.1.0" },
+  "devDependencies": { "wrangler": "4.173.1", "playwright": "^1.50.0", "@axe-core/playwright": "^4.10.0" } }

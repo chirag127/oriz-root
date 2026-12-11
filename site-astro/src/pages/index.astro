@@ -1,0 +1,25 @@
+---
+import '../styles/global.css';
+import { APPS, HUBS, SITE, TOP_TOOLS, hubHref } from '../../../lib/site';
+---
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{SITE.name}</title><meta name="description" content={SITE.description}>
+<link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#b91c1c"></head>
+<body class="font-sans">
+<a href="#main" class="sr-only focus:not-sr-only">Skip to content</a>
+<header class="border-b border-border px-4 py-3 flex items-center gap-3"><a href="/" class="font-bold text-lg">{SITE.name}</a>
+<nav aria-label="Main" class="ml-auto flex gap-4 text-sm"><a href="/tools/">Tools</a><a href="/blog/">Guides</a><a href="/settings/">Settings</a></nav></header>
+<div class="md:flex">
+<aside class="hidden md:block w-64 shrink-0 border-r border-border p-4" aria-label="Sections"><p class="text-xs font-semibold uppercase text-muted-foreground mb-2">Apps</p>
+<ul class="space-y-1 text-sm">{APPS.map(a => <li><a href={a.href} class="block rounded px-2 py-1 hover:bg-card">{a.name}</a></li>)}</ul></aside>
+<main id="main" class="flex-1 px-4 py-8 space-y-10 max-w-5xl">
+<section class="space-y-3 border-b border-border pb-8"><h1 class="text-3xl font-bold tracking-tight">Free tools and guides for India</h1>
+<p class="text-muted-foreground max-w-3xl">{SITE.tagline} No sign-up needed.</p>
+<a href="/tools/" class="inline-flex h-9 items-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground">All tools</a></section>
+<section aria-labelledby="t"><h2 id="t" class="text-2xl font-semibold mb-4">Top tools</h2><ul class="grid gap-3 sm:grid-cols-3">{TOP_TOOLS.map(t => <li><a href={t.href} class="block rounded-xl border border-border bg-card p-4">{t.title}</a></li>)}</ul></section>
+<section aria-labelledby="a"><h2 id="a" class="text-2xl font-semibold mb-4">Apps</h2><ul class="grid gap-3 sm:grid-cols-2">{APPS.map(a => <li><a href={a.href} class="block rounded-xl border border-border bg-card p-4"><span class="font-medium">{a.name}</span><span class="block text-sm text-muted-foreground">{a.summary}</span></a></li>)}</ul></section>
+<section aria-labelledby="h"><h2 id="h" class="text-2xl font-semibold mb-4">Guide hubs</h2><ul class="grid gap-3 sm:grid-cols-2">{HUBS.map(h => <li><a href={hubHref(h.slug)} class="block rounded-xl border border-border bg-card p-4"><span class="font-medium">{h.name}</span><span class="block text-sm text-muted-foreground">{h.summary}</span></a></li>)}</ul></section>
+</main></div>
+<footer class="border-t border-border px-4 py-6 text-sm text-muted-foreground">MIT open source. <a href={SITE.repo} class="underline">Source</a></footer>
+<script>if('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js',{scope:'/'});</script>
+</body></html>
