@@ -52,6 +52,9 @@ jobs:
           NEXT_PUBLIC_CLARITY_ID: ${{ secrets.NEXT_PUBLIC_CLARITY_ID }}
           NEXT_PUBLIC_POSTHOG_KEY: ${{ secrets.NEXT_PUBLIC_POSTHOG_KEY }}
           NEXT_PUBLIC_POSTHOG_HOST: ${{ secrets.NEXT_PUBLIC_POSTHOG_HOST }}
+          # Sentry DSN (public). Empty keeps error reporting off. Reporting starts only after consent.
+          NEXT_PUBLIC_SENTRY_DSN: ${{ secrets.NEXT_PUBLIC_SENTRY_DSN }}
+          NEXT_PUBLIC_SENTRY_RELEASE: oriz-in@${{ github.sha }}
       - name: Speed budget (220 KB gzip first-load JS per page)
         run: pnpm check:budget
       - uses: actions/upload-artifact@v5

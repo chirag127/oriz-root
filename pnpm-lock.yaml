@@ -203,6 +203,9 @@ importers:
       '@chirag127/consent':
         specifier: file:./vendor/chirag127-consent-0.2.0.tgz
         version: file:vendor/chirag127-consent-0.2.0.tgz(react@19.3.1)
+      '@chirag127/errors':
+        specifier: file:./vendor/chirag127-errors-0.1.0.tgz
+        version: file:vendor/chirag127-errors-0.1.0.tgz
       '@chirag127/layout':
         specifier: file:./vendor/chirag127-layout-0.2.1.tgz
         version: file:vendor/chirag127-layout-0.2.1.tgz(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(next@16.5.1(@babel/core@7.29.17(supports-color@10.2.2))(@opentelemetry/api@1.10.0)(@playwright/test@1.65.2)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -570,6 +573,11 @@ packages:
     engines: {node: '>=22.14.0'}
     peerDependencies:
       react: ^19.3.0
+
+  '@chirag127/errors@file:vendor/chirag127-errors-0.1.0.tgz':
+    resolution: {integrity: sha512-Zldt+Rdb7ep4q2mz7Enjy/LSiXuqCGHe9b7HAKKOjJiE0uU+WpTTY1hICrd6F3udb94HSFwwrzLlxX4lQPMYEg==, tarball: file:vendor/chirag127-errors-0.1.0.tgz}
+    version: 0.1.0
+    engines: {node: '>=22.14.0'}
 
   '@chirag127/layout@file:vendor/chirag127-layout-0.2.1.tgz':
     resolution: {integrity: sha512-WrfHijEt9pGMc9yjbR0uDJANg4/gyciVvUlYQrVuIsdgTllo8lJeSdDmIUcUzVglonUbCIIu7BNQ49OBx+zeyA==, tarball: file:vendor/chirag127-layout-0.2.1.tgz}
@@ -4590,6 +4598,8 @@ snapshots:
   '@chirag127/consent@file:vendor/chirag127-consent-0.2.0.tgz(react@19.3.1)':
     dependencies:
       react: 19.3.1
+
+  '@chirag127/errors@file:vendor/chirag127-errors-0.1.0.tgz': {}
 
   '@chirag127/layout@file:vendor/chirag127-layout-0.2.1.tgz(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(next@16.5.1(@babel/core@7.29.17(supports-color@10.2.2))(@opentelemetry/api@1.10.0)(@playwright/test@1.65.2)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:

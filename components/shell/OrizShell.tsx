@@ -12,6 +12,7 @@ import {
 import { usePathname } from 'next/navigation';
 import type { ReactNode } from 'react';
 import { PUBLIC_ENV } from '@/lib/env';
+import { ErrorReporting } from './ErrorReporting';
 import { SmartLink } from './SmartLink';
 
 const SECTIONS = orizSections('');
@@ -76,6 +77,7 @@ export function OrizShell({ nav, footer, brandIcon, copyright, children }: OrizS
           PUBLIC_ENV.posthogKey ? { key: PUBLIC_ENV.posthogKey, host: PUBLIC_ENV.posthogHost } : undefined
         }
       />
+      <ErrorReporting />
     </AdsProvider>
   );
 }

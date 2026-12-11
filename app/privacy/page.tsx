@@ -33,6 +33,12 @@ const ROWS = [
     'Until you withdraw consent or the provider deletes it',
   ],
   [
+    'Error reports (error message, page address without query, browser stack trace)',
+    'Find and fix broken pages, only after you accept analytics',
+    'Sentry (10% of errors, no IP address, no session replay)',
+    'Up to 30 days under the Sentry free plan',
+  ],
+  [
     'Ad requests',
     'Show ads when ads are switched on',
     'Google AdSense',
@@ -118,10 +124,10 @@ export default function PrivacyPage() {
       <h2>4. Consent</h2>
       <p>
         Cloudflare Web Analytics uses no cookies and runs always. Google Analytics 4, Microsoft Clarity and
-        PostHog load only after you choose Accept in the consent card. A Global Privacy Control signal is
-        treated as a rejection. You can change your choice any time with <strong>Privacy choices</strong> in
-        the footer or on <SmartLink href="/settings/">Settings</SmartLink>. Withdrawing consent is as easy as
-        giving it.
+        PostHog load only after you choose Accept in the consent card, and so does Sentry error reporting. A
+        Global Privacy Control signal is treated as a rejection. You can change your choice any time with{' '}
+        <strong>Privacy choices</strong> in the footer or on <SmartLink href="/settings/">Settings</SmartLink>
+        . Withdrawing consent is as easy as giving it.
       </p>
 
       <h2>5. AI helpers</h2>

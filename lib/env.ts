@@ -26,4 +26,7 @@ export const PUBLIC_ENV = {
   adsenseClient: process.env.NEXT_PUBLIC_ADSENSE_CLIENT?.trim() || undefined,
   turnstileSiteKey: process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim() || '',
   authEmailEndpoint: process.env.NEXT_PUBLIC_AUTH_EMAIL_ENDPOINT?.trim() || '',
+  // Sentry DSN is public by design. Reporting starts only after analytics consent.
+  sentryDsn: process.env.NEXT_PUBLIC_SENTRY_DSN?.trim() || undefined,
+  sentryRelease: process.env.NEXT_PUBLIC_SENTRY_RELEASE?.trim() || undefined,
 } as const;
