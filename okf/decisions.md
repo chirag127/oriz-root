@@ -49,7 +49,13 @@ generated:
   row here when an app adds or changes an AI feature.
 - The Theme and sidebar card writes `oriz:sidebar-collapsed` (the layout kit key) so every app starts collapsed.
 - Signed-in users sync the store to their own Firestore doc via `@chirag127/sync/firestore`. Sign-in shows
-  only when the build has `NEXT_PUBLIC_FIREBASE_*` values.
+  only when the build has `NEXT_PUBLIC_FIREBASE_*` values. Local builds read them from untracked `.env.local`;
+  CI reads the GitHub secrets of the same names in the `pnpm build` step of `ci.yml` (deploy only uploads `out/`).
+- Sync is plain (owner choice, 2026-12-11). `lib/settings-sync.ts` `withKeyPolicy` keeps API keys out of the
+  account copy unless the visitor ticks "Also sync my API keys" (`oriz:sync-ai-keys`, off by default). The rest
+  syncs as one document, last write wins by `updatedAt`. `tests/unit/settings-sync.test.ts` covers two browsers.
+- The email link option is hidden until both `NEXT_PUBLIC_TURNSTILE_SITE_KEY` and
+  `NEXT_PUBLIC_AUTH_EMAIL_ENDPOINT` are set (no oriz-auth email Worker is deployed yet). Google sign-in is live.
 - Kit 4c246dd: ai-settings 0.2.1 (List button name starts with its visible text; no hydration mismatch) and
   layout 0.2.1 (header search label on one line). This repo had no local CSS workaround for either.
 - Kit 83c9487: oz-ai 3.0.0, ai-settings 0.2.0, layout 0.2.0 (Base UI tooltips, collapsible sidebar). oz-ai is
