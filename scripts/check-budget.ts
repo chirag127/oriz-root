@@ -18,7 +18,8 @@ import { dirname, join, relative, resolve } from 'node:path';
 import { gzipSync } from 'node:zlib';
 
 const BUDGET_BYTES = 220 * 1024;
-const PREFIXES: readonly string[] = ['/_next/'];
+// /blog/ is the oriz-guides build copied into out/blog/, with its assets under /blog/_next/.
+const PREFIXES: readonly string[] = ['/blog/_next/', '/_next/'];
 const out = resolve(process.cwd(), process.argv[2] ?? 'out');
 
 if (!existsSync(out)) {

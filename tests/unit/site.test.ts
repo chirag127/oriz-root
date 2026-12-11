@@ -3,7 +3,7 @@ import { isLocalRootRoute } from '@/components/shell/SmartLink';
 import { csvCell } from '@/lib/data/csv';
 import { getDatasets } from '@/lib/data/registry';
 import { buildDonationOptions, buildUpiUri } from '@/lib/donations';
-import { FEATURED_POSTS, HUB_STATS } from '@/lib/posts';
+import { FEATURED_POSTS, HUB_STATS, summarizePosts, TOTAL_PUBLISHED_POSTS } from '@/lib/posts';
 import { APPS, HUBS, postHref } from '@/lib/site';
 import { buildSitemapIndexXml, childSitemapUrls, rootSitemapUrls } from '@/lib/sitemaps';
 
@@ -26,6 +26,27 @@ describe('directory', () => {
     const slugs = new Set(HUBS.map((h) => h.slug));
     for (const hub of HUBS) expect(HUB_STATS[hub.slug]).toBeDefined();
     for (const post of FEATURED_POSTS) expect(slugs.has(post.hub)).toBe(true);
+    const sum = Object.values(HUB_STATS).reduce((n, h) => n + h.count, 0);
+    expect(sum).toBe(TOTAL_PUBLISHED_POSTS);
+    expect(TOTAL_PUBLISHED_POSTS).toBeGreaterThan(0);
+  });
+
+  it('counts real posts and features the newest pillar of each hub', () => {
+    const row = (slug: string, published: string, type: 'pillar' | 'supporting') => ({
+      hub: 'tax',
+      slug,
+      title: slug,
+      description: '',
+      category: 'income-tax',
+      type,
+      published,
+      updated: published,
+    });
+    const s = summarizePosts([row('a', '2026-12-01', 'pillar'), row('b', '2026-12-11', 'supporting')]);
+    expect(s.total).toBe(2);
+    expect(s.stats.tax?.count).toBe(2);
+    expect(s.stats.food?.count).toBe(0);
+    expect(s.featured.map((p) => p.slug)).toEqual(['a']);
   });
 });
 
@@ -37,6 +58,7 @@ describe('SmartLink routing', () => {
     expect(isLocalRootRoute('/legal/grievance/')).toBe(true);
     expect(isLocalRootRoute('/pdf/merge/')).toBe(false);
     expect(isLocalRootRoute('/blog/tax/')).toBe(false);
+    expect(isLocalRootRoute('/blog/')).toBe(false);
     expect(isLocalRootRoute('/data/bank-codes/data.csv')).toBe(false);
     expect(isLocalRootRoute('https://github.com/')).toBe(false);
   });

@@ -66,12 +66,12 @@ generated:
 
 - Worker routes on the zone are only `oriz.in/blog/<hub>` and `oriz.in/blog/<hub>/*`, so `/blog/rss.xml` and
   `/blog/` fall through to the `oriz.in` Custom Domain, which is this Worker. `blog.oriz.in/rss.xml` 301s here.
-- Only the style hub publishes a feed (`/blog/style/feed.xml`), so the feed is built from the hub repos'
-  frontmatter instead. `pnpm feed:refresh` (`scripts/build-blog-feed.ts`) reads `../oriz-blog-<hub>/content`,
-  keeps only posts listed in the hub's live sitemap (drafts stay out) and writes `data/blog-feed.json`.
-  The snapshot is committed because CI has no hub repos.
-- `app/blog/rss.xml/route.ts` renders RSS 2.0 with the newest 100 items. Most posts share one publish date,
-  so posts with the same date take turns by hub. `/blog/` links to the feed and declares it in `<head>`.
+- Moved to `chirag127/oriz-guides` (2026-12-11, owner decision: everything blog-related lives in the blog
+  umbrella). oriz-guides `site/` builds `/blog/` and `/blog/rss.xml` with `basePath: '/blog'`;
+  `scripts/blog.ts` here copies its `site/out/` into `out/blog/`. This Worker still serves both URLs, so no
+  Worker or route was added. The post snapshot is `oriz-guides/data/blog-feed.json` (`pnpm feed` there).
+- The old `/blog/` count (525) was a hand-kept number; counts now come from the snapshot of posts in the live
+  hub sitemaps (843 on 2026-12-11).
 
 ## Datasets moved to `data/datasets/` (2026-12-11)
 

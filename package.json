@@ -11,7 +11,7 @@
   },
   "scripts": {
     "dev": "next dev --webpack",
-    "build": "next build --webpack && node scripts/postbuild.ts && pagefind --site out --output-subdir pagefind && node scripts/check-files.ts",
+    "build": "next build --webpack && node scripts/postbuild.ts && node scripts/blog.ts && pagefind --site out --output-subdir pagefind && node scripts/check-files.ts",
     "preview": "node scripts/serve-out.ts",
     "typecheck": "tsc --noEmit",
     "lint": "biome check .",
@@ -20,7 +20,6 @@
     "test:e2e": "playwright test",
     "check:budget": "node scripts/check-budget.ts",
     "check:files": "node scripts/check-files.ts",
-    "feed:refresh": "node scripts/build-blog-feed.ts",
     "check": "pnpm typecheck && pnpm lint && pnpm test",
     "deploy": "wrangler deploy"
   },

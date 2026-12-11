@@ -13,19 +13,22 @@ and separate Workers on path routes under `oriz.in`.
 | Typecheck | `pnpm typecheck` | no output, exit 0 |
 | Lint | `pnpm lint` | `Checked N files ... No fixes applied.` |
 | Unit tests | `pnpm test` | `Test Files  3 passed (3)` |
-| Feed snapshot | `pnpm feed:refresh` | `build-blog-feed: wrote N posts from 16 hubs to data/blog-feed.json` |
-| Build | `pnpm build` | `check-files OK: N/19000 files, 0 oversized, 0 .map files.` |
+| Build | `pnpm build` (needs `../oriz-guides` installed, or `ORIZ_GUIDES_DIR`) | `check-files OK: N/19000 files, 0 oversized, 0 .map files.` |
 | JS budget | `pnpm check:budget` | `Budget OK (limit 220 KB gzip per page, N pages)` |
 | Preview | `pnpm preview` | serves `out/` on `http://127.0.0.1:4322/` |
 | Deploy | CI only (`deploy.yml` after `ci` passes on main) | workers.dev URL |
 
 ## Layout
 
-- `app/`: pages (home, `/tools/`, `/blog/`, `/data/`, `/settings/`, `/settings/ai/`, `/help/`,
+- `app/`: pages (home, `/tools/`, `/data/`, `/settings/`, `/settings/ai/`, `/help/`,
   `/about/`, `/privacy/`, `/terms/`, `/legal/`, `/support/`, `/contact/`, 404) and metadata routes
   (`sitemap.xml` index, `sitemap-root.xml`, `robots.txt`, `llms.txt`).
+- `/blog/` and `/blog/rss.xml` are not built here. They live in `chirag127/oriz-guides` (`site/`), and
+  `scripts/blog.ts` builds that site and copies it into `out/blog/` during `pnpm build`. CI checks out
+  oriz-guides (no submodules) into `.oriz-guides`. No extra Worker or route.
 - `lib/site.ts`: the single list of the 10 apps and 16 hubs. Edit it when an app or hub path changes.
-- `lib/posts.ts`: generated snapshot of hub counts and featured posts from the `oriz-blog-*` repos.
+- `lib/posts.ts`: home page guide counts and featured posts, read at build time from
+  `oriz-guides/data/blog-feed.json` (refresh it there with `pnpm feed`).
 - `data/datasets/<slug>/dataset.json`: open datasets with official source and check date.
 - `components/shell/`: kit shell wrapper. `SmartLink` uses `next/link` only for routes this Worker
   owns; links to other apps and hubs are plain `<a>` (they are different builds).

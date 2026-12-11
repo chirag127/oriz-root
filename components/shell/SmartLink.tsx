@@ -6,12 +6,12 @@ import Link from 'next/link';
 /**
  * Routes owned by the root `oriz-in` Worker. Everything else under oriz.in (the 10 tool apps and
  * 16 blog hubs) is a separate Cloudflare Worker build, so links to them must be plain `<a>` tags
- * (full page load, no cross-Worker Next.js RSC prefetch).
+ * (full page load, no cross-Worker Next.js RSC prefetch). `/blog/` is served by this Worker but built by
+ * oriz-guides (copied into out/blog/), so it is a separate Next.js build and gets a plain `<a>` too.
  */
 const ROOT_EXACT = new Set([
   '/',
   '/tools/',
-  '/blog/',
   '/data/',
   '/settings/',
   '/settings/ai/',
