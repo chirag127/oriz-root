@@ -11,7 +11,10 @@
       "scripts/**/*.ts",
       "tests/**/*.ts",
       "!components/ui",
-      "!!**/.oriz-guides"
+      "!!**/.oriz-guides",
+      "!!apps",
+      "!!guides",
+      "!!kit"
     ]
   },
   "formatter": {

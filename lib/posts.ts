@@ -1,6 +1,6 @@
 // Guide counts and featured posts for the home page, read at build time from the oriz-guides post snapshot
 // (oriz-guides/data/blog-feed.json, written by `pnpm feed` in oriz-guides from the 16 hub checkouts and their
-// live sitemaps). The checkout is $ORIZ_GUIDES_DIR, default ../oriz-guides. CI checks it out next to this repo.
+// live sitemaps). The checkout is $ORIZ_GUIDES_DIR, default the guides/ submodule. CI checks it out into .oriz-guides.
 // Server only: it uses node:fs.
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -23,7 +23,7 @@ export interface HubStats {
 }
 
 export function guidesDir(): string {
-  return resolve(process.cwd(), process.env.ORIZ_GUIDES_DIR?.trim() || '../oriz-guides');
+  return resolve(process.cwd(), process.env.ORIZ_GUIDES_DIR?.trim() || 'guides');
 }
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -74,7 +74,7 @@ function load(): GuideSummary {
   try {
     text = readFileSync(file, 'utf8');
   } catch {
-    throw new Error(`Missing ${file}. Clone chirag127/oriz-guides next to oriz-in or set ORIZ_GUIDES_DIR.`);
+    throw new Error(`Missing ${file}. Run git submodule update --init guides, or set ORIZ_GUIDES_DIR.`);
   }
   return summarizePosts(parseSnapshot(JSON.parse(text) as unknown));
 }

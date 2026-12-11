@@ -21,12 +21,16 @@ jobs:
       # /blog/ and /blog/rss.xml come from oriz-guides (scripts/blog.ts); lib/posts.ts reads its snapshot.
       ORIZ_GUIDES_DIR: .oriz-guides
     steps:
+      # The apps/, guides/ and kit/ submodules are separate builds: never check them out here.
       - uses: actions/checkout@v7
+        with:
+          submodules: false
       # Public repo, no submodules: the guides site builds from its committed data/blog-feed.json.
       - uses: actions/checkout@v7
         with:
           repository: chirag127/oriz-guides
           path: .oriz-guides
+          submodules: false
       # pnpm version comes from packageManager in package.json.
       - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v7

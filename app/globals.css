@@ -7,6 +7,11 @@
 @source "../node_modules/@chirag127/auth/dist";
 @source "../node_modules/@chirag127/consent/dist";
 @source "../node_modules/@chirag127/ads/dist";
+/* The apps/, guides/ and kit/ submodules are separate builds: keep them out of class detection. */
+@source not "../apps";
+@source not "../guides";
+@source not "../kit";
+@source not "../.oriz-guides";
 
 @custom-variant dark (&:is(.dark *));
 

@@ -9,7 +9,7 @@ export default defineConfig({
   },
   test: {
     include: ['tests/unit/**/*.test.ts'],
-    exclude: ['tests/e2e/**', 'node_modules/**', 'out/**', '.next/**'],
+    exclude: ['tests/e2e/**', 'node_modules/**', 'out/**', '.next/**', 'apps/**', 'guides/**', 'kit/**'],
     environment: 'node',
   },
 });

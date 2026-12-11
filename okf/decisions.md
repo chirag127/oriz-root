@@ -77,3 +77,11 @@ generated:
 
 - The five open datasets keep their schema (`lib/data/schema.ts`) and are read with `node:fs` at build
   time. Pages, JSON and CSV downloads are static routes under `/data/<slug>/`.
+
+## Top umbrella oriz-root (2026-12-11)
+
+- Owner asked for one repo that is the home site and the umbrella of all umbrellas. The repo
+  `chirag127/oriz-site-in` was renamed to `chirag127/oriz-root`; `oriz` is retired on GitHub (HTTP 422).
+- Submodules: `apps/` = oriz-apps, `guides/` = oriz-guides, `kit/` = oriz-kit. The home site build does not
+  read them, except `guides/` as the default `ORIZ_GUIDES_DIR`. TypeScript, Biome, Vitest and Tailwind
+  (`@source not`) exclude them, and CI checks out with `submodules: false`. No Worker, route or cron added.

@@ -1,0 +1,10 @@
+[submodule "apps"]
+	path = apps
+	url = https://github.com/chirag127/oriz-apps.git
+[submodule "guides"]
+	path = guides
+	url = https://github.com/chirag127/oriz-guides.git
+	branch = main
+[submodule "kit"]
+	path = kit
+	url = https://github.com/chirag127/oriz-kit.git

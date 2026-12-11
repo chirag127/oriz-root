@@ -14,3 +14,5 @@ generated:
 - [push-alerts.md](push-alerts.md): opt-in web push alerts (FCM), the push-test workflow and owner setup steps.
 - [commands.md](commands.md): build, test, lint, budget and deploy commands with healthy output.
 - Hard rules and folder layout: [../AGENTS.md](../AGENTS.md).
+- Repo `chirag127/oriz-root` (2026-12-11; the name `oriz` is retired on GitHub) is the home site and the top
+  umbrella: `apps/` = oriz-apps, `guides/` = oriz-guides, `kit/` = oriz-kit. See [../README.md](../README.md).

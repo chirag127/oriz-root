@@ -51,6 +51,9 @@
     "node_modules",
     "out",
     ".next",
-    "public/_documents/sw.js"
+    "public/_documents/sw.js",
+    "apps",
+    "guides",
+    "kit"
   ]
 }

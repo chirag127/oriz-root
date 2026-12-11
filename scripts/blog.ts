@@ -1,13 +1,13 @@
 // Serves /blog/ and /blog/rss.xml from this Worker without a new Worker or route: builds the oriz-guides site
 // (basePath /blog, so its assets live under /blog/_next/) and copies its output into out/blog/.
-// The oriz-guides checkout is $ORIZ_GUIDES_DIR (default ../oriz-guides) with its dependencies installed.
+// The oriz-guides checkout is $ORIZ_GUIDES_DIR (default the guides/ submodule) with its dependencies installed.
 // It builds from the committed snapshot data/blog-feed.json, so the hub submodules are not needed.
 // Usage: node scripts/blog.ts   (runs after next build and before Pagefind)
 import { execFileSync } from 'node:child_process';
 import { cpSync, existsSync, rmSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
-const guides = resolve(process.cwd(), process.env.ORIZ_GUIDES_DIR?.trim() || '../oriz-guides');
+const guides = resolve(process.cwd(), process.env.ORIZ_GUIDES_DIR?.trim() || 'guides');
 const out = resolve(process.cwd(), 'out');
 const target = join(out, 'blog');
 

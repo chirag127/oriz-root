@@ -9,7 +9,7 @@ export const SITE = {
   description:
     'Oriz is a free, open-source set of browser tools for documents, images, text, code, money, markets, cards, learning, design and play, plus 16 India-first guide hubs.',
   locale: 'en_IN',
-  repo: 'https://github.com/chirag127/oriz-site-in',
+  repo: 'https://github.com/chirag127/oriz-root',
   owner: 'Chirag Singhal',
 } as const;
 
