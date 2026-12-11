@@ -1,6 +1,6 @@
-# @chirag127/ai-settings depends on @chirag127/oz-ai 2.0.0, which is not on npm yet: use the vendored tarball.
+# @chirag127/ai-settings depends on @chirag127/oz-ai 3.0.0, which is not on npm yet: use the vendored tarball.
 overrides:
-  "@chirag127/oz-ai": "file:./vendor/chirag127-oz-ai-2.0.0.tgz"
+  "@chirag127/oz-ai": "file:./vendor/chirag127-oz-ai-3.0.0.tgz"
 allowBuilds:
   # Firebase and protobufjs postinstall scripts are not needed for a static export.
   "@firebase/util": false

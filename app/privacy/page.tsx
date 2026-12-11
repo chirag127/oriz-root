@@ -130,7 +130,7 @@ export default function PrivacyPage() {
         service you allow. Free keyless services are run by third parties who may log prompts. Features that
         handle personal documents (resumes, invoices, PDFs, card statements) use on-device models only unless
         you allow more. Do not send PAN, Aadhaar, bank or health details to cloud AI services. Control it on{' '}
-        <SmartLink href="/settings/ai/">AI settings</SmartLink>.
+        <SmartLink href="/settings/#ai">AI settings</SmartLink>.
       </p>
 
       <h2>6. Ads</h2>

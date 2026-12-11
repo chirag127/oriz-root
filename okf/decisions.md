@@ -37,11 +37,19 @@ generated:
 
 ## Shared settings (2026-12-11)
 
-- `/settings/ai/` renders `AiSettingsPanel` from `@chirag127/ai-settings` with one store per tab. All apps
-  share the origin, so the same localStorage key controls AI everywhere.
+- `/settings/` (section `#ai`) renders the full `AiSettingsPanel` from `@chirag127/ai-settings` 0.2.0 with one
+  store per tab. All apps share the origin, so the same localStorage key controls AI everywhere.
+  `/settings/ai/` is an old address that redirects to `/settings/#ai` and keeps the query string (OpenRouter
+  PKCE returns). The OpenRouter callback is now `/settings/`.
+- `lib/ai-features.ts` lists every runtime AI feature of the 10 apps (`<app>.<feature>` ids) for the
+  privacy-per-feature list. Personal data, files and money details have a `no-log` floor; card statement
+  rows are `local`. Add a row here when an app adds an AI feature.
+- The Theme and sidebar card writes `oriz:sidebar-collapsed` (the layout kit key) so every app starts collapsed.
 - Signed-in users sync the store to their own Firestore doc via `@chirag127/sync/firestore`. Sign-in shows
   only when the build has `NEXT_PUBLIC_FIREBASE_*` values.
-- `@chirag127/oz-ai` 2.0.0 is not on npm yet, so `pnpm-workspace.yaml` overrides it to the vendored tarball.
+- Kit 83c9487: oz-ai 3.0.0, ai-settings 0.2.0, layout 0.2.0 (Base UI tooltips, collapsible sidebar). oz-ai is
+  not on npm, so `pnpm-workspace.yaml` overrides it to the vendored tarball. Delete `.next` before a build
+  after a kit upgrade: a stale cache kept old CSS once.
 
 ## Datasets moved to `data/datasets/` (2026-12-11)
 

@@ -42,7 +42,7 @@ export const FAQ_GROUPS: readonly FaqGroup[] = [
       {
         q: 'Where is the AI chat or AI settings?',
         a: 'Oriz has no standalone AI app. Optional AI helpers live inside individual tools, and one shared settings page controls every app on oriz.in.',
-        link: { label: 'Open AI settings', href: '/settings/ai/' },
+        link: { label: 'Open AI settings', href: '/settings/#ai' },
       },
       {
         q: 'How does Oriz run AI without a server of its own?',
