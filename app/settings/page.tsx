@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { GetAlerts } from '@/components/push/GetAlerts';
 import { AiSettingsClient } from '@/components/settings/AiSettingsClient';
 import { AccountCard, AuthArea } from '@/components/settings/AuthArea';
 import { DisplayCard, PrivacyCard } from '@/components/settings/PreferencesCard';
@@ -66,6 +67,7 @@ export default function SettingsPage() {
               Account and sync
             </h2>
             <AccountCard />
+            <GetAlerts />
           </section>
           <section aria-labelledby="display" className="space-y-3">
             <h2 id="display" className={HEADING}>

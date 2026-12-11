@@ -36,6 +36,7 @@
     "@chirag127/sync": "file:./vendor/chirag127-sync-0.1.0.tgz",
     "class-variance-authority": "0.7.1",
     "clsx": "2.1.1",
+    "firebase": "13.5.0",
     "lucide-react": "1.89.0",
     "minisearch": "7.2.0",
     "next": "16.5.1",

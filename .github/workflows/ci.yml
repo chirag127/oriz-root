@@ -55,6 +55,8 @@ jobs:
           # Sentry DSN (public). Empty keeps error reporting off. Reporting starts only after consent.
           NEXT_PUBLIC_SENTRY_DSN: ${{ secrets.NEXT_PUBLIC_SENTRY_DSN }}
           NEXT_PUBLIC_SENTRY_RELEASE: oriz-in@${{ github.sha }}
+          # Web Push public key for opt-in alerts (okf/push-alerts.md). Empty: the FCM SDK default key.
+          NEXT_PUBLIC_FCM_VAPID_KEY: ${{ secrets.NEXT_PUBLIC_FCM_VAPID_KEY }}
       - name: Speed budget (220 KB gzip first-load JS per page)
         run: pnpm check:budget
       - uses: actions/upload-artifact@v5

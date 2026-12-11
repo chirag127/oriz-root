@@ -1,0 +1,74 @@
+name: push-test
+
+# Manual only: sends one test web push alert per chosen topic with FCM HTTP v1 (free on the Spark plan).
+# Needs the FIREBASE_SERVICE_ACCOUNT_JSON secret (oriz-in service account key). See okf/push-alerts.md.
+# On failure it opens (or comments on) one GitHub issue and posts to the Telegram ops chat.
+on:
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: Topic to send to
+        type: choice
+        options: [all, new-guides, new-tools]
+        default: all
+      title:
+        description: Notification title
+        type: string
+        default: Test alert from Oriz
+      body:
+        description: Notification text
+        type: string
+        default: Push alerts work. New guides and tools will show up here.
+      link:
+        description: Page to open (path on https://oriz.in)
+        type: string
+        default: /blog/
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: push-test
+  cancel-in-progress: false
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      # The script uses only Node built-ins, so no install step.
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - name: Send test alert
+        run: node scripts/push-send.ts
+        env:
+          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+          PUSH_TOPIC: ${{ inputs.topic }}
+          PUSH_TITLE: ${{ inputs.title }}
+          PUSH_BODY: ${{ inputs.body }}
+          PUSH_LINK: ${{ inputs.link }}
+      - name: Error alert (GitHub issue and Telegram)
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_OPS_CHAT_ID: ${{ secrets.TELEGRAM_OPS_CHAT_ID }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title="push-test workflow failed"
+          open=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "\"$title\" in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$open" ]; then
+            gh issue comment "$open" --repo "$GITHUB_REPOSITORY" --body "Failed again: $RUN_URL"
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body "The push-test workflow failed: $RUN_URL. See okf/push-alerts.md."
+          fi
+          if [ -n "$TELEGRAM_BOT_TOKEN" ] && [ -n "$TELEGRAM_OPS_CHAT_ID" ]; then
+            curl -sS --fail -o /dev/null -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+              --data-urlencode "chat_id=${TELEGRAM_OPS_CHAT_ID}" \
+              --data-urlencode "text=oriz-in push-test failed: ${RUN_URL}"
+          else
+            echo "Telegram secrets not set: skipped the Telegram alert."
+          fi

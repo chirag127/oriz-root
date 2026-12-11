@@ -44,4 +44,5 @@ and separate Workers on path routes under `oriz.in`.
 - Facts cite an official source; unknown values are `null`.
 - Third-party scripts load only from a `NEXT_PUBLIC_*` value; empty means not loaded.
   GA4, Clarity and PostHog only after consent. Ads off unless `NEXT_PUBLIC_ADS_ENABLED=true`.
+- Push alerts are opt-in only: never ask for notification permission on page load (okf/push-alerts.md).
 - Internal links end with `/`. Secrets go in GitHub secrets or untracked `.env.local`.

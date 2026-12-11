@@ -11,5 +11,6 @@ generated:
 
 - [decisions.md](decisions.md): why the root site is Next.js 16 static export on an assets-only Worker,
   how links to other app Workers work, the sitemap index and the dataset move.
+- [push-alerts.md](push-alerts.md): opt-in web push alerts (FCM), the push-test workflow and owner setup steps.
 - [commands.md](commands.md): build, test, lint, budget and deploy commands with healthy output.
 - Hard rules and folder layout: [../AGENTS.md](../AGENTS.md).
